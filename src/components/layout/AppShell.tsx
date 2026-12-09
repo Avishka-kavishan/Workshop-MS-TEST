@@ -23,6 +23,7 @@ export default function AppShell({ children }: AppShellProps) {
   const user = session?.user as any;
 
   const demoUsers = [
+    { username: 'superadmin',        label: 'Super Administrator', level: 'Super Admin - Branches & Users' },
     { username: 'planning.officer',  label: 'MOE Planning Branch', level: 'Level 1 - Organizing Branch' },
     { username: 'admin',             label: 'MOE Data Management Branch', level: 'Level 1 - National Administration' },
     { username: 'ict.officer',       label: 'MOE ICT Branch', level: 'Level 1 - Organizing Branch' },
@@ -103,14 +104,8 @@ export default function AppShell({ children }: AppShellProps) {
     }
   };
 
-  const primaryNavItems = [
-    { href: '/dashboard', label: 'Dashboard.' },
-    { href: '/budget-forecasting', label: 'Budget Forecasting' },
-    { href: '/annual-plan', label: 'Annual Implementation.' },
-    { href: '/reports', label: 'Monitoring.' },
-  ];
-
   const shortcutNavItems = [
+    { href: '/dashboard', icon: '🏠', label: 'Dashboard' },
     { href: '/workshops', icon: '📋', label: 'Workshops Directory' },
     { href: '/resource-persons', icon: '👥', label: 'Resource Persons Directory' },
     { href: '/workshops/new', icon: '➕', label: 'Schedule New Workshop' },
@@ -124,6 +119,7 @@ export default function AppShell({ children }: AppShellProps) {
     if (href === '/budget-forecasting') return pathname.startsWith('/budget-forecasting');
     if (href === '/reports') return pathname.startsWith('/reports') || pathname.startsWith('/monitoring');
     if (href === '/resource-persons') return pathname.startsWith('/resource-persons') && pathname !== '/resource-persons/new';
+    if (href === '/super-admin') return pathname.startsWith('/super-admin');
     return pathname === href || pathname.startsWith(href + '/');
   };
 
@@ -193,28 +189,6 @@ export default function AppShell({ children }: AppShellProps) {
 
         {/* Navigation List matching sketch */}
         <div style={{ flex: 1, display: 'flex', flexDirection: 'column', overflowY: 'auto' }}>
-          {/* Primary Nav Links */}
-          <nav style={{ display: 'flex', flexDirection: 'column' }}>
-            {primaryNavItems.map((item) => {
-              const active = isActive(item.href);
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => setMobileNavOpen(false)}
-                  className={`hamburger-nav-item ${active ? 'active' : ''}`}
-                >
-                  <span style={{ fontSize: '1rem', fontWeight: active ? 700 : 500 }}>
-                    {item.label}
-                  </span>
-                  {active && (
-                    <span style={{ color: '#FFBE29', fontSize: '1.2rem', lineHeight: 1 }}>•</span>
-                  )}
-                </Link>
-              );
-            })}
-          </nav>
-
           {/* Workshop Operations / Shortcuts */}
           <div style={{ padding: '1.25rem 1.15rem 0.5rem', marginTop: '0.5rem' }}>
             <div style={{
@@ -268,6 +242,44 @@ export default function AppShell({ children }: AppShellProps) {
               })}
             </div>
           </div>
+
+          {/* Administration (Super Admin / Admin) */}
+          {(user?.roleId === 'role-super-admin' || user?.canManageOrganizations || user?.canManageUsers) && (
+            <div style={{ padding: '0.75rem 1.15rem 0.5rem' }}>
+              <div style={{
+                fontSize: '0.68rem',
+                color: 'rgba(255,255,255,0.5)',
+                textTransform: 'uppercase',
+                letterSpacing: '0.06em',
+                fontWeight: 700,
+                marginBottom: '0.5rem',
+              }}>
+                Administration
+              </div>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
+                <Link
+                  href="/super-admin"
+                  onClick={() => setMobileNavOpen(false)}
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '0.6rem',
+                    padding: '0.55rem 0.75rem',
+                    borderRadius: '6px',
+                    color: isActive('/super-admin') ? '#FFBE29' : 'rgba(255,255,255,0.85)',
+                    background: isActive('/super-admin') ? 'rgba(255,255,255,0.14)' : 'transparent',
+                    fontSize: '0.84rem',
+                    fontWeight: isActive('/super-admin') ? 600 : 400,
+                    textDecoration: 'none',
+                    transition: 'all 120ms ease',
+                  }}
+                >
+                  <span>🛡️</span>
+                  <span>Super Admin Console</span>
+                </Link>
+              </div>
+            </div>
+          )}
         </div>
 
         {/* Bottom User Profile & Logout matching sketch */}

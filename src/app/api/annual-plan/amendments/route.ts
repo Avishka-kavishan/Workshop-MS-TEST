@@ -101,7 +101,8 @@ export async function POST(request: NextRequest) {
     const user = session.user as any;
     const isPlanningOrAdmin =
       user.organizationId === 'org-moe-planning' ||
-            user.roleId === 'role-admin';
+            user.roleId === 'role-admin' ||
+      user.roleId === 'role-super-admin';
 
     if (!isPlanningOrAdmin) {
       return NextResponse.json(
@@ -181,6 +182,7 @@ export async function DELETE(request: NextRequest) {
     const isPlanningOrAdmin =
       user.organizationId === 'org-moe-planning' ||
             user.roleId === 'role-admin' ||
+      user.roleId === 'role-super-admin' ||
       user.roleId === 'admin';
 
     if (!isPlanningOrAdmin) {

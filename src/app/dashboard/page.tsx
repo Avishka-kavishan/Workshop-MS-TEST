@@ -13,6 +13,14 @@ export default function DashboardPage() {
   const [places, setPlaces] = useState<any[]>([]);
   const [resourcePersons, setResourcePersons] = useState<any[]>([]);
   const [notifications, setNotifications] = useState<any[]>([]);
+  const [branchProgress, setBranchProgress] = useState<any[]>([]);
+  const [branchSummary, setBranchSummary] = useState<any>({
+    totalBranches: 0,
+    avgOverallProgress: 0,
+    totalAipActivities: 0,
+    approvedPlans: 0,
+  });
+  const [branchSearch, setBranchSearch] = useState('');
   const [searchQuery, setSearchQuery] = useState('');
   const [loading, setLoading] = useState(true);
 
@@ -20,11 +28,12 @@ export default function DashboardPage() {
 
   const loadDashboard = async () => {
     try {
-      const [wsRes, orgRes, notifRes, rpRes] = await Promise.all([
+      const [wsRes, orgRes, notifRes, rpRes, bpRes] = await Promise.all([
         fetch('/api/workshops'),
         fetch('/api/organizations'),
         fetch('/api/notifications'),
         fetch('/api/resource-persons'),
+        fetch('/api/dashboard/branch-progress'),
       ]);
 
       if (wsRes.ok) {
@@ -45,6 +54,12 @@ export default function DashboardPage() {
       if (rpRes.ok) {
         const rpJson = await rpRes.json();
         setResourcePersons(rpJson.resourcePersons || []);
+      }
+
+      if (bpRes.ok) {
+        const bpJson = await bpRes.json();
+        setBranchProgress(bpJson.branchProgress || []);
+        if (bpJson.summary) setBranchSummary(bpJson.summary);
       }
     } catch (err) {
       console.error('Failed to load dashboard data', err);
@@ -573,6 +588,137 @@ export default function DashboardPage() {
             />
           </div>
 
+        </div>
+
+        {/* ── Overall Branch Progress Section ── */}
+        <div className="card" style={{ marginTop: '1.5rem', padding: '1.25rem' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem', marginBottom: '1rem' }}>
+            <div>
+              <h2 style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--primary)', margin: 0 }}>
+                📊 Overall Branch Progress
+              </h2>
+              <p style={{ fontSize: '0.82rem', color: 'var(--text-secondary)', margin: '0.2rem 0 0' }}>
+                Workshops &amp; Annual Implementation Plan (AIP) progress across active branches
+              </p>
+            </div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
+              <span style={{ padding: '0.3rem 0.7rem', borderRadius: '999px', background: 'var(--primary-10)', color: 'var(--primary)', fontSize: '0.78rem', fontWeight: 700 }}>
+                🏛️ {branchSummary.totalBranches} Branches
+              </span>
+              <span style={{ padding: '0.3rem 0.7rem', borderRadius: '999px', background: '#dcfce7', color: '#166534', fontSize: '0.78rem', fontWeight: 700 }}>
+                ✅ {branchSummary.approvedPlans} Approved AIPs
+              </span>
+              <span style={{ padding: '0.3rem 0.7rem', borderRadius: '999px', background: 'var(--teal-10)', color: 'var(--teal)', fontSize: '0.78rem', fontWeight: 700 }}>
+                📈 Avg Progress: {branchSummary.avgOverallProgress}%
+              </span>
+              <input
+                type="text"
+                className="form-input"
+                placeholder="Filter branch..."
+                value={branchSearch}
+                onChange={(e) => setBranchSearch(e.target.value)}
+                style={{ maxWidth: '200px', padding: '0.35rem 0.65rem', fontSize: '0.82rem' }}
+              />
+            </div>
+          </div>
+
+          <div style={{ overflowX: 'auto', maxHeight: '380px', overflowY: 'auto' }}>
+            <table className="data-table" style={{ width: '100%', borderCollapse: 'collapse' }}>
+              <thead>
+                <tr>
+                  <th style={{ textAlign: 'left', padding: '0.65rem' }}>Branch</th>
+                  <th style={{ textAlign: 'center', padding: '0.65rem' }}>Workshops (Done / Total)</th>
+                  <th style={{ textAlign: 'center', padding: '0.65rem' }}>AIP Status</th>
+                  <th style={{ textAlign: 'center', padding: '0.65rem' }}>AIP Activities</th>
+                  <th style={{ textAlign: 'center', padding: '0.65rem' }}>Physical %</th>
+                  <th style={{ textAlign: 'center', padding: '0.65rem' }}>Financial %</th>
+                  <th style={{ textAlign: 'left', padding: '0.65rem', minWidth: '150px' }}>Overall Progress</th>
+                </tr>
+              </thead>
+              <tbody>
+                {branchProgress
+                  .filter((b) =>
+                    !branchSearch ||
+                    b.branchName.toLowerCase().includes(branchSearch.toLowerCase()) ||
+                    (b.code || '').toLowerCase().includes(branchSearch.toLowerCase())
+                  )
+                  .map((b) => (
+                    <tr key={b.branchId} style={{ borderTop: '1px solid var(--border-light)' }}>
+                      <td style={{ padding: '0.65rem', fontWeight: 600, fontSize: '0.86rem' }}>
+                        {b.branchName}
+                        {b.code && (
+                          <span style={{ marginLeft: '0.45rem', fontSize: '0.72rem', color: 'var(--text-tertiary)', fontFamily: 'monospace' }}>
+                            ({b.code})
+                          </span>
+                        )}
+                      </td>
+                      <td style={{ padding: '0.65rem', textAlign: 'center', fontSize: '0.84rem' }}>
+                        <strong>{b.completedWorkshops}</strong> / {b.totalWorkshops}
+                      </td>
+                      <td style={{ padding: '0.65rem', textAlign: 'center' }}>
+                        <span
+                          style={{
+                            display: 'inline-block',
+                            padding: '0.2rem 0.55rem',
+                            borderRadius: '999px',
+                            fontSize: '0.74rem',
+                            fontWeight: 700,
+                            background:
+                              b.aipStatus === 'Approved'
+                                ? '#dcfce7'
+                                : b.aipStatus === 'Submitted'
+                                ? '#fef3c7'
+                                : 'var(--gray-100)',
+                            color:
+                              b.aipStatus === 'Approved'
+                                ? '#166534'
+                                : b.aipStatus === 'Submitted'
+                                ? '#92400e'
+                                : 'var(--text-secondary)',
+                          }}
+                        >
+                          {b.aipStatus}
+                        </span>
+                      </td>
+                      <td style={{ padding: '0.65rem', textAlign: 'center', fontSize: '0.84rem' }}>
+                        {b.aipActivityCount}
+                      </td>
+                      <td style={{ padding: '0.65rem', textAlign: 'center', fontSize: '0.84rem', fontWeight: 600 }}>
+                        {b.physicalProgressPct}%
+                      </td>
+                      <td style={{ padding: '0.65rem', textAlign: 'center', fontSize: '0.84rem', fontWeight: 600 }}>
+                        {b.financialProgressPct}%
+                      </td>
+                      <td style={{ padding: '0.65rem' }}>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                          <div style={{ flex: 1, height: '8px', background: 'var(--gray-100)', borderRadius: '999px', overflow: 'hidden' }}>
+                            <div
+                              style={{
+                                width: `${b.overallProgressPct}%`,
+                                height: '100%',
+                                background: b.overallProgressPct >= 75 ? '#10b981' : b.overallProgressPct >= 40 ? '#f59e0b' : 'var(--primary)',
+                                borderRadius: '999px',
+                                transition: 'width 250ms ease',
+                              }}
+                            />
+                          </div>
+                          <span style={{ fontSize: '0.78rem', fontWeight: 700, minWidth: '34px', textAlign: 'right' }}>
+                            {b.overallProgressPct}%
+                          </span>
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
+                {branchProgress.length === 0 && (
+                  <tr>
+                    <td colSpan={7} style={{ padding: '1.5rem', textAlign: 'center', color: 'var(--text-secondary)' }}>
+                      {loading ? 'Loading branch progress...' : 'No branch progress data available.'}
+                    </td>
+                  </tr>
+                )}
+              </tbody>
+            </table>
+          </div>
         </div>
       </div>
     </AppShell>

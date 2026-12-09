@@ -18,6 +18,7 @@ export async function POST(request: NextRequest) {
     const isPlanningOrAdmin =
       user.organizationId === 'org-moe-planning' ||
             user.roleId === 'role-admin' ||
+      user.roleId === 'role-super-admin' ||
       user.roleId === 'admin';
 
     if (!isPlanningOrAdmin) {

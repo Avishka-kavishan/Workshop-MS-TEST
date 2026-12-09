@@ -1179,8 +1179,8 @@ export default function AnnualPlanPage() {
               )
             )}
 
-            {/* Add Activity: In Original Plan, open to branch. In Amendments, only Planning/Admin can add new activity items */}
-            {(selectedAmendmentNumber === 0 ? plan?.status !== 'Approved' : isPrivileged) && (
+            {/* Add Activity: Available in Original Plan (even after approval) and for Planning/Admin in Amendments */}
+            {(selectedAmendmentNumber === 0 || isPrivileged) && (
               <button
                 onClick={handleOpenAddModal}
                 style={{
@@ -2873,7 +2873,7 @@ export default function AnnualPlanPage() {
       )}
 
       {isModalOpen && (() => {
-        const isBaselineLocked = (selectedAmendmentNumber > 0 && !isPrivileged) || (selectedAmendmentNumber === 0 && plan?.status === 'Approved' && !isPrivileged);
+        const isBaselineLocked = Boolean(editingActivity) && ((selectedAmendmentNumber > 0 && !isPrivileged) || (selectedAmendmentNumber === 0 && plan?.status === 'Approved' && !isPrivileged));
         return (
         <div style={{
           position: 'fixed',

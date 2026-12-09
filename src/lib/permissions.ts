@@ -23,6 +23,26 @@ export function getPermittedTargetOrganizations(
   return allOrgs;
 }
 
+export function isSuperAdmin(user: { roleId?: string; roleName?: string; username?: string } | null | undefined): boolean {
+  if (!user) return false;
+  return (
+    user.roleId === 'role-super-admin' ||
+    user.roleName === 'Super Administrator' ||
+    user.username === 'superadmin'
+  );
+}
+
+export function isAdminOrSuperAdmin(user: { roleId?: string; roleName?: string; username?: string } | null | undefined): boolean {
+  if (!user) return false;
+  return (
+    isSuperAdmin(user) ||
+    user.roleId === 'role-admin' ||
+    user.roleName === 'System Administrator' ||
+    user.roleName?.toLowerCase().includes('admin') ||
+    user.username === 'admin'
+  );
+}
+
 /**
  * Check if user can view a workshop.
  *
@@ -41,12 +61,10 @@ export function canUserViewWorkshop(
 ): boolean {
   if (!user) return false;
 
-  // System Administrator sees all workshops
+  // System Administrator & Super Administrator see all workshops
   if (
     allowAdminAll ||
-    user.roleName === 'System Administrator' ||
-    user.roleName?.toLowerCase().includes('admin') ||
-    user.username === 'admin'
+    isAdminOrSuperAdmin(user)
   ) {
     return true;
   }
@@ -98,11 +116,7 @@ export function canUserManageParticipants(
 ): boolean {
   if (!user || !workshop) return false;
 
-  if (
-    user.roleName === 'System Administrator' ||
-    user.roleName?.toLowerCase().includes('admin') ||
-    user.username === 'admin'
-  ) {
+  if (isAdminOrSuperAdmin(user)) {
     return true;
   }
 
@@ -149,12 +163,8 @@ export function canUserRescheduleWorkshop(
 ): boolean {
   if (!user || !workshop) return false;
 
-  // 1. System Administrator
-  if (
-    user.roleName === 'System Administrator' ||
-    user.roleName?.toLowerCase().includes('admin') ||
-    user.username === 'admin'
-  ) {
+  // 1. System Administrator / Super Administrator
+  if (isAdminOrSuperAdmin(user)) {
     return true;
   }
 

@@ -66,6 +66,7 @@ const organizations = [
 
 // ── User Roles ──────────────────────────────────────────────────────
 const userRoles = [
+  { id: 'role-super-admin', name: 'Super Administrator', description: 'Highest system authority: manages branches, activates/deactivates units, registers users, and oversees all modules', canCreateWorkshop: true, canApproveWorkshop: true, canManageUsers: true, canViewReports: true, canManageOrganizations: true },
   { id: 'role-admin', name: 'System Administrator', description: 'Full system access', canCreateWorkshop: true, canApproveWorkshop: false, canManageUsers: true, canViewReports: true, canManageOrganizations: true },
   { id: 'role-moe-officer', name: 'MOE Officer / Planner', description: 'Creates and schedules workshops', canCreateWorkshop: true, canApproveWorkshop: false, canManageUsers: false, canViewReports: true, canManageOrganizations: false },
   { id: 'role-place-coordinator', name: 'Place Coordinator / Officer', description: 'Receives workshop notifications, assigns trainees & resource persons, exports Excel', canCreateWorkshop: true, canApproveWorkshop: false, canManageUsers: false, canViewReports: true, canManageOrganizations: false },
@@ -75,6 +76,7 @@ const userRoles = [
 const passwordHash = bcrypt.hashSync('password123', 10);
 
 const users = [
+  { id: 'user-super-admin', username: 'superadmin', passwordHash, fullName: 'Super Administrator', email: 'superadmin@moe.gov.lk', designation: 'Super Administrator', organizationId: 'org-moe', roleId: 'role-super-admin', isActive: true, createdAt: now },
   { id: 'user-admin', username: 'admin', passwordHash, fullName: 'MOE Data Management Branch', email: 'data.management@moe.gov.lk', designation: 'Data Management Branch', organizationId: 'org-moe-data', roleId: 'role-admin', isActive: true, createdAt: now },
   { id: 'user-planning-officer', username: 'planning.officer', passwordHash, fullName: 'MOE Planning Branch', email: 'planning@moe.gov.lk', designation: 'Planning Branch', organizationId: 'org-moe-planning', roleId: 'role-moe-officer', isActive: true, createdAt: now },
   { id: 'user-ict-officer', username: 'ict.officer', passwordHash, fullName: 'MOE ICT Branch', email: 'ict@moe.gov.lk', designation: 'ICT Branch', organizationId: 'org-moe-ict', roleId: 'role-moe-officer', isActive: true, createdAt: now },

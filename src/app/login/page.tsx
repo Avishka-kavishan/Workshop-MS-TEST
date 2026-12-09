@@ -52,6 +52,14 @@ export default function LoginPage() {
 
     const demoAccounts = [
     {
+      level: 'Super Administrator',
+      name: 'Super Admin Console',
+      role: 'Branch & User Registration Authority',
+      username: 'superadmin',
+      desc: 'Add, activate, or deactivate branches and register new branches and users.',
+      badgeColor: '#00534E',
+    },
+    {
       level: 'Level 1 – Organizing Branch',
       name: 'MOE Planning Branch',
       role: 'Planning & Statistics Branch',

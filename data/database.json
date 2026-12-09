@@ -2190,6 +2190,16 @@
   ],
   "userRoles": [
     {
+      "id": "role-super-admin",
+      "name": "Super Administrator",
+      "description": "Highest system authority: manages branches, activates/deactivates units, registers users, and oversees all modules",
+      "canCreateWorkshop": true,
+      "canApproveWorkshop": true,
+      "canManageUsers": true,
+      "canViewReports": true,
+      "canManageOrganizations": true
+    },
+    {
       "id": "role-moe-officer",
       "name": "MOE Officer / Planner",
       "description": "Creates and schedules workshops",
@@ -2221,6 +2231,18 @@
     }
   ],
   "users": [
+    {
+      "id": "user-super-admin",
+      "username": "superadmin",
+      "passwordHash": "$2b$10$CNlMYKJUynNp6xULKrJPJe1ocUNPkjSQBacOjyE0m0rq.ngo3VUWe",
+      "fullName": "Super Administrator",
+      "email": "superadmin@moe.gov.lk",
+      "designation": "Super Administrator",
+      "organizationId": "org-moe",
+      "roleId": "role-super-admin",
+      "isActive": true,
+      "createdAt": "2026-12-09T05:32:17.441Z"
+    },
     {
       "id": "user-colombo-it",
       "username": "colombo.it",
@@ -2282,7 +2304,7 @@
       "organizationId": "org-moe-ict",
       "roleId": "role-moe-officer",
       "isActive": true,
-      "lastLogin": "2026-11-09T09:56:56.351Z",
+      "lastLogin": "2026-12-09T05:34:39.195Z",
       "createdAt": "2026-09-28T06:03:41.165Z"
     },
     {

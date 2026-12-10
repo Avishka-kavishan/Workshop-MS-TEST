@@ -12,6 +12,16 @@ export default function LoginPage() {
   const [rememberMe, setRememberMe] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+  const [isSignUp, setIsSignUp] = useState(false);
+  const [signUpSaving, setSignUpSaving] = useState(false);
+  const [signUpSuccess, setSignUpSuccess] = useState('');
+  const [signUpForm, setSignUpForm] = useState({
+    fullName: '',
+    email: '',
+    branchName: '',
+    phone: '',
+    message: '',
+  });
 
   useEffect(() => {
     try {
@@ -55,6 +65,32 @@ export default function LoginPage() {
         localStorage.removeItem('wms_remember_me');
       }
       router.push('/dashboard');
+    }
+  };
+
+  const handleSignUp = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setSignUpSaving(true);
+    setError('');
+    setSignUpSuccess('');
+    try {
+      const res = await fetch('/api/admin-messages', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(signUpForm),
+      });
+      const json = await res.json();
+      if (!res.ok) {
+        setError(json.error || 'Failed to send sign-up request.');
+        setSignUpSaving(false);
+        return;
+      }
+      setSignUpSuccess(json.message || 'Your sign-up request has been sent to the Super Administrator.');
+      setSignUpForm({ fullName: '', email: '', branchName: '', phone: '', message: '' });
+    } catch {
+      setError('Network error while sending sign-up request.');
+    } finally {
+      setSignUpSaving(false);
     }
   };
 
@@ -158,12 +194,33 @@ export default function LoginPage() {
                 marginBottom: '0.25rem',
               }}
             >
-              Sign In
+              {isSignUp ? 'Sign Up Request' : 'Sign In'}
             </h2>
             <p style={{ color: 'var(--text-tertiary)', fontSize: '0.85rem', margin: 0 }}>
-              Enter your organizational credentials to continue
+              {isSignUp
+                ? 'Send an account request message to the Super Administrator'
+                : 'Enter your organizational credentials to continue'}
             </p>
           </div>
+
+          {signUpSuccess && (
+            <div
+              role="status"
+              style={{
+                padding: '0.75rem 0.9rem',
+                borderRadius: 'var(--radius-md)',
+                background: '#ecfdf5',
+                border: '1px solid #10b981',
+                color: '#065f46',
+                fontSize: '0.84rem',
+                lineHeight: 1.4,
+                marginBottom: '1.25rem',
+                fontWeight: 600,
+              }}
+            >
+              ✅ {signUpSuccess}
+            </div>
+          )}
 
           {error && (
             <div
@@ -202,7 +259,114 @@ export default function LoginPage() {
             </div>
           )}
 
-          <form onSubmit={handleLogin}>
+          {isSignUp ? (
+            <form onSubmit={handleSignUp} style={{ display: 'flex', flexDirection: 'column', gap: '0.9rem' }}>
+              <div>
+                <label htmlFor="su-fullname" className="form-label" style={{ marginBottom: '0.3rem' }}>
+                  Full Name *
+                </label>
+                <input
+                  id="su-fullname"
+                  type="text"
+                  className="form-input"
+                  value={signUpForm.fullName}
+                  onChange={(e) => setSignUpForm({ ...signUpForm, fullName: e.target.value })}
+                  placeholder="e.g. Kandy Zone ICT Officer"
+                  required
+                />
+              </div>
+              <div>
+                <label htmlFor="su-email" className="form-label" style={{ marginBottom: '0.3rem' }}>
+                  Email *
+                </label>
+                <input
+                  id="su-email"
+                  type="email"
+                  className="form-input"
+                  value={signUpForm.email}
+                  onChange={(e) => setSignUpForm({ ...signUpForm, email: e.target.value })}
+                  placeholder="e.g. officer@moe.gov.lk"
+                  required
+                />
+              </div>
+              <div>
+                <label htmlFor="su-branch" className="form-label" style={{ marginBottom: '0.3rem' }}>
+                  Branch / Zone / Province *
+                </label>
+                <input
+                  id="su-branch"
+                  type="text"
+                  className="form-input"
+                  value={signUpForm.branchName}
+                  onChange={(e) => setSignUpForm({ ...signUpForm, branchName: e.target.value })}
+                  placeholder="e.g. Kandy Zonal Education Office"
+                  required
+                />
+              </div>
+              <div>
+                <label htmlFor="su-phone" className="form-label" style={{ marginBottom: '0.3rem' }}>
+                  Phone
+                </label>
+                <input
+                  id="su-phone"
+                  type="text"
+                  className="form-input"
+                  value={signUpForm.phone}
+                  onChange={(e) => setSignUpForm({ ...signUpForm, phone: e.target.value })}
+                  placeholder="07x-xxxxxxx"
+                />
+              </div>
+              <div>
+                <label htmlFor="su-message" className="form-label" style={{ marginBottom: '0.3rem' }}>
+                  Message
+                </label>
+                <textarea
+                  id="su-message"
+                  className="form-input"
+                  rows={2}
+                  value={signUpForm.message}
+                  onChange={(e) => setSignUpForm({ ...signUpForm, message: e.target.value })}
+                  placeholder="Optional message to Super Administrator..."
+                  style={{ resize: 'vertical' }}
+                />
+              </div>
+              <button
+                type="submit"
+                className="btn btn-primary"
+                disabled={signUpSaving}
+                style={{
+                  width: '100%',
+                  justifyContent: 'center',
+                  padding: '0.8rem 1rem',
+                  fontSize: '0.95rem',
+                  fontWeight: 600,
+                  borderRadius: 'var(--radius-md)',
+                }}
+              >
+                {signUpSaving ? 'Sending...' : 'Send Sign Up Request'}
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setIsSignUp(false);
+                  setError('');
+                  setSignUpSuccess('');
+                }}
+                style={{
+                  background: 'transparent',
+                  border: 'none',
+                  color: 'var(--primary)',
+                  fontSize: '0.85rem',
+                  fontWeight: 600,
+                  cursor: 'pointer',
+                  padding: '0.25rem',
+                }}
+              >
+                ← Back to Login
+              </button>
+            </form>
+          ) : (
+            <form onSubmit={handleLogin}>
             <div className="form-group" style={{ marginBottom: '1.1rem' }}>
               <label htmlFor="username" className="form-label" style={{ marginBottom: '0.4rem' }}>
                 Username
@@ -348,7 +512,34 @@ export default function LoginPage() {
             >
               {loading ? <div className="spinner" /> : 'Login'}
             </button>
+
+            <div style={{ textAlign: 'center', marginTop: '1rem' }}>
+              <span style={{ fontSize: '0.84rem', color: 'var(--text-tertiary)' }}>
+                Don&apos;t have an account?{' '}
+              </span>
+              <button
+                type="button"
+                onClick={() => {
+                  setIsSignUp(true);
+                  setError('');
+                  setSignUpSuccess('');
+                }}
+                style={{
+                  background: 'transparent',
+                  border: 'none',
+                  color: 'var(--primary)',
+                  fontSize: '0.84rem',
+                  fontWeight: 700,
+                  cursor: 'pointer',
+                  padding: 0,
+                  textDecoration: 'underline',
+                }}
+              >
+                Sign Up
+              </button>
+            </div>
           </form>
+          )}
         </div>
 
         {/* Footer */}

@@ -36,6 +36,7 @@ export interface DbSchema {
   aipAmendments: AipAmendment[];
   aipPlans: AipPlan[];
   aipActivities: AipActivity[];
+  adminMessages?: AdminMessage[];
 }
 
 export interface OrganizationType {
@@ -218,6 +219,18 @@ export interface ResourcePerson {
   updatedAt: string;
 }
 
+export interface AdminMessage {
+  id: string;
+  fullName: string;
+  username?: string;
+  email: string;
+  phone?: string;
+  branchName: string;
+  message: string;
+  isRead: boolean;
+  createdAt: string;
+}
+
 export interface Notification {
   id: string;
   recipientOrgId: string;
@@ -389,6 +402,7 @@ function readJsonFile(): DbSchema {
       aipAmendments: [],
       aipPlans: [],
       aipActivities: [],
+      adminMessages: [],
     };
     writeJsonFile(emptyDb);
     return emptyDb;
@@ -402,6 +416,7 @@ function readJsonFile(): DbSchema {
     if (!parsed.aipAmendments) parsed.aipAmendments = [];
     if (!parsed.aipPlans) parsed.aipPlans = [];
     if (!parsed.aipActivities) parsed.aipActivities = [];
+    if (!parsed.adminMessages) parsed.adminMessages = [];
     return parsed as DbSchema;
   } catch (err) {
     console.error('Error reading JSON database file:', err);

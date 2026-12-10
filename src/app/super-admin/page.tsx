@@ -51,16 +51,29 @@ interface RoleItem {
   description: string;
 }
 
+interface AdminMessageItem {
+  id: string;
+  fullName: string;
+  username?: string;
+  email: string;
+  phone?: string;
+  branchName: string;
+  message: string;
+  isRead: boolean;
+  createdAt: string;
+}
+
 export default function SuperAdminPage() {
   const { data: session, status } = useSession();
   const currentUser = session?.user as any;
 
-  type AdminViewTab = 'users' | 'moe' | 'zones' | 'schools' | 'provinces' | 'all';
+  type AdminViewTab = 'users' | 'moe' | 'zones' | 'schools' | 'provinces' | 'all' | 'messages';
   const [activeTab, setActiveTab] = useState<AdminViewTab>('moe');
   const [organizations, setOrganizations] = useState<OrgItem[]>([]);
   const [orgTypes, setOrgTypes] = useState<OrgType[]>([]);
   const [users, setUsers] = useState<UserItem[]>([]);
   const [roles, setRoles] = useState<RoleItem[]>([]);
+  const [adminMessages, setAdminMessages] = useState<AdminMessageItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [feedback, setFeedback] = useState<{ type: 'success' | 'error'; message: string } | null>(null);
 
@@ -161,9 +174,10 @@ export default function SuperAdminPage() {
   const loadData = async () => {
     setLoading(true);
     try {
-      const [orgRes, userRes] = await Promise.all([
+      const [orgRes, userRes, msgRes] = await Promise.all([
         fetch('/api/organizations'),
         fetch('/api/users'),
+        fetch('/api/admin-messages'),
       ]);
       if (orgRes.ok) {
         const orgJson = await orgRes.json();
@@ -174,6 +188,10 @@ export default function SuperAdminPage() {
         const userJson = await userRes.json();
         setUsers(userJson.users || []);
         setRoles(userJson.roles || []);
+      }
+      if (msgRes.ok) {
+        const msgJson = await msgRes.json();
+        setAdminMessages(msgJson.messages || []);
       }
     } catch (err) {
       console.error('Failed to load super admin data:', err);
@@ -194,6 +212,25 @@ export default function SuperAdminPage() {
     setFeedback({ type, message });
     setTimeout(() => setFeedback(null), 4500);
   };
+
+  const handleMarkMessageRead = async (id?: string) => {
+    try {
+      const res = await fetch('/api/admin-messages', {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(id ? { id } : { markAllRead: true }),
+      });
+      if (res.ok) {
+        setAdminMessages((prev) =>
+          prev.map((m) => (!id || m.id === id ? { ...m, isRead: true } : m))
+        );
+      }
+    } catch (err) {
+      console.error('Failed to mark message read:', err);
+    }
+  };
+
+  const unreadMessageCount = adminMessages.filter((m) => !m.isRead).length;
 
   const handleToggleBranchStatus = async (org: OrgItem) => {
     try {
@@ -532,6 +569,13 @@ export default function SuperAdminPage() {
               { key: 'schools' as const, label: `🏫 Schools (${schoolCount})` },
               { key: 'provinces' as const, label: `📍 Provinces (${provinceCount})` },
               { key: 'all' as const, label: `📊 All Units (${organizations.length})` },
+              {
+                key: 'messages' as const,
+                label:
+                  unreadMessageCount > 0
+                    ? `💬 Messages (${adminMessages.length} • ${unreadMessageCount} new)`
+                    : `💬 Messages (${adminMessages.length})`,
+              },
             ]
           ).map((t) => (
             <button
@@ -555,7 +599,7 @@ export default function SuperAdminPage() {
         </div>
 
         {/* Organizations / Category Tab */}
-        {activeTab !== 'users' && (
+        {activeTab !== 'users' && activeTab !== 'messages' && (
           <div className="card" style={{ padding: '1.25rem' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem', marginBottom: '1rem' }}>
               <div style={{ display: 'flex', gap: '0.5rem' }}>
@@ -805,6 +849,137 @@ export default function SuperAdminPage() {
                     <tr>
                       <td colSpan={6} style={{ padding: '2rem', textAlign: 'center', color: 'var(--text-secondary)' }}>
                         No users match your filter.
+                      </td>
+                    </tr>
+                  )}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        )}
+
+        {/* Messages Tab */}
+        {activeTab === 'messages' && (
+          <div className="card" style={{ padding: '1.25rem' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem', marginBottom: '1rem' }}>
+              <div>
+                <h2 style={{ fontSize: '1.05rem', fontWeight: 700, color: 'var(--primary)', margin: 0 }}>
+                  💬 Sign-Up Requests &amp; Messages
+                </h2>
+                <p style={{ fontSize: '0.82rem', color: 'var(--text-secondary)', margin: '0.2rem 0 0' }}>
+                  Account requests submitted from the login page
+                </p>
+              </div>
+              {unreadMessageCount > 0 && (
+                <button
+                  type="button"
+                  className="btn btn-secondary btn-sm"
+                  onClick={() => handleMarkMessageRead()}
+                >
+                  ✓ Mark All as Read
+                </button>
+              )}
+            </div>
+
+            <div style={{ overflowX: 'auto' }}>
+              <table className="data-table" style={{ width: '100%', borderCollapse: 'collapse' }}>
+                <thead>
+                  <tr>
+                    <th style={{ textAlign: 'left', padding: '0.75rem' }}>Sender</th>
+                    <th style={{ textAlign: 'left', padding: '0.75rem' }}>Requested Branch / Unit</th>
+                    <th style={{ textAlign: 'left', padding: '0.75rem' }}>Message</th>
+                    <th style={{ textAlign: 'left', padding: '0.75rem' }}>Received</th>
+                    <th style={{ textAlign: 'center', padding: '0.75rem' }}>Status</th>
+                    <th style={{ textAlign: 'right', padding: '0.75rem' }}>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {adminMessages.map((m) => (
+                    <tr
+                      key={m.id}
+                      style={{
+                        borderTop: '1px solid var(--border-light)',
+                        background: m.isRead ? 'transparent' : 'rgba(141, 21, 58, 0.03)',
+                      }}
+                    >
+                      <td style={{ padding: '0.75rem' }}>
+                        <div style={{ fontWeight: 700 }}>{m.fullName}</div>
+                        <div style={{ fontSize: '0.78rem', color: 'var(--text-secondary)' }}>{m.email}</div>
+                        {m.phone && (
+                          <div style={{ fontSize: '0.75rem', color: 'var(--text-tertiary)' }}>{m.phone}</div>
+                        )}
+                      </td>
+                      <td style={{ padding: '0.75rem', fontWeight: 600, fontSize: '0.86rem' }}>{m.branchName}</td>
+                      <td style={{ padding: '0.75rem', fontSize: '0.84rem', color: 'var(--text-secondary)', maxWidth: '320px' }}>
+                        {m.message}
+                      </td>
+                      <td style={{ padding: '0.75rem', fontSize: '0.8rem', color: 'var(--text-tertiary)', whiteSpace: 'nowrap' }}>
+                        {new Date(m.createdAt).toLocaleString()}
+                      </td>
+                      <td style={{ padding: '0.75rem', textAlign: 'center' }}>
+                        <span
+                          style={{
+                            display: 'inline-block',
+                            padding: '0.2rem 0.6rem',
+                            borderRadius: '999px',
+                            fontSize: '0.74rem',
+                            fontWeight: 700,
+                            background: m.isRead ? 'var(--gray-100)' : '#fef3c7',
+                            color: m.isRead ? 'var(--text-secondary)' : '#92400e',
+                          }}
+                        >
+                          {m.isRead ? 'Read' : 'New'}
+                        </span>
+                      </td>
+                      <td style={{ padding: '0.75rem', textAlign: 'right', whiteSpace: 'nowrap' }}>
+                        <div style={{ display: 'inline-flex', gap: '0.45rem' }}>
+                          {!m.isRead && (
+                            <button
+                              type="button"
+                              className="btn btn-secondary btn-sm"
+                              onClick={() => handleMarkMessageRead(m.id)}
+                            >
+                              Mark Read
+                            </button>
+                          )}
+                          <button
+                            type="button"
+                            className="btn btn-primary btn-sm"
+                            onClick={() => {
+                              if (!m.isRead) handleMarkMessageRead(m.id);
+                              const matchedOrg = organizations.find(
+                                (o) =>
+                                  getOrgCategory(o.typeId) !== null &&
+                                  !users.some((u) => u.organizationId === o.id) &&
+                                  o.name.toLowerCase().includes(m.branchName.toLowerCase())
+                              );
+                              const targetCat = matchedOrg ? getOrgCategory(matchedOrg.typeId) || 'moe' : 'moe';
+                              const fallbackOrg = filterUserOrgs(targetCat, '')[0];
+                              setUserOrgCategory(targetCat);
+                              setUserOrgSearch('');
+                              setUserForm({
+                                fullName: m.fullName,
+                                username: m.username || m.email.split('@')[0],
+                                password: '',
+                                organizationId: matchedOrg?.id || fallbackOrg?.id || '',
+                                designation: '',
+                                email: m.email,
+                                phone: m.phone || '',
+                                isActive: true,
+                              });
+                              setShowUserModal(true);
+                            }}
+                          >
+                            Register User
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
+                  {adminMessages.length === 0 && (
+                    <tr>
+                      <td colSpan={6} style={{ padding: '2rem', textAlign: 'center', color: 'var(--text-secondary)' }}>
+                        No sign-up messages yet.
                       </td>
                     </tr>
                   )}

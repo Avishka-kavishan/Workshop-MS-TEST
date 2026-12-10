@@ -131,16 +131,20 @@ export default function AppShell({ children }: AppShellProps) {
             <div style={{
               width: '40px',
               height: '40px',
-              background: 'rgba(255,255,255,0.16)',
+              background: 'rgba(255,255,255,0.92)',
               borderRadius: '8px',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              fontSize: '1.35rem',
-              border: '1px solid rgba(255,255,255,0.25)',
+              padding: '4px',
+              border: '1px solid rgba(255,255,255,0.35)',
               boxShadow: '0 2px 6px rgba(0,0,0,0.15)',
             }}>
-              🎓
+              <img
+                src="/moe-emblem.png"
+                alt="Ministry of Education"
+                style={{ width: '100%', height: '100%', objectFit: 'contain' }}
+              />
             </div>
             <div>
               <div style={{ fontWeight: 700, fontSize: '0.92rem', color: '#fff', lineHeight: 1.25 }}>

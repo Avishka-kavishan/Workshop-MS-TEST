@@ -27,12 +27,17 @@ export async function GET(req: NextRequest) {
   // Helper: get type info
   const getTypeInfo = (typeId: string) => orgTypes.find((t) => t.id === typeId);
 
+  const isBranchUnit = (o: typeof allOrgs[0]) =>
+    o.unitType === 'branch' ||
+    o.typeId === 'ot-branch' ||
+    (o.typeId === 'ot-moe' && o.parentId === 'org-moe');
+
   // Helper: enrich organization with type info and children count
   const enrichOrg = (org: typeof allOrgs[0]) => {
     const type = getTypeInfo(org.typeId);
     const children = allOrgs.filter((c) => c.parentId === org.id);
-    const locationChildren = children.filter((c) => c.unitType !== 'branch' && c.typeId !== 'ot-branch');
-    const branchChildren = children.filter((c) => c.unitType === 'branch' || c.typeId === 'ot-branch');
+    const locationChildren = children.filter((c) => !isBranchUnit(c));
+    const branchChildren = children.filter((c) => isBranchUnit(c));
     
     const enriched: any = {
       id: org.id,
@@ -62,7 +67,7 @@ export async function GET(req: NextRequest) {
     const branchesByParent: Record<string, any[]> = {};
     for (const pid of ids) {
       const branches = allOrgs
-        .filter((o) => o.parentId === pid && (o.unitType === 'branch' || o.typeId === 'ot-branch'))
+        .filter((o) => o.parentId === pid && isBranchUnit(o))
         .map(enrichOrg)
         .sort((a, b) => a.name.localeCompare(b.name));
       branchesByParent[pid] = branches;
@@ -74,11 +79,11 @@ export async function GET(req: NextRequest) {
   if (parentId) {
     const children = allOrgs.filter((o) => o.parentId === parentId);
     const locations = children
-      .filter((o) => o.unitType !== 'branch' && o.typeId !== 'ot-branch')
+      .filter((o) => !isBranchUnit(o))
       .map(enrichOrg)
       .sort((a, b) => a.name.localeCompare(b.name));
     const branches = children
-      .filter((o) => o.unitType === 'branch' || o.typeId === 'ot-branch')
+      .filter((o) => isBranchUnit(o))
       .map(enrichOrg)
       .sort((a, b) => a.name.localeCompare(b.name));
 

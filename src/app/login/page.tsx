@@ -236,49 +236,7 @@ export default function LoginPage() {
                   style={{ paddingRight: '2.75rem' }}
                   required
                 />
-                <div
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                marginBottom: '1.35rem',
-              }}
-            >
-              <label
-                htmlFor="rememberMe"
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '0.5rem',
-                  fontSize: '0.85rem',
-                  color: 'var(--text-secondary)',
-                  cursor: 'pointer',
-                  userSelect: 'none',
-                }}
-              >
-                <input
-                  id="rememberMe"
-                  type="checkbox"
-                  checked={rememberMe}
-                  onChange={(e) => {
-                    const checked = e.target.checked;
-                    setRememberMe(checked);
-                    if (!checked) {
-                      localStorage.removeItem('wms_remember_me');
-                    }
-                  }}
-                  style={{
-                    width: '16px',
-                    height: '16px',
-                    accentColor: 'var(--primary)',
-                    cursor: 'pointer',
-                    margin: 0,
-                  }}
-                />
-                <span>Remember me</span>
-              </label>
-            </div>
-
-            <button
+                <button
                   type="button"
                   onClick={() => setShowPassword((prev) => !prev)}
                   aria-label={showPassword ? 'Hide password' : 'Show password'}
@@ -388,7 +346,7 @@ export default function LoginPage() {
                 borderRadius: 'var(--radius-md)',
               }}
             >
-              {loading ? <div className="spinner" /> : 'Log In to System'}
+              {loading ? <div className="spinner" /> : 'Login'}
             </button>
           </form>
         </div>

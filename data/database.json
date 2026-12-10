@@ -419,7 +419,7 @@
       "name": "D.S. Senanayake College",
       "code": "SCH-DSS",
       "typeId": "ot-school",
-      "parentId": "org-zone-gampaha",
+      "parentId": "org-zone-colombo",
       "unitType": "location",
       "isActive": true,
       "createdAt": "2026-09-30T07:14:27.510Z"
@@ -2186,6 +2186,2166 @@
       "parentId": "org-moe",
       "isActive": true,
       "createdAt": "2026-10-29T04:26:17.180Z"
+    },
+    {
+      "id": "org-zone-homagama",
+      "name": "Homagama Zonal Education Office",
+      "code": "ZONE-HOMAGAMA",
+      "typeId": "ot-zone",
+      "parentId": "org-prov-western",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T06:55:15.158Z"
+    },
+    {
+      "id": "org-zone-piliyandala",
+      "name": "Piliyandala Zonal Education Office",
+      "code": "ZONE-PILIYANDALA",
+      "typeId": "ot-zone",
+      "parentId": "org-prov-western",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T06:55:15.158Z"
+    },
+    {
+      "id": "org-zone-sri-jayawardenepura",
+      "name": "Sri Jayawardenepura Zonal Education Office",
+      "code": "ZONE-SRI-JAYAWARDENEPURA",
+      "typeId": "ot-zone",
+      "parentId": "org-prov-western",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T06:55:15.158Z"
+    },
+    {
+      "id": "org-zone-kelaniya",
+      "name": "Kelaniya Zonal Education Office",
+      "code": "ZONE-KELANIYA",
+      "typeId": "ot-zone",
+      "parentId": "org-prov-western",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T06:55:15.158Z"
+    },
+    {
+      "id": "org-zone-minuwangoda",
+      "name": "Minuwangoda Zonal Education Office",
+      "code": "ZONE-MINUWANGODA",
+      "typeId": "ot-zone",
+      "parentId": "org-prov-western",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T06:55:15.158Z"
+    },
+    {
+      "id": "org-zone-negombo",
+      "name": "Negombo Zonal Education Office",
+      "code": "ZONE-NEGOMBO",
+      "typeId": "ot-zone",
+      "parentId": "org-prov-western",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T06:55:15.158Z"
+    },
+    {
+      "id": "org-zone-horana",
+      "name": "Horana Zonal Education Office",
+      "code": "ZONE-HORANA",
+      "typeId": "ot-zone",
+      "parentId": "org-prov-western",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T06:55:15.158Z"
+    },
+    {
+      "id": "org-zone-matugama",
+      "name": "Matugama Zonal Education Office",
+      "code": "ZONE-MATUGAMA",
+      "typeId": "ot-zone",
+      "parentId": "org-prov-western",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T06:55:15.158Z"
+    },
+    {
+      "id": "org-zone-denuwara",
+      "name": "Denuwara Zonal Education Office",
+      "code": "ZONE-DENUWARA",
+      "typeId": "ot-zone",
+      "parentId": "org-prov-central",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T06:55:15.158Z"
+    },
+    {
+      "id": "org-zone-gampola",
+      "name": "Gampola Zonal Education Office",
+      "code": "ZONE-GAMPOLA",
+      "typeId": "ot-zone",
+      "parentId": "org-prov-central",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T06:55:15.158Z"
+    },
+    {
+      "id": "org-zone-katugastota",
+      "name": "Katugastota Zonal Education Office",
+      "code": "ZONE-KATUGASTOTA",
+      "typeId": "ot-zone",
+      "parentId": "org-prov-central",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T06:55:15.158Z"
+    },
+    {
+      "id": "org-zone-teldeniya",
+      "name": "Teldeniya Zonal Education Office",
+      "code": "ZONE-TELDENIYA",
+      "typeId": "ot-zone",
+      "parentId": "org-prov-central",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T06:55:15.158Z"
+    },
+    {
+      "id": "org-zone-wattegama",
+      "name": "Wattegama Zonal Education Office",
+      "code": "ZONE-WATTEGAMA",
+      "typeId": "ot-zone",
+      "parentId": "org-prov-central",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T06:55:15.158Z"
+    },
+    {
+      "id": "org-zone-galewela",
+      "name": "Galewela Zonal Education Office",
+      "code": "ZONE-GALEWELA",
+      "typeId": "ot-zone",
+      "parentId": "org-prov-central",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T06:55:15.158Z"
+    },
+    {
+      "id": "org-zone-naula",
+      "name": "Naula Zonal Education Office",
+      "code": "ZONE-NAULA",
+      "typeId": "ot-zone",
+      "parentId": "org-prov-central",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T06:55:15.158Z"
+    },
+    {
+      "id": "org-zone-wilgamuwa",
+      "name": "Wilgamuwa Zonal Education Office",
+      "code": "ZONE-WILGAMUWA",
+      "typeId": "ot-zone",
+      "parentId": "org-prov-central",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T06:55:15.158Z"
+    },
+    {
+      "id": "org-zone-hanguranketha",
+      "name": "Hanguranketha Zonal Education Office",
+      "code": "ZONE-HANGURANKETHA",
+      "typeId": "ot-zone",
+      "parentId": "org-prov-central",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T06:55:15.158Z"
+    },
+    {
+      "id": "org-zone-hatton",
+      "name": "Hatton Zonal Education Office",
+      "code": "ZONE-HATTON",
+      "typeId": "ot-zone",
+      "parentId": "org-prov-central",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T06:55:15.158Z"
+    },
+    {
+      "id": "org-zone-kotmale",
+      "name": "Kotmale Zonal Education Office",
+      "code": "ZONE-KOTMALE",
+      "typeId": "ot-zone",
+      "parentId": "org-prov-central",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T06:55:15.158Z"
+    },
+    {
+      "id": "org-zone-walapane",
+      "name": "Walapane Zonal Education Office",
+      "code": "ZONE-WALAPANE",
+      "typeId": "ot-zone",
+      "parentId": "org-prov-central",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T06:55:15.158Z"
+    },
+    {
+      "id": "org-zone-ambalangoda",
+      "name": "Ambalangoda Zonal Education Office",
+      "code": "ZONE-AMBALANGODA",
+      "typeId": "ot-zone",
+      "parentId": "org-prov-southern",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T06:55:15.158Z"
+    },
+    {
+      "id": "org-zone-elpitiya",
+      "name": "Elpitiya Zonal Education Office",
+      "code": "ZONE-ELPITIYA",
+      "typeId": "ot-zone",
+      "parentId": "org-prov-southern",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T06:55:15.158Z"
+    },
+    {
+      "id": "org-zone-udugama",
+      "name": "Udugama Zonal Education Office",
+      "code": "ZONE-UDUGAMA",
+      "typeId": "ot-zone",
+      "parentId": "org-prov-southern",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T06:55:15.158Z"
+    },
+    {
+      "id": "org-zone-akuressa",
+      "name": "Akuressa Zonal Education Office",
+      "code": "ZONE-AKURESSA",
+      "typeId": "ot-zone",
+      "parentId": "org-prov-southern",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T06:55:15.158Z"
+    },
+    {
+      "id": "org-zone-morawaka",
+      "name": "Morawaka Zonal Education Office",
+      "code": "ZONE-MORAWAKA",
+      "typeId": "ot-zone",
+      "parentId": "org-prov-southern",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T06:55:15.158Z"
+    },
+    {
+      "id": "org-zone-mulatiyana",
+      "name": "Mulatiyana Zonal Education Office",
+      "code": "ZONE-MULATIYANA",
+      "typeId": "ot-zone",
+      "parentId": "org-prov-southern",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T06:55:15.158Z"
+    },
+    {
+      "id": "org-zone-tangalle",
+      "name": "Tangalle Zonal Education Office",
+      "code": "ZONE-TANGALLE",
+      "typeId": "ot-zone",
+      "parentId": "org-prov-southern",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T06:55:15.158Z"
+    },
+    {
+      "id": "org-zone-walasmulla",
+      "name": "Walasmulla Zonal Education Office",
+      "code": "ZONE-WALASMULLA",
+      "typeId": "ot-zone",
+      "parentId": "org-prov-southern",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T06:55:15.158Z"
+    },
+    {
+      "id": "org-zone-islands",
+      "name": "Islands Zonal Education Office",
+      "code": "ZONE-ISLANDS",
+      "typeId": "ot-zone",
+      "parentId": "org-prov-northern",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T06:55:15.158Z"
+    },
+    {
+      "id": "org-zone-thenmarachchi",
+      "name": "Thenmarachchi Zonal Education Office",
+      "code": "ZONE-THENMARACHCHI",
+      "typeId": "ot-zone",
+      "parentId": "org-prov-northern",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T06:55:15.158Z"
+    },
+    {
+      "id": "org-zone-vadamarachchi",
+      "name": "Vadamarachchi Zonal Education Office",
+      "code": "ZONE-VADAMARACHCHI",
+      "typeId": "ot-zone",
+      "parentId": "org-prov-northern",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T06:55:15.158Z"
+    },
+    {
+      "id": "org-zone-valikamam",
+      "name": "Valikamam Zonal Education Office",
+      "code": "ZONE-VALIKAMAM",
+      "typeId": "ot-zone",
+      "parentId": "org-prov-northern",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T06:55:15.158Z"
+    },
+    {
+      "id": "org-zone-madhu",
+      "name": "Madhu Zonal Education Office",
+      "code": "ZONE-MADHU",
+      "typeId": "ot-zone",
+      "parentId": "org-prov-northern",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T06:55:15.158Z"
+    },
+    {
+      "id": "org-zone-mullaitivu",
+      "name": "Mullaitivu Zonal Education Office",
+      "code": "ZONE-MULLAITIVU",
+      "typeId": "ot-zone",
+      "parentId": "org-prov-northern",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T06:55:15.158Z"
+    },
+    {
+      "id": "org-zone-thunukkai",
+      "name": "Thunukkai Zonal Education Office",
+      "code": "ZONE-THUNUKKAI",
+      "typeId": "ot-zone",
+      "parentId": "org-prov-northern",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T06:55:15.158Z"
+    },
+    {
+      "id": "org-zone-vavuniya-north",
+      "name": "Vavuniya North Zonal Education Office",
+      "code": "ZONE-VAVUNIYA-NORTH",
+      "typeId": "ot-zone",
+      "parentId": "org-prov-northern",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T06:55:15.158Z"
+    },
+    {
+      "id": "org-zone-vavuniya-south",
+      "name": "Vavuniya South Zonal Education Office",
+      "code": "ZONE-VAVUNIYA-SOUTH",
+      "typeId": "ot-zone",
+      "parentId": "org-prov-northern",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T06:55:15.158Z"
+    },
+    {
+      "id": "org-zone-akkaraipattu",
+      "name": "Akkaraipattu Zonal Education Office",
+      "code": "ZONE-AKKARAIPATTU",
+      "typeId": "ot-zone",
+      "parentId": "org-prov-eastern",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T06:55:15.158Z"
+    },
+    {
+      "id": "org-zone-dehiattakandiya",
+      "name": "Dehiattakandiya Zonal Education Office",
+      "code": "ZONE-DEHIATTAKANDIYA",
+      "typeId": "ot-zone",
+      "parentId": "org-prov-eastern",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T06:55:15.158Z"
+    },
+    {
+      "id": "org-zone-kalmunai",
+      "name": "Kalmunai Zonal Education Office",
+      "code": "ZONE-KALMUNAI",
+      "typeId": "ot-zone",
+      "parentId": "org-prov-eastern",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T06:55:15.158Z"
+    },
+    {
+      "id": "org-zone-mahaoya",
+      "name": "Mahaoya Zonal Education Office",
+      "code": "ZONE-MAHAOYA",
+      "typeId": "ot-zone",
+      "parentId": "org-prov-eastern",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T06:55:15.158Z"
+    },
+    {
+      "id": "org-zone-sammanthurai",
+      "name": "Sammanthurai Zonal Education Office",
+      "code": "ZONE-SAMMANTHURAI",
+      "typeId": "ot-zone",
+      "parentId": "org-prov-eastern",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T06:55:15.158Z"
+    },
+    {
+      "id": "org-zone-thirukkovil",
+      "name": "Thirukkovil Zonal Education Office",
+      "code": "ZONE-THIRUKKOVIL",
+      "typeId": "ot-zone",
+      "parentId": "org-prov-eastern",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T06:55:15.158Z"
+    },
+    {
+      "id": "org-zone-batticaloa-central",
+      "name": "Batticaloa Central Zonal Education Office",
+      "code": "ZONE-BATTICALOA-CENTRAL",
+      "typeId": "ot-zone",
+      "parentId": "org-prov-eastern",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T06:55:15.158Z"
+    },
+    {
+      "id": "org-zone-batticaloa-west",
+      "name": "Batticaloa West Zonal Education Office",
+      "code": "ZONE-BATTICALOA-WEST",
+      "typeId": "ot-zone",
+      "parentId": "org-prov-eastern",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T06:55:15.158Z"
+    },
+    {
+      "id": "org-zone-kalkudah",
+      "name": "Kalkudah Zonal Education Office",
+      "code": "ZONE-KALKUDAH",
+      "typeId": "ot-zone",
+      "parentId": "org-prov-eastern",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T06:55:15.158Z"
+    },
+    {
+      "id": "org-zone-paddiruppu",
+      "name": "Paddiruppu Zonal Education Office",
+      "code": "ZONE-PADDIRUPPU",
+      "typeId": "ot-zone",
+      "parentId": "org-prov-eastern",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T06:55:15.158Z"
+    },
+    {
+      "id": "org-zone-kantale",
+      "name": "Kantale Zonal Education Office",
+      "code": "ZONE-KANTALE",
+      "typeId": "ot-zone",
+      "parentId": "org-prov-eastern",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T06:55:15.158Z"
+    },
+    {
+      "id": "org-zone-kinniya",
+      "name": "Kinniya Zonal Education Office",
+      "code": "ZONE-KINNIYA",
+      "typeId": "ot-zone",
+      "parentId": "org-prov-eastern",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T06:55:15.158Z"
+    },
+    {
+      "id": "org-zone-muttur",
+      "name": "Muttur Zonal Education Office",
+      "code": "ZONE-MUTTUR",
+      "typeId": "ot-zone",
+      "parentId": "org-prov-eastern",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T06:55:15.158Z"
+    },
+    {
+      "id": "org-zone-trincomalee-north",
+      "name": "Trincomalee North Zonal Education Office",
+      "code": "ZONE-TRINCOMALEE-NORTH",
+      "typeId": "ot-zone",
+      "parentId": "org-prov-eastern",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T06:55:15.158Z"
+    },
+    {
+      "id": "org-zone-giriulla",
+      "name": "Giriulla Zonal Education Office",
+      "code": "ZONE-GIRIULLA",
+      "typeId": "ot-zone",
+      "parentId": "org-prov-north-western",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T06:55:15.158Z"
+    },
+    {
+      "id": "org-zone-ibbagamuwa",
+      "name": "Ibbagamuwa Zonal Education Office",
+      "code": "ZONE-IBBAGAMUWA",
+      "typeId": "ot-zone",
+      "parentId": "org-prov-north-western",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T06:55:15.158Z"
+    },
+    {
+      "id": "org-zone-kuliyapitiya",
+      "name": "Kuliyapitiya Zonal Education Office",
+      "code": "ZONE-KULIYAPITIYA",
+      "typeId": "ot-zone",
+      "parentId": "org-prov-north-western",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T06:55:15.158Z"
+    },
+    {
+      "id": "org-zone-maho",
+      "name": "Maho Zonal Education Office",
+      "code": "ZONE-MAHO",
+      "typeId": "ot-zone",
+      "parentId": "org-prov-north-western",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T06:55:15.158Z"
+    },
+    {
+      "id": "org-zone-nikaweratiya",
+      "name": "Nikaweratiya Zonal Education Office",
+      "code": "ZONE-NIKAWERATIYA",
+      "typeId": "ot-zone",
+      "parentId": "org-prov-north-western",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T06:55:15.158Z"
+    },
+    {
+      "id": "org-zone-galenbindunuwewa",
+      "name": "Galenbindunuwewa Zonal Education Office",
+      "code": "ZONE-GALENBINDUNUWEWA",
+      "typeId": "ot-zone",
+      "parentId": "org-prov-north-central",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T06:55:15.158Z"
+    },
+    {
+      "id": "org-zone-kebithigollewa",
+      "name": "Kebithigollewa Zonal Education Office",
+      "code": "ZONE-KEBITHIGOLLEWA",
+      "typeId": "ot-zone",
+      "parentId": "org-prov-north-central",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T06:55:15.158Z"
+    },
+    {
+      "id": "org-zone-kekirawa",
+      "name": "Kekirawa Zonal Education Office",
+      "code": "ZONE-KEKIRAWA",
+      "typeId": "ot-zone",
+      "parentId": "org-prov-north-central",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T06:55:15.158Z"
+    },
+    {
+      "id": "org-zone-thambuttegama",
+      "name": "Thambuttegama Zonal Education Office",
+      "code": "ZONE-THAMBUTTEGAMA",
+      "typeId": "ot-zone",
+      "parentId": "org-prov-north-central",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T06:55:15.158Z"
+    },
+    {
+      "id": "org-zone-dimbulagala",
+      "name": "Dimbulagala Zonal Education Office",
+      "code": "ZONE-DIMBULAGALA",
+      "typeId": "ot-zone",
+      "parentId": "org-prov-north-central",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T06:55:15.158Z"
+    },
+    {
+      "id": "org-zone-hingurakgoda",
+      "name": "Hingurakgoda Zonal Education Office",
+      "code": "ZONE-HINGURAKGODA",
+      "typeId": "ot-zone",
+      "parentId": "org-prov-north-central",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T06:55:15.158Z"
+    },
+    {
+      "id": "org-zone-bandarawela",
+      "name": "Bandarawela Zonal Education Office",
+      "code": "ZONE-BANDARAWELA",
+      "typeId": "ot-zone",
+      "parentId": "org-prov-uva",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T06:55:15.158Z"
+    },
+    {
+      "id": "org-zone-mahiyanganaya",
+      "name": "Mahiyanganaya Zonal Education Office",
+      "code": "ZONE-MAHIYANGANAYA",
+      "typeId": "ot-zone",
+      "parentId": "org-prov-uva",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T06:55:15.158Z"
+    },
+    {
+      "id": "org-zone-passara",
+      "name": "Passara Zonal Education Office",
+      "code": "ZONE-PASSARA",
+      "typeId": "ot-zone",
+      "parentId": "org-prov-uva",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T06:55:15.158Z"
+    },
+    {
+      "id": "org-zone-viyaluwa",
+      "name": "Viyaluwa Zonal Education Office",
+      "code": "ZONE-VIYALUWA",
+      "typeId": "ot-zone",
+      "parentId": "org-prov-uva",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T06:55:15.158Z"
+    },
+    {
+      "id": "org-zone-welimada",
+      "name": "Welimada Zonal Education Office",
+      "code": "ZONE-WELIMADA",
+      "typeId": "ot-zone",
+      "parentId": "org-prov-uva",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T06:55:15.158Z"
+    },
+    {
+      "id": "org-zone-bibile",
+      "name": "Bibile Zonal Education Office",
+      "code": "ZONE-BIBILE",
+      "typeId": "ot-zone",
+      "parentId": "org-prov-uva",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T06:55:15.158Z"
+    },
+    {
+      "id": "org-zone-wellawaya",
+      "name": "Wellawaya Zonal Education Office",
+      "code": "ZONE-WELLAWAYA",
+      "typeId": "ot-zone",
+      "parentId": "org-prov-uva",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T06:55:15.158Z"
+    },
+    {
+      "id": "org-zone-balangoda",
+      "name": "Balangoda Zonal Education Office",
+      "code": "ZONE-BALANGODA",
+      "typeId": "ot-zone",
+      "parentId": "org-prov-sabaragamuwa",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T06:55:15.158Z"
+    },
+    {
+      "id": "org-zone-embilipitiya",
+      "name": "Embilipitiya Zonal Education Office",
+      "code": "ZONE-EMBILIPITIYA",
+      "typeId": "ot-zone",
+      "parentId": "org-prov-sabaragamuwa",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T06:55:15.158Z"
+    },
+    {
+      "id": "org-zone-nivitigala",
+      "name": "Nivitigala Zonal Education Office",
+      "code": "ZONE-NIVITIGALA",
+      "typeId": "ot-zone",
+      "parentId": "org-prov-sabaragamuwa",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T06:55:15.158Z"
+    },
+    {
+      "id": "org-zone-dehiowita",
+      "name": "Dehiowita Zonal Education Office",
+      "code": "ZONE-DEHIOWITA",
+      "typeId": "ot-zone",
+      "parentId": "org-prov-sabaragamuwa",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T06:55:15.158Z"
+    },
+    {
+      "id": "org-zone-mawanella",
+      "name": "Mawanella Zonal Education Office",
+      "code": "ZONE-MAWANELLA",
+      "typeId": "ot-zone",
+      "parentId": "org-prov-sabaragamuwa",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T06:55:15.158Z"
+    },
+    {
+      "id": "org-sch-thurstan",
+      "name": "Thurstan College, Colombo",
+      "code": "SCH-THURSTAN",
+      "typeId": "ot-school",
+      "parentId": "org-zone-colombo",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-isipathana",
+      "name": "Isipathana College, Colombo",
+      "code": "SCH-ISIPATHANA",
+      "typeId": "ot-school",
+      "parentId": "org-zone-colombo",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-mahanama",
+      "name": "Mahanama College, Colombo",
+      "code": "SCH-MAHANAMA",
+      "typeId": "ot-school",
+      "parentId": "org-zone-colombo",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-dss-col",
+      "name": "D. S. Senanayake College, Colombo",
+      "code": "SCH-DSS-COL",
+      "typeId": "ot-school",
+      "parentId": "org-zone-colombo",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-sirimavo",
+      "name": "Sirimavo Bandaranaike Vidyalaya",
+      "code": "SCH-SIRIMAVO",
+      "typeId": "ot-school",
+      "parentId": "org-zone-colombo",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-gothami",
+      "name": "Gothami Balika Vidyalaya",
+      "code": "SCH-GOTHAMI",
+      "typeId": "ot-school",
+      "parentId": "org-zone-colombo",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-mlc-col",
+      "name": "Muslim Ladies College, Colombo",
+      "code": "SCH-MLC-COL",
+      "typeId": "ot-school",
+      "parentId": "org-zone-colombo",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-zahira-col",
+      "name": "Zahira College, Colombo",
+      "code": "SCH-ZAHIRA-COL",
+      "typeId": "ot-school",
+      "parentId": "org-zone-colombo",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-hameed",
+      "name": "Hameed Al Husseinie College",
+      "code": "SCH-HAMEED",
+      "typeId": "ot-school",
+      "parentId": "org-zone-colombo",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-pres-sjp",
+      "name": "President's College, Sri Jayawardenepura",
+      "code": "SCH-PRES-SJP",
+      "typeId": "ot-school",
+      "parentId": "org-zone-sri-jayawardenepura",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-anula",
+      "name": "Anula Vidyalaya, Nugegoda",
+      "code": "SCH-ANULA",
+      "typeId": "ot-school",
+      "parentId": "org-zone-sri-jayawardenepura",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-stpauls",
+      "name": "St. Paul's Girls' School, Milagiriya",
+      "code": "SCH-STPAULS",
+      "typeId": "ot-school",
+      "parentId": "org-zone-colombo",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-lumbini",
+      "name": "Lumbini College, Colombo",
+      "code": "SCH-LUMBINI",
+      "typeId": "ot-school",
+      "parentId": "org-zone-colombo",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-piliyandala",
+      "name": "Piliyandala Central College",
+      "code": "SCH-PILIYANDALA",
+      "typeId": "ot-school",
+      "parentId": "org-zone-piliyandala",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-pow-mor",
+      "name": "Prince of Wales' College, Moratuwa",
+      "code": "SCH-POW-MOR",
+      "typeId": "ot-school",
+      "parentId": "org-zone-piliyandala",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-princess-mor",
+      "name": "Princess of Wales' College, Moratuwa",
+      "code": "SCH-PRINCESS-MOR",
+      "typeId": "ot-school",
+      "parentId": "org-zone-piliyandala",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-homagama",
+      "name": "Homagama Central College",
+      "code": "SCH-HOMAGAMA",
+      "typeId": "ot-school",
+      "parentId": "org-zone-homagama",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-rathnawali",
+      "name": "Rathnawali Balika Vidyalaya, Gampaha",
+      "code": "SCH-RATHNAWALI",
+      "typeId": "ot-school",
+      "parentId": "org-zone-gampaha",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-yasodara",
+      "name": "Yasodara Devi Balika Maha Vidyalaya, Gampaha",
+      "code": "SCH-YASODARA",
+      "typeId": "ot-school",
+      "parentId": "org-zone-gampaha",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-veyangoda",
+      "name": "Veyangoda Bandaranayake Central College",
+      "code": "SCH-VEYANGODA",
+      "typeId": "ot-school",
+      "parentId": "org-zone-minuwangoda",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-nalanda-min",
+      "name": "Nalanda Boys' Central College, Minuwangoda",
+      "code": "SCH-NALANDA-MIN",
+      "typeId": "ot-school",
+      "parentId": "org-zone-minuwangoda",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-harischandra",
+      "name": "Harischandra National College, Negombo",
+      "code": "SCH-HARISCHANDRA",
+      "typeId": "ot-school",
+      "parentId": "org-zone-negombo",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-newstead",
+      "name": "Newstead Girls' College, Negombo",
+      "code": "SCH-NEWSTEAD",
+      "typeId": "ot-school",
+      "parentId": "org-zone-negombo",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-gurukula",
+      "name": "Gurukula College, Kelaniya",
+      "code": "SCH-GURUKULA",
+      "typeId": "ot-school",
+      "parentId": "org-zone-kelaniya",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-vihara",
+      "name": "Viharamahadevi Balika Vidyalaya, Kiribathgoda",
+      "code": "SCH-VIHARA",
+      "typeId": "ot-school",
+      "parentId": "org-zone-kelaniya",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-kalutara-vid",
+      "name": "Kalutara Vidyalaya",
+      "code": "SCH-KALUTARA-VID",
+      "typeId": "ot-school",
+      "parentId": "org-zone-kalutara",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-kalutara-bal",
+      "name": "Kalutara Balika National School",
+      "code": "SCH-KALUTARA-BAL",
+      "typeId": "ot-school",
+      "parentId": "org-zone-kalutara",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-tissa-kal",
+      "name": "Tissa Central College, Kalutara",
+      "code": "SCH-TISSA-KAL",
+      "typeId": "ot-school",
+      "parentId": "org-zone-kalutara",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-taxila",
+      "name": "Taxila Central College, Horana",
+      "code": "SCH-TAXILA",
+      "typeId": "ot-school",
+      "parentId": "org-zone-horana",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-sripalee",
+      "name": "Sri Palee College, Horana",
+      "code": "SCH-SRIPALEE",
+      "typeId": "ot-school",
+      "parentId": "org-zone-horana",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-kannangara",
+      "name": "C. W. W. Kannangara Central College, Matugama",
+      "code": "SCH-KANNANGARA",
+      "typeId": "ot-school",
+      "parentId": "org-zone-matugama",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-ananda-mat",
+      "name": "Ananda Sastralaya, Matugama",
+      "code": "SCH-ANANDA-MAT",
+      "typeId": "ot-school",
+      "parentId": "org-zone-matugama",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-pushpadana",
+      "name": "Pushpadana Girls' College, Kandy",
+      "code": "SCH-PUSHPADANA",
+      "typeId": "ot-school",
+      "parentId": "org-zone-kandy",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-vihara-kdy",
+      "name": "Viharamahadevi Girls' College, Kandy",
+      "code": "SCH-VIHARA-KDY",
+      "typeId": "ot-school",
+      "parentId": "org-zone-kandy",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-swarnamali",
+      "name": "Swarnamali Girls' College, Kandy",
+      "code": "SCH-SWARNAMALI",
+      "typeId": "ot-school",
+      "parentId": "org-zone-kandy",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-vidyartha",
+      "name": "Vidyartha College, Kandy",
+      "code": "SCH-VIDYARTHA",
+      "typeId": "ot-school",
+      "parentId": "org-zone-kandy",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-sylvester",
+      "name": "St. Sylvester's College, Kandy",
+      "code": "SCH-SYLVESTER",
+      "typeId": "ot-school",
+      "parentId": "org-zone-kandy",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-srirahula",
+      "name": "Sri Rahula College, Katugastota",
+      "code": "SCH-SRIRAHULA",
+      "typeId": "ot-school",
+      "parentId": "org-zone-katugastota",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-anthony-kdy",
+      "name": "St. Anthony's Girls' College, Katugastota",
+      "code": "SCH-ANTHONY-KDY",
+      "typeId": "ot-school",
+      "parentId": "org-zone-katugastota",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-wickrama",
+      "name": "Wickramabahu Central College, Gampola",
+      "code": "SCH-WICKRAMA",
+      "typeId": "ot-school",
+      "parentId": "org-zone-gampola",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-nugawela",
+      "name": "Nugawela Central College",
+      "code": "SCH-NUGAWELA",
+      "typeId": "ot-school",
+      "parentId": "org-zone-katugastota",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-madina",
+      "name": "Madina Central College, Madawala",
+      "code": "SCH-MADINA",
+      "typeId": "ot-school",
+      "parentId": "org-zone-wattegama",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-teldeniya",
+      "name": "Teldeniya National School",
+      "code": "SCH-TELDENIYA",
+      "typeId": "ot-school",
+      "parentId": "org-zone-teldeniya",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-thom-mat",
+      "name": "St. Thomas' College, Matale",
+      "code": "SCH-THOM-MAT",
+      "typeId": "ot-school",
+      "parentId": "org-zone-matale",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-vijaya-mat",
+      "name": "Vijaya College, Matale",
+      "code": "SCH-VIJAYA-MAT",
+      "typeId": "ot-school",
+      "parentId": "org-zone-matale",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-christ-mat",
+      "name": "Christ Church College, Matale",
+      "code": "SCH-CHRIST-MAT",
+      "typeId": "ot-school",
+      "parentId": "org-zone-matale",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-galewela",
+      "name": "Galewela Central College",
+      "code": "SCH-GALEWELA",
+      "typeId": "ot-school",
+      "parentId": "org-zone-galewela",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-gamini-kot",
+      "name": "Gamini Dissanayake National School, Kotmale",
+      "code": "SCH-GAMINI-KOT",
+      "typeId": "ot-school",
+      "parentId": "org-zone-kotmale",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-highlands",
+      "name": "Highlands College, Hatton",
+      "code": "SCH-HIGHLANDS",
+      "typeId": "ot-school",
+      "parentId": "org-zone-hatton",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-poramadulla",
+      "name": "Poramadulla Central College",
+      "code": "SCH-PORAMADULLA",
+      "typeId": "ot-school",
+      "parentId": "org-zone-hanguranketha",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-gamini-ne",
+      "name": "Nuwara Eliya Gamini Central College",
+      "code": "SCH-GAMINI-NE",
+      "typeId": "ot-school",
+      "parentId": "org-zone-nuwara eliya",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-sanghamitta",
+      "name": "Sanghamitta Balika Vidyalaya, Galle",
+      "code": "SCH-SANGHAMITTA",
+      "typeId": "ot-school",
+      "parentId": "org-zone-galle",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-rippon",
+      "name": "Rippon Girls' College, Galle",
+      "code": "SCH-RIPPON",
+      "typeId": "ot-school",
+      "parentId": "org-zone-galle",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-aloysius",
+      "name": "St. Aloysius' College, Galle",
+      "code": "SCH-ALOYSIUS",
+      "typeId": "ot-school",
+      "parentId": "org-zone-galle",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-vidyaloka",
+      "name": "Vidyaloka College, Galle",
+      "code": "SCH-VIDYALOKA",
+      "typeId": "ot-school",
+      "parentId": "org-zone-galle",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-dharmasoka",
+      "name": "Dharmasoka College, Ambalangoda",
+      "code": "SCH-DHARMASOKA",
+      "typeId": "ot-school",
+      "parentId": "org-zone-ambalangoda",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-devananda",
+      "name": "Devananda College, Ambalangoda",
+      "code": "SCH-DEVANANDA",
+      "typeId": "ot-school",
+      "parentId": "org-zone-ambalangoda",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-prajapathi",
+      "name": "Prajapathi Gothami Balika Vidyalaya, Ambalangoda",
+      "code": "SCH-PRAJAPATHI",
+      "typeId": "ot-school",
+      "parentId": "org-zone-ambalangoda",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-ananda-elp",
+      "name": "Ananda Central College, Elpitiya",
+      "code": "SCH-ANANDA-ELP",
+      "typeId": "ot-school",
+      "parentId": "org-zone-elpitiya",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-thom-mtr",
+      "name": "St. Thomas' College, Matara",
+      "code": "SCH-THOM-MTR",
+      "typeId": "ot-school",
+      "parentId": "org-zone-matara",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-servatius",
+      "name": "St. Servatius' College, Matara",
+      "code": "SCH-SERVATIUS",
+      "typeId": "ot-school",
+      "parentId": "org-zone-matara",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-matara-cc",
+      "name": "Matara Central College",
+      "code": "SCH-MATARA-CC",
+      "typeId": "ot-school",
+      "parentId": "org-zone-matara",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-telijjawila",
+      "name": "Telijjawila Central College",
+      "code": "SCH-TELIJJAWILA",
+      "typeId": "ot-school",
+      "parentId": "org-zone-akuressa",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-deniyaya",
+      "name": "Deniyaya Central College",
+      "code": "SCH-DENIYAYA",
+      "typeId": "ot-school",
+      "parentId": "org-zone-morawaka",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-tangalle-bv",
+      "name": "Tangalle Balika Vidyalaya",
+      "code": "SCH-TANGALLE-BV",
+      "typeId": "ot-school",
+      "parentId": "org-zone-tangalle",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-ruhunu-vij",
+      "name": "Ruhunu Vijayaba National School, Beliatta",
+      "code": "SCH-RUHUNU-VIJ",
+      "typeId": "ot-school",
+      "parentId": "org-zone-tangalle",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-rajapaksha",
+      "name": "Weeraketiya Rajapaksha Central College",
+      "code": "SCH-RAJAPAKSHA",
+      "typeId": "ot-school",
+      "parentId": "org-zone-walasmulla",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-debarawewa",
+      "name": "Tissamaharama Debarawewa Central College",
+      "code": "SCH-DEBARAWEWA",
+      "typeId": "ot-school",
+      "parentId": "org-zone-hambantota",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-tangalle-bn",
+      "name": "Tangalle Boys' National School",
+      "code": "SCH-TANGALLE-BN",
+      "typeId": "ot-school",
+      "parentId": "org-zone-tangalle",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-vembadi",
+      "name": "Vembadi Girls' High School, Jaffna",
+      "code": "SCH-VEMBADI",
+      "typeId": "ot-school",
+      "parentId": "org-zone-jaffna",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-stjohns-jaf",
+      "name": "St. John's College, Jaffna",
+      "code": "SCH-STJOHNS-JAF",
+      "typeId": "ot-school",
+      "parentId": "org-zone-jaffna",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-hartley",
+      "name": "Hartley College, Point Pedro",
+      "code": "SCH-HARTLEY",
+      "typeId": "ot-school",
+      "parentId": "org-zone-vadamarachchi",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-methodist-pp",
+      "name": "Methodist Girls' High School, Point Pedro",
+      "code": "SCH-METHODIST-PP",
+      "typeId": "ot-school",
+      "parentId": "org-zone-vadamarachchi",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-chavakachcheri",
+      "name": "Chavakachcheri Hindu College",
+      "code": "SCH-CHAVAKACHCHERI",
+      "typeId": "ot-school",
+      "parentId": "org-zone-thenmarachchi",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-skanda",
+      "name": "Skandavarodaya College, Chunnakam",
+      "code": "SCH-SKANDA",
+      "typeId": "ot-school",
+      "parentId": "org-zone-valikamam",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-victoria",
+      "name": "Victoria College, Chulipuram",
+      "code": "SCH-VICTORIA",
+      "typeId": "ot-school",
+      "parentId": "org-zone-valikamam",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-velanai",
+      "name": "Velanai Central College",
+      "code": "SCH-VELANAI",
+      "typeId": "ot-school",
+      "parentId": "org-zone-islands",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-kilinochchi-mv",
+      "name": "Kilinochchi Maha Vidyalayam",
+      "code": "SCH-KILINOCHCHI-MV",
+      "typeId": "ot-school",
+      "parentId": "org-zone-kilinochchi",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-xavier-mnr",
+      "name": "Mannar St. Xavier's Boys' National School",
+      "code": "SCH-XAVIER-MNR",
+      "typeId": "ot-school",
+      "parentId": "org-zone-mannar",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-mullaitivu",
+      "name": "Mullaitivu Maha Vidyalayam",
+      "code": "SCH-MULLAITIVU",
+      "typeId": "ot-school",
+      "parentId": "org-zone-mullaitivu",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-vavuniya-tmmv",
+      "name": "Vavuniya Tamil Madhya Maha Vidyalayam",
+      "code": "SCH-VAVUNIYA-TMMV",
+      "typeId": "ot-school",
+      "parentId": "org-zone-vavuniya",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-rambaikulam",
+      "name": "Rambaikulam Girls' Maha Vidyalayam, Vavuniya",
+      "code": "SCH-RAMBAIKULAM",
+      "typeId": "ot-school",
+      "parentId": "org-zone-vavuniya",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-dss-amp",
+      "name": "D. S. Senanayake National School, Ampara",
+      "code": "SCH-DSS-AMP",
+      "typeId": "ot-school",
+      "parentId": "org-zone-ampara",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-saddhatissa",
+      "name": "Saddhatissa Maha Vidyalaya, Ampara",
+      "code": "SCH-SADDHATISSA",
+      "typeId": "ot-school",
+      "parentId": "org-zone-ampara",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-carmel",
+      "name": "Carmel Fatima College, Kalmunai",
+      "code": "SCH-CARMEL",
+      "typeId": "ot-school",
+      "parentId": "org-zone-kalmunai",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-zahira-kal",
+      "name": "Zahira College, Kalmunai",
+      "code": "SCH-ZAHIRA-KAL",
+      "typeId": "ot-school",
+      "parentId": "org-zone-kalmunai",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-akkaraipattu",
+      "name": "Akkaraipattu Muslim Central College",
+      "code": "SCH-AKKARAIPATTU",
+      "typeId": "ot-school",
+      "parentId": "org-zone-akkaraipattu",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-sammanthurai",
+      "name": "Sammanthurai Muslim Madhya Maha Vidyalayam",
+      "code": "SCH-SAMMANTHURAI",
+      "typeId": "ot-school",
+      "parentId": "org-zone-sammanthurai",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-dehiattakandiya",
+      "name": "Dehiattakandiya National School",
+      "code": "SCH-DEHIATTAKANDIYA",
+      "typeId": "ot-school",
+      "parentId": "org-zone-dehiattakandiya",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-michaels-bco",
+      "name": "St. Michael's College, Batticaloa",
+      "code": "SCH-MICHAELS-BCO",
+      "typeId": "ot-school",
+      "parentId": "org-zone-batticaloa",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-shivananda",
+      "name": "Shivananda Vidyalaya, Batticaloa",
+      "code": "SCH-SHIVANANDA",
+      "typeId": "ot-school",
+      "parentId": "org-zone-batticaloa",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-vincent-bco",
+      "name": "Vincent Girls' High School, Batticaloa",
+      "code": "SCH-VINCENT-BCO",
+      "typeId": "ot-school",
+      "parentId": "org-zone-batticaloa",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-kattankudy",
+      "name": "Kattankudy Central College",
+      "code": "SCH-KATTANKUDY",
+      "typeId": "ot-school",
+      "parentId": "org-zone-batticaloa-central",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-alighar",
+      "name": "Eravur Alighar National School",
+      "code": "SCH-ALIGHAR",
+      "typeId": "ot-school",
+      "parentId": "org-zone-batticaloa-central",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-kaluwanchikudy",
+      "name": "Kaluwanchikudy National School",
+      "code": "SCH-KALUWANCHIKUDY",
+      "typeId": "ot-school",
+      "parentId": "org-zone-paddiruppu",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-koneswara",
+      "name": "R. K. M. Sri Koneswara Hindu College, Trincomalee",
+      "code": "SCH-KONESWARA",
+      "typeId": "ot-school",
+      "parentId": "org-zone-trincomalee",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-josephs-trn",
+      "name": "St. Joseph's College, Trincomalee",
+      "code": "SCH-JOSEPHS-TRN",
+      "typeId": "ot-school",
+      "parentId": "org-zone-trincomalee",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-kinniya",
+      "name": "Kinniya Central College",
+      "code": "SCH-KINNIYA",
+      "typeId": "ot-school",
+      "parentId": "org-zone-kinniya",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-agrabodhi",
+      "name": "Kantale Agrabodhi National School",
+      "code": "SCH-AGRABODHI",
+      "typeId": "ot-school",
+      "parentId": "org-zone-kantale",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-maliyadeva-bv",
+      "name": "Maliyadeva Balika Vidyalaya, Kurunegala",
+      "code": "SCH-MALIYADEVA-BV",
+      "typeId": "ot-school",
+      "parentId": "org-zone-kurunegala",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-annes-kur",
+      "name": "St. Anne's College, Kurunegala",
+      "code": "SCH-ANNES-KUR",
+      "typeId": "ot-school",
+      "parentId": "org-zone-kurunegala",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-holyfamily-kur",
+      "name": "Holy Family Balika Maha Vidyalaya, Kurunegala",
+      "code": "SCH-HOLYFAMILY-KUR",
+      "typeId": "ot-school",
+      "parentId": "org-zone-kurunegala",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-wickramashila",
+      "name": "Wickramashila National School, Giriulla",
+      "code": "SCH-WICKRAMASHILA",
+      "typeId": "ot-school",
+      "parentId": "org-zone-giriulla",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-ibbagamuwa",
+      "name": "Ibbagamuwa Central College",
+      "code": "SCH-IBBAGAMUWA",
+      "typeId": "ot-school",
+      "parentId": "org-zone-ibbagamuwa",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-kuliyapitiya",
+      "name": "Kuliyapitiya Central College",
+      "code": "SCH-KULIYAPITIYA",
+      "typeId": "ot-school",
+      "parentId": "org-zone-kuliyapitiya",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-saranath",
+      "name": "Saranath College, Kuliyapitiya",
+      "code": "SCH-SARANATH",
+      "typeId": "ot-school",
+      "parentId": "org-zone-kuliyapitiya",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-vijayaba-maho",
+      "name": "Vijayaba National School, Maho",
+      "code": "SCH-VIJAYABA-MAHO",
+      "typeId": "ot-school",
+      "parentId": "org-zone-maho",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-jayanthi-nik",
+      "name": "Jayanthi Navodya National School, Nikaweratiya",
+      "code": "SCH-JAYANTHI-NIK",
+      "typeId": "ot-school",
+      "parentId": "org-zone-nikaweratiya",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-ananda-chi",
+      "name": "Ananda National College, Chilaw",
+      "code": "SCH-ANANDA-CHI",
+      "typeId": "ot-school",
+      "parentId": "org-zone-chilaw",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-josephvaz",
+      "name": "Joseph Vaz College, Wennappuwa",
+      "code": "SCH-JOSEPHVAZ",
+      "typeId": "ot-school",
+      "parentId": "org-zone-chilaw",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-andrews-put",
+      "name": "St. Andrew's Central College, Puttalam",
+      "code": "SCH-ANDREWS-PUT",
+      "typeId": "ot-school",
+      "parentId": "org-zone-puttalam",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-zahira-put",
+      "name": "Zahira National School, Puttalam",
+      "code": "SCH-ZAHIRA-PUT",
+      "typeId": "ot-school",
+      "parentId": "org-zone-puttalam",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-anuradhapura-cc",
+      "name": "Anuradhapura Central College",
+      "code": "SCH-ANURADHAPURA-CC",
+      "typeId": "ot-school",
+      "parentId": "org-zone-anuradhapura",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-swarnapali",
+      "name": "Swarnapali Balika National School, Anuradhapura",
+      "code": "SCH-SWARNAPALI",
+      "typeId": "ot-school",
+      "parentId": "org-zone-anuradhapura",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-walisinghe",
+      "name": "Walisinghe Harischandra Maha Vidyalaya, Anuradhapura",
+      "code": "SCH-WALISINGHE",
+      "typeId": "ot-school",
+      "parentId": "org-zone-anuradhapura",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-kekirawa",
+      "name": "Kekirawa Central College",
+      "code": "SCH-KEKIRAWA",
+      "typeId": "ot-school",
+      "parentId": "org-zone-kekirawa",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-thambuttegama",
+      "name": "Thambuttegama Central College",
+      "code": "SCH-THAMBUTTEGAMA",
+      "typeId": "ot-school",
+      "parentId": "org-zone-thambuttegama",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-galenbindunuwewa",
+      "name": "Galenbindunuwewa Central College",
+      "code": "SCH-GALENBINDUNUWEWA",
+      "typeId": "ot-school",
+      "parentId": "org-zone-galenbindunuwewa",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-royal-pol",
+      "name": "Polonnaruwa Royal Central College",
+      "code": "SCH-ROYAL-POL",
+      "typeId": "ot-school",
+      "parentId": "org-zone-polonnaruwa",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-thopawewa",
+      "name": "Thopawewa Maha Vidyalaya, Polonnaruwa",
+      "code": "SCH-THOPAWEWA",
+      "typeId": "ot-school",
+      "parentId": "org-zone-polonnaruwa",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-ananda-hing",
+      "name": "Ananda Balika National School, Hingurakgoda",
+      "code": "SCH-ANANDA-HING",
+      "typeId": "ot-school",
+      "parentId": "org-zone-hingurakgoda",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-uva-bad",
+      "name": "Uva College, Badulla",
+      "code": "SCH-UVA-BAD",
+      "typeId": "ot-school",
+      "parentId": "org-zone-badulla",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-visakha-bad",
+      "name": "Visakha Girls' High School, Badulla",
+      "code": "SCH-VISAKHA-BAD",
+      "typeId": "ot-school",
+      "parentId": "org-zone-badulla",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-vihara-bad",
+      "name": "Viharamahadevi Balika Vidyalaya, Badulla",
+      "code": "SCH-VIHARA-BAD",
+      "typeId": "ot-school",
+      "parentId": "org-zone-badulla",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-bandarawela",
+      "name": "Bandarawela Central College",
+      "code": "SCH-BANDARAWELA",
+      "typeId": "ot-school",
+      "parentId": "org-zone-bandarawela",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-thom-band",
+      "name": "St. Thomas' College, Bandarawela",
+      "code": "SCH-THOM-BAND",
+      "typeId": "ot-school",
+      "parentId": "org-zone-bandarawela",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-welimada",
+      "name": "Welimada Central College",
+      "code": "SCH-WELIMADA",
+      "typeId": "ot-school",
+      "parentId": "org-zone-welimada",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-mahiyanganaya",
+      "name": "Mahiyanganaya National School",
+      "code": "SCH-MAHIYANGANAYA",
+      "typeId": "ot-school",
+      "parentId": "org-zone-mahiyanganaya",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-passara",
+      "name": "Passara Central College",
+      "code": "SCH-PASSARA",
+      "typeId": "ot-school",
+      "parentId": "org-zone-passara",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-mahanama-mon",
+      "name": "Mahanama National School, Monaragala",
+      "code": "SCH-MAHANAMA-MON",
+      "typeId": "ot-school",
+      "parentId": "org-zone-monaragala",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-malwaththawala",
+      "name": "Wellawaya Malwaththawala National School",
+      "code": "SCH-MALWATHTHAWALA",
+      "typeId": "ot-school",
+      "parentId": "org-zone-wellawaya",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-wellassa",
+      "name": "Bibile Wellassa National School",
+      "code": "SCH-WELLASSA",
+      "typeId": "ot-school",
+      "parentId": "org-zone-bibile",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-ferguson",
+      "name": "Ferguson High School, Ratnapura",
+      "code": "SCH-FERGUSON",
+      "typeId": "ot-school",
+      "parentId": "org-zone-ratnapura",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-seevali",
+      "name": "Seevali Central College, Ratnapura",
+      "code": "SCH-SEEVALI",
+      "typeId": "ot-school",
+      "parentId": "org-zone-ratnapura",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-sumana-rat",
+      "name": "Sumana Balika Vidyalaya, Ratnapura",
+      "code": "SCH-SUMANA-RAT",
+      "typeId": "ot-school",
+      "parentId": "org-zone-ratnapura",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-maithreya",
+      "name": "Ananda Maithreya Central College, Balangoda",
+      "code": "SCH-MAITHREYA",
+      "typeId": "ot-school",
+      "parentId": "org-zone-balangoda",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-emb-pres",
+      "name": "Embilipitiya President's College",
+      "code": "SCH-EMB-PRES",
+      "typeId": "ot-school",
+      "parentId": "org-zone-embilipitiya",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-kegalu-vid",
+      "name": "Kegalu Vidyalaya",
+      "code": "SCH-KEGALU-VID",
+      "typeId": "ot-school",
+      "parentId": "org-zone-kegalle",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-kegalu-bal",
+      "name": "Kegalu Balika Vidyalaya",
+      "code": "SCH-KEGALU-BAL",
+      "typeId": "ot-school",
+      "parentId": "org-zone-kegalle",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-josephs-keg",
+      "name": "St. Joseph's Balika Maha Vidyalaya, Kegalle",
+      "code": "SCH-JOSEPHS-KEG",
+      "typeId": "ot-school",
+      "parentId": "org-zone-kegalle",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-mayurapada",
+      "name": "Mayurapada Central College, Mawanella",
+      "code": "SCH-MAYURAPADA",
+      "typeId": "ot-school",
+      "parentId": "org-zone-mawanella",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
+    },
+    {
+      "id": "org-sch-dehiowita",
+      "name": "Dehiowita National School",
+      "code": "SCH-DEHIOWITA",
+      "typeId": "ot-school",
+      "parentId": "org-zone-dehiowita",
+      "unitType": "location",
+      "isActive": true,
+      "createdAt": "2026-12-10T07:01:09.754Z"
     }
   ],
   "userRoles": [
@@ -2241,7 +4401,8 @@
       "organizationId": "org-moe",
       "roleId": "role-super-admin",
       "isActive": true,
-      "createdAt": "2026-12-09T05:32:17.441Z"
+      "createdAt": "2026-12-09T05:32:17.441Z",
+      "lastLogin": "2026-12-10T06:32:00.533Z"
     },
     {
       "id": "user-colombo-it",
@@ -2304,7 +4465,7 @@
       "organizationId": "org-moe-ict",
       "roleId": "role-moe-officer",
       "isActive": true,
-      "lastLogin": "2026-12-09T05:34:39.195Z",
+      "lastLogin": "2026-12-10T07:27:45.289Z",
       "createdAt": "2026-09-28T06:03:41.165Z"
     },
     {
@@ -4597,7 +6758,7 @@
       "workshopId": "8c7ce47f-c9fc-4150-a385-b795f6e3e172",
       "title": "🏠 Self-Organized Workshop Created",
       "message": "You have created \"HH\" (Subject: English Language) to be organized at your own branch (MOE ICT Branch) for 8 days in 2026. You can now add trainees and resource persons.",
-      "isRead": false,
+      "isRead": true,
       "createdAt": "2026-09-29T08:55:43.652Z"
     },
     {
@@ -4635,339 +6796,6 @@
       "message": "MOE - Planning Branch has scheduled \"School Census & Digital Attendance Management\" at Colombo Zone IT Branch for 2 days in 2025.",
       "isRead": false,
       "createdAt": "2026-09-28T06:03:41.165Z"
-    },
-    {
-      "id": "notif-aip-f2154982-1a15-46ac-8864-f927be93e42d",
-      "recipientOrgId": "org-moe-curriculum",
-      "workshopId": "aip-amendment",
-      "title": "📢 MOE Planning: Amendment 01 - Budget & Target Revision",
-      "message": "MOE Planning Branch has called for Amendment 01 - Budget & Target Revision (2027). Please open the amendment form, make your changes, and submit.",
-      "isRead": false,
-      "createdAt": "2026-10-30T09:52:52.163Z"
-    },
-    {
-      "id": "notif-aip-6ba1827e-57fa-4393-a966-96fe411a8796",
-      "recipientOrgId": "org-moe-data",
-      "workshopId": "aip-amendment",
-      "title": "📢 MOE Planning: Amendment 01 - Budget & Target Revision",
-      "message": "MOE Planning Branch has called for Amendment 01 - Budget & Target Revision (2027). Please open the amendment form, make your changes, and submit.",
-      "isRead": false,
-      "createdAt": "2026-10-30T09:52:52.163Z"
-    },
-    {
-      "id": "notif-aip-128f7027-cf6f-49a5-b0ce-fdd9ea218515",
-      "recipientOrgId": "org-moe-finance",
-      "workshopId": "aip-amendment",
-      "title": "📢 MOE Planning: Amendment 01 - Budget & Target Revision",
-      "message": "MOE Planning Branch has called for Amendment 01 - Budget & Target Revision (2027). Please open the amendment form, make your changes, and submit.",
-      "isRead": false,
-      "createdAt": "2026-10-30T09:52:52.163Z"
-    },
-    {
-      "id": "notif-aip-ada490bb-4652-4410-867e-03443c5b64f7",
-      "recipientOrgId": "org-moe-hr",
-      "workshopId": "aip-amendment",
-      "title": "📢 MOE Planning: Amendment 01 - Budget & Target Revision",
-      "message": "MOE Planning Branch has called for Amendment 01 - Budget & Target Revision (2027). Please open the amendment form, make your changes, and submit.",
-      "isRead": false,
-      "createdAt": "2026-10-30T09:52:52.163Z"
-    },
-    {
-      "id": "notif-aip-b20dc4b0-d7bf-4c84-96d3-0bf56d0d6daf",
-      "recipientOrgId": "org-moe-ict",
-      "workshopId": "aip-amendment",
-      "title": "📢 MOE Planning: Amendment 01 - Budget & Target Revision",
-      "message": "MOE Planning Branch has called for Amendment 01 - Budget & Target Revision (2027). Please open the amendment form, make your changes, and submit.",
-      "isRead": false,
-      "createdAt": "2026-10-30T09:52:52.163Z"
-    },
-    {
-      "id": "notif-aip-01a766f4-1d29-43ce-9392-1c7d4bdbf0d8",
-      "recipientOrgId": "org-moe-planning",
-      "workshopId": "aip-amendment",
-      "title": "📢 MOE Planning: Amendment 01 - Budget & Target Revision",
-      "message": "MOE Planning Branch has called for Amendment 01 - Budget & Target Revision (2027). Please open the amendment form, make your changes, and submit.",
-      "isRead": false,
-      "createdAt": "2026-10-30T09:52:52.163Z"
-    },
-    {
-      "id": "notif-aip-1befa4fd-a94d-4aab-b846-3766d6000f75",
-      "recipientOrgId": "org-moe-quality",
-      "workshopId": "aip-amendment",
-      "title": "📢 MOE Planning: Amendment 01 - Budget & Target Revision",
-      "message": "MOE Planning Branch has called for Amendment 01 - Budget & Target Revision (2027). Please open the amendment form, make your changes, and submit.",
-      "isRead": false,
-      "createdAt": "2026-10-30T09:52:52.163Z"
-    },
-    {
-      "id": "notif-aip-33f958f9-e7c6-44f0-ad28-d4233c372aad",
-      "recipientOrgId": "org-moe-piriven",
-      "workshopId": "aip-amendment",
-      "title": "📢 MOE Planning: Amendment 01 - Budget & Target Revision",
-      "message": "MOE Planning Branch has called for Amendment 01 - Budget & Target Revision (2027). Please open the amendment form, make your changes, and submit.",
-      "isRead": false,
-      "createdAt": "2026-10-30T09:52:52.163Z"
-    },
-    {
-      "id": "notif-aip-d58e44e5-0dfa-4356-b970-c3200bb931c4",
-      "recipientOrgId": "org-moe-reforms",
-      "workshopId": "aip-amendment",
-      "title": "📢 MOE Planning: Amendment 01 - Budget & Target Revision",
-      "message": "MOE Planning Branch has called for Amendment 01 - Budget & Target Revision (2027). Please open the amendment form, make your changes, and submit.",
-      "isRead": false,
-      "createdAt": "2026-10-30T09:52:52.163Z"
-    },
-    {
-      "id": "notif-aip-62ce3e62-5577-4c17-a064-b809da0800db",
-      "recipientOrgId": "org-moe-ncoe",
-      "workshopId": "aip-amendment",
-      "title": "📢 MOE Planning: Amendment 01 - Budget & Target Revision",
-      "message": "MOE Planning Branch has called for Amendment 01 - Budget & Target Revision (2027). Please open the amendment form, make your changes, and submit.",
-      "isRead": false,
-      "createdAt": "2026-10-30T09:52:52.163Z"
-    },
-    {
-      "id": "notif-aip-85bc6d5d-e254-4787-a162-bff0d56b9849",
-      "recipientOrgId": "org-moe-agri",
-      "workshopId": "aip-amendment",
-      "title": "📢 MOE Planning: Amendment 01 - Budget & Target Revision",
-      "message": "MOE Planning Branch has called for Amendment 01 - Budget & Target Revision (2027). Please open the amendment form, make your changes, and submit.",
-      "isRead": false,
-      "createdAt": "2026-10-30T09:52:52.163Z"
-    },
-    {
-      "id": "notif-aip-66dfee13-d766-4a69-af33-487353d9bfb6",
-      "recipientOrgId": "org-moe-digital-infra",
-      "workshopId": "aip-amendment",
-      "title": "📢 MOE Planning: Amendment 01 - Budget & Target Revision",
-      "message": "MOE Planning Branch has called for Amendment 01 - Budget & Target Revision (2027). Please open the amendment form, make your changes, and submit.",
-      "isRead": false,
-      "createdAt": "2026-10-30T09:52:52.163Z"
-    },
-    {
-      "id": "notif-aip-2c6c56e6-b020-4d47-8c49-800cc7d8e202",
-      "recipientOrgId": "org-moe-maths",
-      "workshopId": "aip-amendment",
-      "title": "📢 MOE Planning: Amendment 01 - Budget & Target Revision",
-      "message": "MOE Planning Branch has called for Amendment 01 - Budget & Target Revision (2027). Please open the amendment form, make your changes, and submit.",
-      "isRead": false,
-      "createdAt": "2026-10-30T09:52:52.163Z"
-    },
-    {
-      "id": "notif-aip-24d02283-a9e6-4191-893e-e93d71d86f1b",
-      "recipientOrgId": "org-moe-health",
-      "workshopId": "aip-amendment",
-      "title": "📢 MOE Planning: Amendment 01 - Budget & Target Revision",
-      "message": "MOE Planning Branch has called for Amendment 01 - Budget & Target Revision (2027). Please open the amendment form, make your changes, and submit.",
-      "isRead": false,
-      "createdAt": "2026-10-30T09:52:52.163Z"
-    },
-    {
-      "id": "notif-aip-05aff5b3-6787-408a-b881-5f3546970699",
-      "recipientOrgId": "org-moe-curriculum",
-      "workshopId": "aip-amendment",
-      "title": "📢 MOE Planning: Amendment 02 - Budget & Target Revision",
-      "message": "MOE Planning Branch has called for Amendment 02 - Budget & Target Revision (2027). Please open the amendment form, make your changes, and submit.",
-      "isRead": false,
-      "createdAt": "2026-10-30T10:04:30.943Z"
-    },
-    {
-      "id": "notif-aip-785552b3-02a5-422c-8037-f59b2ce5d2ac",
-      "recipientOrgId": "org-moe-data",
-      "workshopId": "aip-amendment",
-      "title": "📢 MOE Planning: Amendment 02 - Budget & Target Revision",
-      "message": "MOE Planning Branch has called for Amendment 02 - Budget & Target Revision (2027). Please open the amendment form, make your changes, and submit.",
-      "isRead": false,
-      "createdAt": "2026-10-30T10:04:30.943Z"
-    },
-    {
-      "id": "notif-aip-ee59ef8b-705a-4a92-8833-6b167db27182",
-      "recipientOrgId": "org-moe-finance",
-      "workshopId": "aip-amendment",
-      "title": "📢 MOE Planning: Amendment 02 - Budget & Target Revision",
-      "message": "MOE Planning Branch has called for Amendment 02 - Budget & Target Revision (2027). Please open the amendment form, make your changes, and submit.",
-      "isRead": false,
-      "createdAt": "2026-10-30T10:04:30.943Z"
-    },
-    {
-      "id": "notif-aip-9fbae527-9102-4393-9bc6-455348e1bdce",
-      "recipientOrgId": "org-moe-hr",
-      "workshopId": "aip-amendment",
-      "title": "📢 MOE Planning: Amendment 02 - Budget & Target Revision",
-      "message": "MOE Planning Branch has called for Amendment 02 - Budget & Target Revision (2027). Please open the amendment form, make your changes, and submit.",
-      "isRead": false,
-      "createdAt": "2026-10-30T10:04:30.943Z"
-    },
-    {
-      "id": "notif-aip-b4b68333-1010-4ab5-a5cf-27aa58ea1df6",
-      "recipientOrgId": "org-moe-ict",
-      "workshopId": "aip-amendment",
-      "title": "📢 MOE Planning: Amendment 02 - Budget & Target Revision",
-      "message": "MOE Planning Branch has called for Amendment 02 - Budget & Target Revision (2027). Please open the amendment form, make your changes, and submit.",
-      "isRead": false,
-      "createdAt": "2026-10-30T10:04:30.943Z"
-    },
-    {
-      "id": "notif-aip-c5d6080a-cf41-46bf-b0ef-0cdee54a8cee",
-      "recipientOrgId": "org-moe-planning",
-      "workshopId": "aip-amendment",
-      "title": "📢 MOE Planning: Amendment 02 - Budget & Target Revision",
-      "message": "MOE Planning Branch has called for Amendment 02 - Budget & Target Revision (2027). Please open the amendment form, make your changes, and submit.",
-      "isRead": false,
-      "createdAt": "2026-10-30T10:04:30.943Z"
-    },
-    {
-      "id": "notif-aip-b2056262-f3f4-4e8a-9c76-0147c12b64d9",
-      "recipientOrgId": "org-moe-quality",
-      "workshopId": "aip-amendment",
-      "title": "📢 MOE Planning: Amendment 02 - Budget & Target Revision",
-      "message": "MOE Planning Branch has called for Amendment 02 - Budget & Target Revision (2027). Please open the amendment form, make your changes, and submit.",
-      "isRead": false,
-      "createdAt": "2026-10-30T10:04:30.943Z"
-    },
-    {
-      "id": "notif-aip-037e9759-626b-46d3-aabc-7a02d2557932",
-      "recipientOrgId": "org-moe-piriven",
-      "workshopId": "aip-amendment",
-      "title": "📢 MOE Planning: Amendment 02 - Budget & Target Revision",
-      "message": "MOE Planning Branch has called for Amendment 02 - Budget & Target Revision (2027). Please open the amendment form, make your changes, and submit.",
-      "isRead": false,
-      "createdAt": "2026-10-30T10:04:30.943Z"
-    },
-    {
-      "id": "notif-aip-85b55918-ad54-4d6e-a4e3-95fd238ea92a",
-      "recipientOrgId": "org-moe-reforms",
-      "workshopId": "aip-amendment",
-      "title": "📢 MOE Planning: Amendment 02 - Budget & Target Revision",
-      "message": "MOE Planning Branch has called for Amendment 02 - Budget & Target Revision (2027). Please open the amendment form, make your changes, and submit.",
-      "isRead": false,
-      "createdAt": "2026-10-30T10:04:30.943Z"
-    },
-    {
-      "id": "notif-aip-de4cb2f1-fb46-46b8-a58b-f0adeba12106",
-      "recipientOrgId": "org-moe-ncoe",
-      "workshopId": "aip-amendment",
-      "title": "📢 MOE Planning: Amendment 02 - Budget & Target Revision",
-      "message": "MOE Planning Branch has called for Amendment 02 - Budget & Target Revision (2027). Please open the amendment form, make your changes, and submit.",
-      "isRead": false,
-      "createdAt": "2026-10-30T10:04:30.943Z"
-    },
-    {
-      "id": "notif-aip-5c4b08e4-3e1f-48b2-9728-7ebbf38579e5",
-      "recipientOrgId": "org-moe-agri",
-      "workshopId": "aip-amendment",
-      "title": "📢 MOE Planning: Amendment 02 - Budget & Target Revision",
-      "message": "MOE Planning Branch has called for Amendment 02 - Budget & Target Revision (2027). Please open the amendment form, make your changes, and submit.",
-      "isRead": false,
-      "createdAt": "2026-10-30T10:04:30.943Z"
-    },
-    {
-      "id": "notif-aip-930e37e9-7602-4c63-ae8a-715da0441b30",
-      "recipientOrgId": "org-moe-digital-infra",
-      "workshopId": "aip-amendment",
-      "title": "📢 MOE Planning: Amendment 02 - Budget & Target Revision",
-      "message": "MOE Planning Branch has called for Amendment 02 - Budget & Target Revision (2027). Please open the amendment form, make your changes, and submit.",
-      "isRead": false,
-      "createdAt": "2026-10-30T10:04:30.943Z"
-    },
-    {
-      "id": "notif-aip-198870b0-b89f-4cfb-b39c-e7b846a4c7a7",
-      "recipientOrgId": "org-moe-maths",
-      "workshopId": "aip-amendment",
-      "title": "📢 MOE Planning: Amendment 02 - Budget & Target Revision",
-      "message": "MOE Planning Branch has called for Amendment 02 - Budget & Target Revision (2027). Please open the amendment form, make your changes, and submit.",
-      "isRead": false,
-      "createdAt": "2026-10-30T10:04:30.943Z"
-    },
-    {
-      "id": "notif-aip-45f2c215-0414-4751-a7c7-035230563cfe",
-      "recipientOrgId": "org-moe-health",
-      "workshopId": "aip-amendment",
-      "title": "📢 MOE Planning: Amendment 02 - Budget & Target Revision",
-      "message": "MOE Planning Branch has called for Amendment 02 - Budget & Target Revision (2027). Please open the amendment form, make your changes, and submit.",
-      "isRead": false,
-      "createdAt": "2026-10-30T10:04:30.943Z"
-    },
-    {
-      "id": "notif-aip-disp-89056493-c079-45f7-b11e-c3da6e3e681e",
-      "recipientOrgId": "org-moe-ict",
-      "workshopId": "aip-amendment",
-      "title": "📢 MOE Planning: Amendment 01 - Budget & Target Revision Sent to Your Branch",
-      "message": "MOE Planning Branch has finalized your baseline targets for Amendment 01 - Budget & Target Revision (2027) and sent it to your branch. Please open Amendment 01, fill your actual progress in the green & peach columns, and submit back to Planning Branch.",
-      "isRead": true,
-      "createdAt": "2026-10-30T10:05:47.123Z"
-    },
-    {
-      "id": "notif-aip-sub-6f86f18c-ec33-4d73-bede-681da620fcc7",
-      "recipientOrgId": "org-moe-planning",
-      "workshopId": "aip-plan",
-      "title": "📋 Original Plan Submitted: MOE Data Management Branch",
-      "message": "MOE Data Management Branch has submitted their Original Implementation Plan (2027) for Planning Branch approval. Note: \"Submit for approval\"",
-      "isRead": false,
-      "createdAt": "2026-11-02T05:13:32.775Z"
-    },
-    {
-      "id": "notif-aip-appr-0b2590eb-e541-4b72-bcea-8663bd787345",
-      "recipientOrgId": "org-moe-data",
-      "workshopId": "aip-plan",
-      "title": "✅ Original Implementation Plan (2027) Approved by Planning Branch",
-      "message": "MOE Planning Branch has approved your Original Implementation Plan (2027).",
-      "isRead": false,
-      "createdAt": "2026-11-02T05:21:45.102Z"
-    },
-    {
-      "id": "notif-aip-disp-0bb96a00-1cd5-42e2-a7f6-ee2da86f7bbe",
-      "recipientOrgId": "org-moe-data",
-      "workshopId": "aip-amendment",
-      "title": "📢 MOE Planning: Amendment 03 - Budget & Target Revision Sent to Your Branch",
-      "message": "MOE Planning Branch has finalized your baseline targets for Amendment 03 - Budget & Target Revision (2027) and sent it to your branch. Please open Amendment 03, fill your actual progress in the green & peach columns, and submit back to Planning Branch.",
-      "isRead": false,
-      "createdAt": "2026-11-02T05:25:00.525Z"
-    },
-    {
-      "id": "notif-aip-disp-b8bf9a45-b119-4cc7-a217-c9549d8cf9eb",
-      "recipientOrgId": "org-moe-data",
-      "workshopId": "aip-amendment",
-      "title": "📢 MOE Planning: Amendment 04 - Budget & Target Revision Sent to Your Branch",
-      "message": "MOE Planning Branch has finalized your baseline targets for Amendment 04 - Budget & Target Revision (2027) and sent it to your branch. Please open Amendment 04, fill your actual progress in the green & peach columns, and submit back to Planning Branch.",
-      "isRead": false,
-      "createdAt": "2026-11-09T06:33:32.611Z"
-    },
-    {
-      "id": "notif-aip-sub-1344d6da-6c1a-4baa-afaf-1d069df6d930",
-      "recipientOrgId": "org-moe-planning",
-      "workshopId": "aip-plan",
-      "title": "🔄 Amendment 04 Submitted: MOE Data Management Branch",
-      "message": "MOE Data Management Branch has submitted their Amendment 04 progress update (2027) for review. Note: \"Amendment 4\"",
-      "isRead": false,
-      "createdAt": "2026-11-09T06:35:34.632Z"
-    },
-    {
-      "id": "notif-aip-sub-086a7c31-5820-4609-87dd-8297afcbd247",
-      "recipientOrgId": "org-moe-planning",
-      "workshopId": "aip-plan",
-      "title": "📋 Original Plan Submitted: MOE ICT Branch",
-      "message": "MOE ICT Branch has submitted their Original Implementation Plan (2027) for Planning Branch approval. Note: \"test\"",
-      "isRead": false,
-      "createdAt": "2026-11-09T06:58:11.706Z"
-    },
-    {
-      "id": "notif-aip-appr-76ed17a2-f535-4e63-94af-4075ec719de0",
-      "recipientOrgId": "org-moe-ict",
-      "workshopId": "aip-plan",
-      "title": "✅ Original Implementation Plan (2027) Approved by Planning Branch",
-      "message": "MOE Planning Branch has approved your Original Implementation Plan (2027).",
-      "isRead": false,
-      "createdAt": "2026-11-09T06:59:39.425Z"
-    },
-    {
-      "id": "notif-aip-disp-5baad810-9870-44d0-ae84-6e28e27ccff4",
-      "recipientOrgId": "org-moe-data",
-      "workshopId": "aip-amendment",
-      "title": "📢 MOE Planning: Amendment 02 - Budget & Target Revision Sent to Your Branch",
-      "message": "MOE Planning Branch has finalized your baseline targets for Amendment 02 - Budget & Target Revision (2027) and sent it to your branch. Please open Amendment 02, fill your actual progress in the green & peach columns, and submit back to Planning Branch.",
-      "isRead": true,
-      "createdAt": "2026-11-09T07:02:50.051Z"
     }
   ],
   "workshopReschedules": [
@@ -5352,6 +7180,23 @@
       "status": "Draft",
       "createdAt": "2026-11-09T07:01:10.571Z",
       "updatedAt": "2026-11-09T07:01:10.571Z"
+    },
+    {
+      "id": "plan-org-moe-ict-2027-amend-1",
+      "branchId": "org-moe-ict",
+      "branchName": "MOE ICT Branch",
+      "year": "2027",
+      "amendmentNumber": 1,
+      "amendmentId": "amend-2027-1-43e33f",
+      "phaseTitle": "3. Implementation Phase",
+      "targetTitle": "Overall Physical and Financial Targets 2027 (Amendment 1)",
+      "mainResponsibility": "Mrs. Udara T. Dikkumbura, Add.Sec.(Information Technology and Digital Education)",
+      "mainContactNo": "714929279",
+      "overallResponsibility": "Mrs. S. Dakshina Kasthuriarachchi (Director of Education)",
+      "overallContactNo": "714325568",
+      "status": "Draft",
+      "createdAt": "2026-12-10T07:29:51.841Z",
+      "updatedAt": "2026-12-10T07:29:51.841Z"
     }
   ],
   "aipActivities": [
@@ -5764,6 +7609,65 @@
       "creatorName": "Piriven division",
       "createdAt": "2026-11-09T10:27:09.043Z",
       "updatedAt": "2026-11-09T10:27:09.043Z"
+    },
+    {
+      "id": "act-8cd91a1a-22be-445b-9b3e-df2e662522fb",
+      "planId": "plan-org-moe-ict-2027-amend-1",
+      "branchId": "org-moe-ict",
+      "branchName": "MOE ICT Branch",
+      "year": "2027",
+      "amendmentNumber": 1,
+      "outputNo": "1",
+      "activityCode": "1",
+      "activity": "test",
+      "voteNumber": "-",
+      "estimatedCost": 0,
+      "financialMonths": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "physicalMonths": [
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-",
+        "-"
+      ],
+      "financialQ1": 0,
+      "financialQ2": 0,
+      "financialQ3": 0,
+      "financialQ4": 0,
+      "targetQ1": "-",
+      "targetQ2": "-",
+      "targetQ3": "-",
+      "targetQ4": "100%",
+      "responsibleOfficer": "",
+      "remarks": "",
+      "physicalProgress": "",
+      "physicalProgressPct": "",
+      "financialProgressPct": "",
+      "createdBy": "user-ict-officer",
+      "creatorName": "MOE ICT Branch",
+      "createdAt": "2026-12-10T07:29:51.841Z",
+      "updatedAt": "2026-12-10T07:29:51.841Z",
+      "amendmentId": "amend-2027-1-43e33f"
     }
   ],
   "aipAmendments": [

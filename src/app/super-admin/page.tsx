@@ -13,6 +13,8 @@ interface OrgItem {
   level?: number;
   parentId: string | null;
   parentName?: string | null;
+  provinceId?: string | null;
+  provinceName?: string | null;
   unitType?: 'location' | 'branch';
   address?: string;
   phone?: string;
@@ -53,7 +55,8 @@ export default function SuperAdminPage() {
   const { data: session, status } = useSession();
   const currentUser = session?.user as any;
 
-  const [activeTab, setActiveTab] = useState<'branches' | 'users'>('branches');
+  type AdminViewTab = 'users' | 'moe' | 'zones' | 'schools' | 'provinces' | 'all';
+  const [activeTab, setActiveTab] = useState<AdminViewTab>('moe');
   const [organizations, setOrganizations] = useState<OrgItem[]>([]);
   const [orgTypes, setOrgTypes] = useState<OrgType[]>([]);
   const [users, setUsers] = useState<UserItem[]>([]);
@@ -64,16 +67,22 @@ export default function SuperAdminPage() {
   // Filters
   const [branchSearch, setBranchSearch] = useState('');
   const [branchStatusFilter, setBranchStatusFilter] = useState<'all' | 'active' | 'inactive'>('all');
+  const [provinceFilter, setProvinceFilter] = useState('all');
   const [userSearch, setUserSearch] = useState('');
   const [userStatusFilter, setUserStatusFilter] = useState<'all' | 'active' | 'inactive'>('all');
 
-  // Register Branch Modal
+  // Register Branch / Zone / School Modal
+  type BranchRegMode = 'moe' | 'zone' | 'school';
+  const [branchRegMode, setBranchRegMode] = useState<BranchRegMode>('moe');
+  const [schoolProvinceId, setSchoolProvinceId] = useState('');
+  const [schoolProvinceSearch, setSchoolProvinceSearch] = useState('');
+  const [schoolZoneSearch, setSchoolZoneSearch] = useState('');
   const [showBranchModal, setShowBranchModal] = useState(false);
   const [branchSaving, setBranchSaving] = useState(false);
   const [branchForm, setBranchForm] = useState({
     name: '',
     code: '',
-    typeId: 'ot-branch',
+    typeId: 'ot-moe',
     parentId: 'org-moe',
     unitType: 'branch' as 'branch' | 'location',
     email: '',
@@ -82,20 +91,66 @@ export default function SuperAdminPage() {
     isActive: true,
   });
 
+  const openBranchModal = (mode: BranchRegMode) => {
+    setBranchRegMode(mode);
+    const firstProvId = organizations.find((o) => o.typeId === 'ot-province')?.id || '';
+    const firstZoneInProv =
+      organizations.find((o) => o.typeId === 'ot-zone' && o.parentId === firstProvId)?.id || '';
+    setSchoolProvinceId(firstProvId);
+    setSchoolProvinceSearch('');
+    setSchoolZoneSearch('');
+    const defaultParent =
+      mode === 'moe' ? 'org-moe' : mode === 'zone' ? firstProvId : firstZoneInProv;
+    setBranchForm({
+      name: '',
+      code: '',
+      typeId: mode === 'moe' ? 'ot-moe' : mode === 'zone' ? 'ot-zone' : 'ot-school',
+      parentId: defaultParent,
+      unitType: mode === 'moe' ? 'branch' : 'location',
+      email: '',
+      phone: '',
+      address: '',
+      isActive: true,
+    });
+    setShowBranchModal(true);
+  };
+
   // Register User Modal
+  type UserOrgCategory = 'moe' | 'zone' | 'province';
   const [showUserModal, setShowUserModal] = useState(false);
   const [userSaving, setUserSaving] = useState(false);
+  const [userOrgCategory, setUserOrgCategory] = useState<UserOrgCategory>('moe');
+  const [userOrgSearch, setUserOrgSearch] = useState('');
   const [userForm, setUserForm] = useState({
     fullName: '',
     username: '',
     password: '',
-    roleId: 'role-moe-officer',
-    organizationId: 'org-moe-ict',
+    organizationId: '',
     designation: '',
     email: '',
     phone: '',
     isActive: true,
   });
+
+  const getOrgCategory = (typeId: string): UserOrgCategory | null => {
+    if (typeId === 'ot-moe' || typeId === 'ot-nie') return 'moe';
+    if (typeId === 'ot-zone') return 'zone';
+    if (typeId === 'ot-province') return 'province';
+    return null;
+  };
+
+  const filterUserOrgs = (cat: UserOrgCategory, search: string) => {
+    const q = search.trim().toLowerCase();
+    return organizations.filter((o) => {
+      const orgCat = getOrgCategory(o.typeId);
+      if (orgCat !== cat) return false;
+      if (users.some((u) => u.organizationId === o.id)) return false;
+      if (q && !o.name.toLowerCase().includes(q) && !(o.code || '').toLowerCase().includes(q)) {
+        return false;
+      }
+      return true;
+    });
+  };
 
   const hasAdminAccess =
     currentUser?.roleId === 'role-super-admin' ||
@@ -235,8 +290,7 @@ export default function SuperAdminPage() {
         fullName: '',
         username: '',
         password: '',
-        roleId: 'role-moe-officer',
-        organizationId: organizations[0]?.id || 'org-moe-ict',
+        organizationId: '',
         designation: '',
         email: '',
         phone: '',
@@ -250,17 +304,34 @@ export default function SuperAdminPage() {
     }
   };
 
-  const filteredBranches = organizations.filter((org) => {
+  const matchesTabCategory = (org: OrgItem, tab: AdminViewTab) => {
+    if (tab === 'moe') return org.typeId === 'ot-moe' || org.typeId === 'ot-nie';
+    if (tab === 'zones') return org.typeId === 'ot-zone';
+    if (tab === 'schools') return org.typeId === 'ot-school';
+    if (tab === 'provinces') return org.typeId === 'ot-province';
+    return true;
+  };
+
+  const tabOrganizations = organizations.filter((org) => matchesTabCategory(org, activeTab));
+  const tabActiveBranchCount = tabOrganizations.filter((o) => o.isActive).length;
+  const tabInactiveBranchCount = tabOrganizations.length - tabActiveBranchCount;
+
+  const filteredBranches = tabOrganizations.filter((org) => {
+    const matchesProvince =
+      (activeTab !== 'zones' && activeTab !== 'schools' && activeTab !== 'all') ||
+      provinceFilter === 'all' ||
+      org.provinceId === provinceFilter;
     const matchesSearch =
       !branchSearch ||
       org.name.toLowerCase().includes(branchSearch.toLowerCase()) ||
       org.code?.toLowerCase().includes(branchSearch.toLowerCase()) ||
-      org.typeName?.toLowerCase().includes(branchSearch.toLowerCase());
+      org.typeName?.toLowerCase().includes(branchSearch.toLowerCase()) ||
+      (org.provinceName || '').toLowerCase().includes(branchSearch.toLowerCase());
     const matchesStatus =
       branchStatusFilter === 'all' ||
       (branchStatusFilter === 'active' && org.isActive) ||
       (branchStatusFilter === 'inactive' && !org.isActive);
-    return matchesSearch && matchesStatus;
+    return matchesProvince && matchesSearch && matchesStatus;
   });
 
   const filteredUsers = users.filter((u) => {
@@ -281,6 +352,10 @@ export default function SuperAdminPage() {
   const inactiveBranchCount = organizations.length - activeBranchCount;
   const activeUserCount = users.filter((u) => u.isActive).length;
   const inactiveUserCount = users.length - activeUserCount;
+  const moeBranchCount = organizations.filter((o) => o.typeId === 'ot-moe' || o.typeId === 'ot-nie').length;
+  const zoneCount = organizations.filter((o) => o.typeId === 'ot-zone').length;
+  const schoolCount = organizations.filter((o) => o.typeId === 'ot-school').length;
+  const provinceCount = organizations.filter((o) => o.typeId === 'ot-province').length;
 
   if (status === 'loading' || loading) {
     return (
@@ -327,14 +402,23 @@ export default function SuperAdminPage() {
             <button
               type="button"
               className="btn btn-primary"
-              onClick={() => setShowBranchModal(true)}
+              onClick={() => openBranchModal('moe')}
             >
-              ➕ Register New Branch
+              ➕ Register Branch / Unit
             </button>
             <button
               type="button"
               className="btn btn-secondary"
-              onClick={() => setShowUserModal(true)}
+              onClick={() => {
+                const firstAvailable = filterUserOrgs('moe', '')[0];
+                setUserOrgCategory('moe');
+                setUserOrgSearch('');
+                setUserForm((prev) => ({
+                  ...prev,
+                  organizationId: firstAvailable?.id || '',
+                }));
+                setShowUserModal(true);
+              }}
             >
               👤 Register New User
             </button>
@@ -364,69 +448,114 @@ export default function SuperAdminPage() {
         <div
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))',
             gap: '1rem',
             marginBottom: '1.5rem',
           }}
         >
-          <div className="card" style={{ padding: '1.1rem 1.25rem' }}>
-            <div style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', fontWeight: 600 }}>Total Branches</div>
-            <div style={{ fontSize: '1.6rem', fontWeight: 800, color: 'var(--primary)' }}>{organizations.length}</div>
-          </div>
-          <div className="card" style={{ padding: '1.1rem 1.25rem' }}>
-            <div style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', fontWeight: 600 }}>Active Branches</div>
-            <div style={{ fontSize: '1.6rem', fontWeight: 800, color: '#059669' }}>{activeBranchCount}</div>
-          </div>
-          <div className="card" style={{ padding: '1.1rem 1.25rem' }}>
-            <div style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', fontWeight: 600 }}>Inactive Branches</div>
-            <div style={{ fontSize: '1.6rem', fontWeight: 800, color: '#dc2626' }}>{inactiveBranchCount}</div>
-          </div>
-          <div className="card" style={{ padding: '1.1rem 1.25rem' }}>
-            <div style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', fontWeight: 600 }}>Registered Users</div>
-            <div style={{ fontSize: '1.6rem', fontWeight: 800, color: 'var(--teal)' }}>
-              {activeUserCount} <span style={{ fontSize: '0.85rem', fontWeight: 500, color: 'var(--text-secondary)' }}>/ {users.length} active</span>
-            </div>
-          </div>
+          {(
+            [
+              {
+                key: 'users' as const,
+                label: '👥 Users',
+                count: users.length,
+                color: 'var(--teal)',
+                sub: `${activeUserCount} active • ${inactiveUserCount} inactive`,
+              },
+              {
+                key: 'moe' as const,
+                label: '🏛️ MOE Branches',
+                count: moeBranchCount,
+                color: 'var(--primary)',
+                sub: 'View MOE branches',
+              },
+              {
+                key: 'zones' as const,
+                label: '🗺️ Zones',
+                count: zoneCount,
+                color: '#2563eb',
+                sub: 'View zonal offices',
+              },
+              {
+                key: 'schools' as const,
+                label: '🏫 Schools',
+                count: schoolCount,
+                color: '#7c3aed',
+                sub: 'View national schools',
+              },
+              {
+                key: 'provinces' as const,
+                label: '📍 Provinces',
+                count: provinceCount,
+                color: '#d97706',
+                sub: 'View provinces',
+              },
+              {
+                key: 'all' as const,
+                label: '📊 Total Units',
+                count: organizations.length,
+                color: '#059669',
+                sub: `${activeBranchCount} active • ${inactiveBranchCount} inactive`,
+              },
+            ]
+          ).map((card) => {
+            const isSelected = activeTab === card.key;
+            return (
+              <button
+                key={card.key}
+                type="button"
+                onClick={() => setActiveTab(card.key)}
+                className="card"
+                style={{
+                  padding: '1.1rem 1.25rem',
+                  textAlign: 'left',
+                  cursor: 'pointer',
+                  border: isSelected ? `2px solid ${card.color}` : '1px solid var(--border-light)',
+                  boxShadow: isSelected ? '0 4px 12px rgba(0,0,0,0.08)' : undefined,
+                }}
+              >
+                <div style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', fontWeight: 600 }}>{card.label}</div>
+                <div style={{ fontSize: '1.6rem', fontWeight: 800, color: card.color }}>{card.count}</div>
+                <div style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }}>{card.sub}</div>
+              </button>
+            );
+          })}
         </div>
 
         {/* Tabs */}
-        <div style={{ display: 'flex', gap: '0.5rem', marginBottom: '1.25rem', borderBottom: '2px solid var(--border-light)', paddingBottom: '0.5rem' }}>
-          <button
-            type="button"
-            onClick={() => setActiveTab('branches')}
-            style={{
-              padding: '0.55rem 1.2rem',
-              borderRadius: 'var(--radius-md)',
-              border: 'none',
-              cursor: 'pointer',
-              fontWeight: 700,
-              fontSize: '0.9rem',
-              background: activeTab === 'branches' ? 'var(--primary)' : 'transparent',
-              color: activeTab === 'branches' ? '#fff' : 'var(--text-secondary)',
-            }}
-          >
-            🏛️ Branches &amp; Organizations ({organizations.length})
-          </button>
-          <button
-            type="button"
-            onClick={() => setActiveTab('users')}
-            style={{
-              padding: '0.55rem 1.2rem',
-              borderRadius: 'var(--radius-md)',
-              border: 'none',
-              cursor: 'pointer',
-              fontWeight: 700,
-              fontSize: '0.9rem',
-              background: activeTab === 'users' ? 'var(--primary)' : 'transparent',
-              color: activeTab === 'users' ? '#fff' : 'var(--text-secondary)',
-            }}
-          >
-            👥 Users &amp; Accounts ({users.length})
-          </button>
+        <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', marginBottom: '1.25rem', borderBottom: '2px solid var(--border-light)', paddingBottom: '0.5rem' }}>
+          {(
+            [
+              { key: 'users' as const, label: `👥 Users (${users.length})` },
+              { key: 'moe' as const, label: `🏛️ MOE Branches (${moeBranchCount})` },
+              { key: 'zones' as const, label: `🗺️ Zones (${zoneCount})` },
+              { key: 'schools' as const, label: `🏫 Schools (${schoolCount})` },
+              { key: 'provinces' as const, label: `📍 Provinces (${provinceCount})` },
+              { key: 'all' as const, label: `📊 All Units (${organizations.length})` },
+            ]
+          ).map((t) => (
+            <button
+              key={t.key}
+              type="button"
+              onClick={() => setActiveTab(t.key)}
+              style={{
+                padding: '0.55rem 1rem',
+                borderRadius: 'var(--radius-md)',
+                border: 'none',
+                cursor: 'pointer',
+                fontWeight: 700,
+                fontSize: '0.86rem',
+                background: activeTab === t.key ? 'var(--primary)' : 'transparent',
+                color: activeTab === t.key ? '#fff' : 'var(--text-secondary)',
+              }}
+            >
+              {t.label}
+            </button>
+          ))}
         </div>
 
-        {/* Branches Tab */}
-        {activeTab === 'branches' && (
+        {/* Organizations / Category Tab */}
+        {activeTab !== 'users' && (
           <div className="card" style={{ padding: '1.25rem' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem', marginBottom: '1rem' }}>
               <div style={{ display: 'flex', gap: '0.5rem' }}>
@@ -447,18 +576,38 @@ export default function SuperAdminPage() {
                       textTransform: 'capitalize',
                     }}
                   >
-                    {st} {st === 'active' ? `(${activeBranchCount})` : st === 'inactive' ? `(${inactiveBranchCount})` : `(${organizations.length})`}
+                    {st} {st === 'active' ? `(${tabActiveBranchCount})` : st === 'inactive' ? `(${tabInactiveBranchCount})` : `(${tabOrganizations.length})`}
                   </button>
                 ))}
               </div>
-              <input
-                type="text"
-                className="form-input"
-                placeholder="Search branch name, code, or type..."
-                value={branchSearch}
-                onChange={(e) => setBranchSearch(e.target.value)}
-                style={{ maxWidth: '320px' }}
-              />
+              <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap', alignItems: 'center' }}>
+                {(activeTab === 'zones' || activeTab === 'schools' || activeTab === 'all') && (
+                  <select
+                    className="form-input"
+                    aria-label="Filter by Province"
+                    value={provinceFilter}
+                    onChange={(e) => setProvinceFilter(e.target.value)}
+                    style={{ width: '230px' }}
+                  >
+                    <option value="all">All Provinces ({provinceCount})</option>
+                    {organizations
+                      .filter((o) => o.typeId === 'ot-province')
+                      .map((p) => (
+                        <option key={p.id} value={p.id}>
+                          {p.name}
+                        </option>
+                      ))}
+                  </select>
+                )}
+                <input
+                  type="text"
+                  className="form-input"
+                  placeholder="Search name, code, or province..."
+                  value={branchSearch}
+                  onChange={(e) => setBranchSearch(e.target.value)}
+                  style={{ width: '250px' }}
+                />
+              </div>
             </div>
 
             <div style={{ overflowX: 'auto' }}>
@@ -468,7 +617,8 @@ export default function SuperAdminPage() {
                     <th style={{ textAlign: 'left', padding: '0.75rem' }}>Branch / Organization</th>
                     <th style={{ textAlign: 'left', padding: '0.75rem' }}>Code</th>
                     <th style={{ textAlign: 'left', padding: '0.75rem' }}>Type</th>
-                    <th style={{ textAlign: 'left', padding: '0.75rem' }}>Parent</th>
+                    <th style={{ textAlign: 'left', padding: '0.75rem' }}>Parent / Zone</th>
+                    <th style={{ textAlign: 'left', padding: '0.75rem' }}>Province</th>
                     <th style={{ textAlign: 'center', padding: '0.75rem' }}>Status</th>
                     <th style={{ textAlign: 'right', padding: '0.75rem' }}>Action</th>
                   </tr>
@@ -485,6 +635,7 @@ export default function SuperAdminPage() {
                       <td style={{ padding: '0.75rem', fontSize: '0.85rem', fontFamily: 'monospace' }}>{org.code || '—'}</td>
                       <td style={{ padding: '0.75rem', fontSize: '0.84rem', color: 'var(--text-secondary)' }}>{org.typeName || org.typeId}</td>
                       <td style={{ padding: '0.75rem', fontSize: '0.84rem', color: 'var(--text-secondary)' }}>{org.parentName || '—'}</td>
+                      <td style={{ padding: '0.75rem', fontSize: '0.84rem', color: 'var(--text-secondary)' }}>{org.provinceName || '—'}</td>
                       <td style={{ padding: '0.75rem', textAlign: 'center' }}>
                         <span
                           style={{
@@ -679,75 +830,230 @@ export default function SuperAdminPage() {
           >
             <div className="card" style={{ width: '100%', maxWidth: '540px', padding: '1.5rem', maxHeight: '90vh', overflowY: 'auto' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
-                <h2 style={{ fontSize: '1.15rem', fontWeight: 700, color: 'var(--primary)' }}>🏛️ Register New Branch</h2>
+                <h2 style={{ fontSize: '1.15rem', fontWeight: 700, color: 'var(--primary)' }}>
+                  🏛️ Register Branch / Unit
+                </h2>
                 <button type="button" onClick={() => setShowBranchModal(false)} style={{ border: 'none', background: 'transparent', fontSize: '1.2rem', cursor: 'pointer' }}>✕</button>
               </div>
               <form onSubmit={handleCreateBranch} style={{ display: 'flex', flexDirection: 'column', gap: '0.9rem' }}>
                 <div>
-                  <label className="form-label">Branch / Organization Name *</label>
+                  <label className="form-label">Registration Category *</label>
+                  <select
+                    className="form-input"
+                    required
+                    value={branchRegMode}
+                    onChange={(e) => {
+                      const mode = e.target.value as BranchRegMode;
+                      setBranchRegMode(mode);
+                      const firstProvId = organizations.find((o) => o.typeId === 'ot-province')?.id || '';
+                      const firstZoneInProv =
+                        organizations.find((o) => o.typeId === 'ot-zone' && o.parentId === firstProvId)?.id || '';
+                      if (mode === 'school') {
+                        setSchoolProvinceId(firstProvId);
+                        setSchoolProvinceSearch('');
+                        setSchoolZoneSearch('');
+                      }
+                      const defaultParent =
+                        mode === 'moe' ? 'org-moe' : mode === 'zone' ? firstProvId : firstZoneInProv;
+                      setBranchForm((prev) => ({
+                        ...prev,
+                        typeId:
+                          mode === 'moe'
+                            ? 'ot-moe'
+                            : mode === 'zone'
+                            ? 'ot-zone'
+                            : 'ot-school',
+                        unitType: mode === 'moe' ? 'branch' : 'location',
+                        parentId: defaultParent,
+                      }));
+                    }}
+                  >
+                    <option value="moe">🏛️ MOE Branch</option>
+                    <option value="school">🏫 National School</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="form-label">
+                    {branchRegMode === 'moe'
+                      ? 'MOE Branch Name *'
+                      : branchRegMode === 'zone'
+                      ? 'Zone Name *'
+                      : 'National School Name *'}
+                  </label>
                   <input
                     type="text"
                     className="form-input"
                     required
-                    placeholder="e.g. Kandy Zone Planning Branch"
+                    placeholder={
+                      branchRegMode === 'moe'
+                        ? 'e.g. MOE Science & Technology Branch'
+                        : branchRegMode === 'zone'
+                        ? 'e.g. Kurunegala Zonal Education Office'
+                        : 'e.g. Royal College, Colombo'
+                    }
                     value={branchForm.name}
                     onChange={(e) => setBranchForm({ ...branchForm, name: e.target.value })}
                   />
                 </div>
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem' }}>
-                  <div>
-                    <label className="form-label">Branch Code</label>
-                    <input
-                      type="text"
-                      className="form-input"
-                      placeholder="e.g. ZONE-KANDY-PLAN"
-                      value={branchForm.code}
-                      onChange={(e) => setBranchForm({ ...branchForm, code: e.target.value })}
-                    />
-                  </div>
-                  <div>
-                    <label className="form-label">Unit Type</label>
-                    <select
-                      className="form-input"
-                      value={branchForm.unitType}
-                      onChange={(e) => setBranchForm({ ...branchForm, unitType: e.target.value as 'branch' | 'location' })}
-                    >
-                      <option value="branch">Branch</option>
-                      <option value="location">Location (Province/Zone/School)</option>
-                    </select>
-                  </div>
-                </div>
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem' }}>
-                  <div>
-                    <label className="form-label">Organization Level / Type</label>
-                    <select
-                      className="form-input"
-                      value={branchForm.typeId}
-                      onChange={(e) => setBranchForm({ ...branchForm, typeId: e.target.value })}
-                    >
-                      {orgTypes.map((t) => (
-                        <option key={t.id} value={t.id}>
-                          Level {t.level} — {t.name}
+                {branchRegMode === 'school' ? (
+                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem' }}>
+                    <div>
+                      <label className="form-label">Province *</label>
+                      <input
+                        type="text"
+                        className="form-input"
+                        placeholder="Search province..."
+                        value={schoolProvinceSearch}
+                        onChange={(e) => {
+                          const q = e.target.value;
+                          setSchoolProvinceSearch(q);
+                          const ql = q.trim().toLowerCase();
+                          const matchingProvs = organizations.filter(
+                            (o) => o.typeId === 'ot-province' && (!ql || o.name.toLowerCase().includes(ql))
+                          );
+                          if (matchingProvs.length > 0 && !matchingProvs.some((p) => p.id === schoolProvinceId)) {
+                            const nextProv = matchingProvs[0].id;
+                            setSchoolProvinceId(nextProv);
+                            const firstZone = organizations.find(
+                              (o) => o.typeId === 'ot-zone' && o.parentId === nextProv
+                            );
+                            setBranchForm((prev) => ({ ...prev, parentId: firstZone?.id || '' }));
+                          }
+                        }}
+                        style={{ marginBottom: '0.4rem', fontSize: '0.84rem' }}
+                      />
+                      <select
+                        className="form-input"
+                        required
+                        value={schoolProvinceId}
+                        onChange={(e) => {
+                          const provId = e.target.value;
+                          setSchoolProvinceId(provId);
+                          setSchoolZoneSearch('');
+                          const firstZone = organizations.find(
+                            (o) => o.typeId === 'ot-zone' && o.parentId === provId
+                          );
+                          setBranchForm((prev) => ({
+                            ...prev,
+                            parentId: firstZone?.id || '',
+                          }));
+                        }}
+                      >
+                        <option value="" disabled>
+                          Select Province...
                         </option>
-                      ))}
-                    </select>
-                  </div>
-                  <div>
-                    <label className="form-label">Parent Organization</label>
-                    <select
-                      className="form-input"
-                      value={branchForm.parentId}
-                      onChange={(e) => setBranchForm({ ...branchForm, parentId: e.target.value })}
-                    >
-                      <option value="">None (Top Level)</option>
-                      {organizations.map((o) => (
-                        <option key={o.id} value={o.id}>
-                          {o.name}
+                        {organizations
+                          .filter((o) => {
+                            if (o.typeId !== 'ot-province') return false;
+                            const ql = schoolProvinceSearch.trim().toLowerCase();
+                            return !ql || o.name.toLowerCase().includes(ql);
+                          })
+                          .map((o) => (
+                            <option key={o.id} value={o.id}>
+                              {o.name}
+                            </option>
+                          ))}
+                      </select>
+                    </div>
+                    <div>
+                      <label className="form-label">Zone *</label>
+                      <input
+                        type="text"
+                        className="form-input"
+                        placeholder="Search zone..."
+                        value={schoolZoneSearch}
+                        onChange={(e) => {
+                          const q = e.target.value;
+                          setSchoolZoneSearch(q);
+                          const ql = q.trim().toLowerCase();
+                          const matchingZones = organizations.filter(
+                            (o) =>
+                              o.typeId === 'ot-zone' &&
+                              o.parentId === schoolProvinceId &&
+                              (!ql || o.name.toLowerCase().includes(ql))
+                          );
+                          if (
+                            matchingZones.length > 0 &&
+                            !matchingZones.some((z) => z.id === branchForm.parentId)
+                          ) {
+                            setBranchForm((prev) => ({ ...prev, parentId: matchingZones[0].id }));
+                          }
+                        }}
+                        style={{ marginBottom: '0.4rem', fontSize: '0.84rem' }}
+                      />
+                      <select
+                        className="form-input"
+                        required
+                        value={branchForm.parentId}
+                        onChange={(e) => setBranchForm({ ...branchForm, parentId: e.target.value })}
+                      >
+                        <option value="" disabled>
+                          Select Zone...
                         </option>
-                      ))}
-                    </select>
+                        {organizations
+                          .filter((o) => {
+                            if (o.typeId !== 'ot-zone' || o.parentId !== schoolProvinceId) return false;
+                            const ql = schoolZoneSearch.trim().toLowerCase();
+                            return !ql || o.name.toLowerCase().includes(ql);
+                          })
+                          .map((o) => (
+                            <option key={o.id} value={o.id}>
+                              {o.name}
+                            </option>
+                          ))}
+                      </select>
+                    </div>
                   </div>
-                </div>
+                ) : (
+                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem' }}>
+                    <div>
+                      <label className="form-label">
+                        {branchRegMode === 'moe' ? 'Branch Code' : 'Zone Code'}
+                      </label>
+                      <input
+                        type="text"
+                        className="form-input"
+                        placeholder={
+                          branchRegMode === 'moe' ? 'e.g. MOE-SCI' : 'e.g. ZONE-KURUNEGALA'
+                        }
+                        value={branchForm.code}
+                        onChange={(e) => setBranchForm({ ...branchForm, code: e.target.value })}
+                      />
+                    </div>
+                    <div>
+                      <label className="form-label">
+                        {branchRegMode === 'moe' ? 'Parent Authority' : 'Provincial Department *'}
+                      </label>
+                      {branchRegMode === 'moe' ? (
+                        <input
+                          type="text"
+                          className="form-input"
+                          value="Ministry of Education (MOE)"
+                          disabled
+                          style={{ background: 'var(--gray-100)', color: 'var(--text-secondary)' }}
+                        />
+                      ) : (
+                        <select
+                          className="form-input"
+                          required
+                          value={branchForm.parentId}
+                          onChange={(e) => setBranchForm({ ...branchForm, parentId: e.target.value })}
+                        >
+                          <option value="" disabled>
+                            Select Province...
+                          </option>
+                          {organizations
+                            .filter((o) => o.typeId === 'ot-province')
+                            .map((o) => (
+                              <option key={o.id} value={o.id}>
+                                {o.name}
+                              </option>
+                            ))}
+                        </select>
+                      )}
+                    </div>
+                  </div>
+                )}
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem' }}>
                   <div>
                     <label className="form-label">Email</label>
@@ -791,7 +1097,7 @@ export default function SuperAdminPage() {
                 <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '0.75rem', marginTop: '0.5rem' }}>
                   <button type="button" className="btn btn-secondary" onClick={() => setShowBranchModal(false)}>Cancel</button>
                   <button type="submit" className="btn btn-primary" disabled={branchSaving}>
-                    {branchSaving ? 'Registering...' : 'Register Branch'}
+                    {branchSaving ? 'Registering...' : 'Register'}
                   </button>
                 </div>
               </form>
@@ -855,37 +1161,92 @@ export default function SuperAdminPage() {
                     />
                   </div>
                 </div>
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem' }}>
-                  <div>
-                    <label className="form-label">Role *</label>
+                <div>
+                  <label className="form-label">Assign Branch / Organization *</label>
+                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.5rem', marginBottom: '0.5rem' }}>
                     <select
                       className="form-input"
-                      required
-                      value={userForm.roleId}
-                      onChange={(e) => setUserForm({ ...userForm, roleId: e.target.value })}
+                      aria-label="Filter by category"
+                      value={userOrgCategory}
+                      onChange={(e) => {
+                        const nextCat = e.target.value as UserOrgCategory;
+                        setUserOrgCategory(nextCat);
+                        const matches = filterUserOrgs(nextCat, userOrgSearch);
+                        const stillValid = matches.some(
+                          (o) => o.id === userForm.organizationId && !users.some((u) => u.organizationId === o.id)
+                        );
+                        if (!stillValid) {
+                          const firstFree = matches.find((o) => !users.some((u) => u.organizationId === o.id));
+                          setUserForm((prev) => ({ ...prev, organizationId: firstFree?.id || '' }));
+                        }
+                      }}
                     >
-                      {roles.map((r) => (
-                        <option key={r.id} value={r.id}>
-                          {r.name}
-                        </option>
-                      ))}
+                      <option value="moe">🏛️ MOE Branches</option>
+                      <option value="zone">🗺️ Zones</option>
+                      <option value="province">📍 Provinces</option>
                     </select>
-                  </div>
-                  <div>
-                    <label className="form-label">Assign Branch / Organization *</label>
-                    <select
+                    <input
+                      type="text"
                       className="form-input"
-                      required
-                      value={userForm.organizationId}
-                      onChange={(e) => setUserForm({ ...userForm, organizationId: e.target.value })}
-                    >
-                      {organizations.map((o) => (
-                        <option key={o.id} value={o.id}>
-                          {o.name} {!o.isActive ? '(Inactive)' : ''}
-                        </option>
-                      ))}
-                    </select>
+                      placeholder={
+                        userOrgCategory === 'moe'
+                          ? 'Search MOE branch...'
+                          : userOrgCategory === 'zone'
+                          ? 'Search zone...'
+                          : 'Search province...'
+                      }
+                      value={userOrgSearch}
+                      onChange={(e) => {
+                        const nextSearch = e.target.value;
+                        setUserOrgSearch(nextSearch);
+                        const matches = filterUserOrgs(userOrgCategory, nextSearch);
+                        const stillValid = matches.some((o) => o.id === userForm.organizationId);
+                        if (!stillValid) {
+                          setUserForm((prev) => ({ ...prev, organizationId: matches[0]?.id || '' }));
+                        }
+                      }}
+                    />
                   </div>
+                  {(() => {
+                    const filteredOrgs = filterUserOrgs(userOrgCategory, userOrgSearch);
+                    return (
+                      <select
+                        className="form-input"
+                        required
+                        value={userForm.organizationId}
+                        onChange={(e) => setUserForm({ ...userForm, organizationId: e.target.value })}
+                      >
+                        <option value="" disabled>
+                          {filteredOrgs.length === 0
+                            ? `No available ${
+                                userOrgCategory === 'moe'
+                                  ? 'MOE branches'
+                                  : userOrgCategory === 'zone'
+                                  ? 'zones'
+                                  : 'provinces'
+                              } without a login`
+                            : `Select ${
+                                userOrgCategory === 'moe'
+                                  ? 'MOE branch'
+                                  : userOrgCategory === 'zone'
+                                  ? 'zone'
+                                  : 'province'
+                              }...`}
+                        </option>
+                        {filteredOrgs.map((o) => (
+                          <option key={o.id} value={o.id}>
+                            {o.name}
+                            {!o.isActive ? ' (Inactive)' : ''}
+                          </option>
+                        ))}
+                      </select>
+                    );
+                  })()}
+                  {organizations.every((o) => users.some((u) => u.organizationId === o.id)) && (
+                    <p style={{ margin: '0.35rem 0 0', fontSize: '0.78rem', color: 'var(--error)' }}>
+                      Every branch already has a login account. Register a new branch first.
+                    </p>
+                  )}
                 </div>
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem' }}>
                   <div>
@@ -929,7 +1290,11 @@ export default function SuperAdminPage() {
                 </label>
                 <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '0.75rem', marginTop: '0.5rem' }}>
                   <button type="button" className="btn btn-secondary" onClick={() => setShowUserModal(false)}>Cancel</button>
-                  <button type="submit" className="btn btn-primary" disabled={userSaving}>
+                  <button
+                    type="submit"
+                    className="btn btn-primary"
+                    disabled={userSaving || !userForm.organizationId}
+                  >
                     {userSaving ? 'Registering...' : 'Register User'}
                   </button>
                 </div>

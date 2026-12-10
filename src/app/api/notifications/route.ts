@@ -15,6 +15,7 @@ export async function GET(req: NextRequest) {
 
   // Notifications relevant to user: either targeted to their organizationId, userId, or if admin
   const userNotifications = allNotifications.filter((n) => {
+    if (String(n.workshopId || '').startsWith('aip-')) return false;
     if (user.roleName === 'System Administrator' || user.username === 'admin') return true;
     return n.recipientOrgId === user.organizationId || n.recipientUserId === user.id;
   });

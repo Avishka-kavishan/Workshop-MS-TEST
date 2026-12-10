@@ -14,16 +14,29 @@ export async function GET(req: NextRequest) {
     ? getPermittedTargetOrganizations(user.id, user.organizationId, user.roleName)
     : data.organizations.filter((o) => o.isActive && o.id !== 'org-moe');
 
-  // Map organizations with type details
+  // Map organizations with type details and resolved province
+  const orgById = new Map(data.organizations.map((o) => [o.id, o]));
+  const resolveProvince = (org: any) => {
+    let curr = org;
+    for (let i = 0; i < 4 && curr; i++) {
+      if (curr.typeId === 'ot-province') return curr;
+      curr = curr.parentId ? orgById.get(curr.parentId) : null;
+    }
+    return null;
+  };
+
   const populatedOrgs = data.organizations.map((org) => {
     const type = data.organizationTypes.find((t) => t.id === org.typeId);
-    const parent = data.organizations.find((p) => p.id === org.parentId);
+    const parent = org.parentId ? orgById.get(org.parentId) : undefined;
+    const province = resolveProvince(org);
     const workshopCount = data.workshops.filter((w) => (w.placeId === org.id || w.targetOrgId === org.id || w.organizingOrgId === org.id)).length;
     return {
       ...org,
       typeName: type?.name || '',
       level: type?.level || 4,
       parentName: parent?.name || null,
+      provinceId: province?.id || null,
+      provinceName: province?.name || null,
       workshopCount,
     };
   });
@@ -108,7 +121,14 @@ export async function POST(req: NextRequest) {
     }
 
     const generatedCode = code || name.replace(/[^a-zA-Z0-9]+/g, '-').replace(/^-|-$/g, '').toUpperCase().slice(0, 20);
-    const idPrefix = typeId === 'ot-moe' ? 'org-moe-' : 'org-branch-';
+    const idPrefix =
+      typeId === 'ot-moe'
+        ? 'org-moe-'
+        : typeId === 'ot-zone'
+        ? 'org-zone-'
+        : typeId === 'ot-school'
+        ? 'org-school-'
+        : 'org-branch-';
     const newOrg = {
       id: `${idPrefix}${uuidv4().slice(0, 8)}`,
       name,

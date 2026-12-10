@@ -11,6 +11,8 @@ export default function DashboardPage() {
   const { data: session } = useSession();
   const [workshops, setWorkshops] = useState<any[]>([]);
   const [places, setPlaces] = useState<any[]>([]);
+  const [organizations, setOrganizations] = useState<any[]>([]);
+  const [adminUsers, setAdminUsers] = useState<any[]>([]);
   const [resourcePersons, setResourcePersons] = useState<any[]>([]);
   const [notifications, setNotifications] = useState<any[]>([]);
   const [branchProgress, setBranchProgress] = useState<any[]>([]);
@@ -23,8 +25,17 @@ export default function DashboardPage() {
   const [branchSearch, setBranchSearch] = useState('');
   const [searchQuery, setSearchQuery] = useState('');
   const [loading, setLoading] = useState(true);
+  const [selectedAdminCard, setSelectedAdminCard] = useState<
+    'users' | 'moe' | 'zones' | 'schools' | 'provinces' | 'all'
+  >('users');
+  const [adminDetailSearch, setAdminDetailSearch] = useState('');
+  const [adminProvinceFilter, setAdminProvinceFilter] = useState('all');
 
   const user = session?.user as any;
+  const isSuperAdminUser =
+    user?.roleId === 'role-super-admin' ||
+    user?.roleName === 'Super Administrator' ||
+    user?.username === 'superadmin';
 
   const loadDashboard = async () => {
     try {
@@ -44,6 +55,7 @@ export default function DashboardPage() {
       if (orgRes.ok) {
         const orgJson = await orgRes.json();
         setPlaces(orgJson.places || []);
+        setOrganizations(orgJson.organizations || []);
       }
 
       if (notifRes.ok) {
@@ -71,6 +83,33 @@ export default function DashboardPage() {
   useEffect(() => {
     loadDashboard();
   }, []);
+
+  useEffect(() => {
+    if (!isSuperAdminUser) return;
+    fetch('/api/users')
+      .then((res) => (res.ok ? res.json() : null))
+      .then((json) => {
+        if (json?.users) setAdminUsers(json.users);
+      })
+      .catch((err) => console.error('Failed to load users for super admin dashboard', err));
+  }, [isSuperAdminUser]);
+
+  const superAdminStats = useMemo(() => {
+    const activeUsers = adminUsers.filter((u) => u.isActive).length;
+    const activeOrgs = organizations.filter((o) => o.isActive).length;
+    return {
+      totalUsers: adminUsers.length,
+      activeUsers,
+      inactiveUsers: adminUsers.length - activeUsers,
+      moeBranches: organizations.filter((o) => o.typeId === 'ot-moe' || o.typeId === 'ot-nie').length,
+      zones: organizations.filter((o) => o.typeId === 'ot-zone').length,
+      schools: organizations.filter((o) => o.typeId === 'ot-school').length,
+      provinces: organizations.filter((o) => o.typeId === 'ot-province').length,
+      totalOrgs: organizations.length,
+      activeOrgs,
+      inactiveOrgs: organizations.length - activeOrgs,
+    };
+  }, [adminUsers, organizations]);
 
   const handleStatusChange = async (workshopId: string, newStatus: string) => {
     try {
@@ -160,14 +199,317 @@ export default function DashboardPage() {
           </div>
 
           <div className="welcome-actions">
-            <Link href="/workshops/new" className="btn btn-primary" style={{ fontWeight: 600 }}>
-              + Schedule a new workshop
-            </Link>
-            <Link href="/resource-persons/new" className="btn btn-secondary" style={{ fontWeight: 600 }}>
-              + add resource persons.
-            </Link>
+            {isSuperAdminUser ? (
+              <Link href="/super-admin" className="btn btn-primary" style={{ fontWeight: 600 }}>
+                🛡️ Open Super Admin Console
+              </Link>
+            ) : (
+              <>
+                <Link href="/workshops/new" className="btn btn-primary" style={{ fontWeight: 600 }}>
+                  + Schedule a new workshop
+                </Link>
+                <Link href="/resource-persons/new" className="btn btn-secondary" style={{ fontWeight: 600 }}>
+                  + add resource persons.
+                </Link>
+              </>
+            )}
           </div>
         </div>
+
+        {isSuperAdminUser ? (
+          <>
+            <div
+              style={{
+                display: 'grid',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))',
+                gap: '1rem',
+                marginBottom: '1.5rem',
+              }}
+            >
+              {(
+                [
+                  {
+                    key: 'users' as const,
+                    label: '👥 Users',
+                    count: superAdminStats.totalUsers,
+                    color: 'var(--teal)',
+                    sub: `${superAdminStats.activeUsers} active • ${superAdminStats.inactiveUsers} inactive`,
+                  },
+                  {
+                    key: 'moe' as const,
+                    label: '🏛️ MOE Branches',
+                    count: superAdminStats.moeBranches,
+                    color: 'var(--primary)',
+                    sub: 'Click to view list',
+                  },
+                  {
+                    key: 'zones' as const,
+                    label: '🗺️ Zones',
+                    count: superAdminStats.zones,
+                    color: '#2563eb',
+                    sub: 'Click to view list',
+                  },
+                  {
+                    key: 'schools' as const,
+                    label: '🏫 Schools',
+                    count: superAdminStats.schools,
+                    color: '#7c3aed',
+                    sub: 'Click to view list',
+                  },
+                  {
+                    key: 'provinces' as const,
+                    label: '📍 Provinces',
+                    count: superAdminStats.provinces,
+                    color: '#d97706',
+                    sub: 'Click to view list',
+                  },
+                  {
+                    key: 'all' as const,
+                    label: '📊 Total Units',
+                    count: superAdminStats.totalOrgs,
+                    color: '#059669',
+                    sub: `${superAdminStats.activeOrgs} active • ${superAdminStats.inactiveOrgs} inactive`,
+                  },
+                ]
+              ).map((card) => {
+                const isSelected = selectedAdminCard === card.key;
+                return (
+                  <button
+                    key={card.key}
+                    type="button"
+                    onClick={() => {
+                      setSelectedAdminCard(card.key);
+                      setAdminDetailSearch('');
+                    }}
+                    className="card"
+                    style={{
+                      padding: '1.1rem 1.25rem',
+                      textAlign: 'left',
+                      cursor: 'pointer',
+                      border: isSelected ? `2px solid ${card.color}` : '1px solid var(--border-light)',
+                      boxShadow: isSelected ? '0 4px 12px rgba(0,0,0,0.08)' : undefined,
+                      transition: 'transform 120ms ease, border-color 120ms ease',
+                    }}
+                  >
+                    <div style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', fontWeight: 600 }}>
+                      {card.label}
+                    </div>
+                    <div style={{ fontSize: '1.6rem', fontWeight: 800, color: card.color }}>
+                      {loading ? '...' : card.count}
+                    </div>
+                    <div style={{ fontSize: '0.74rem', color: 'var(--text-secondary)', marginTop: '0.15rem' }}>
+                      {card.sub}
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+
+            {selectedAdminCard && (
+              <div className="card" style={{ padding: '1.25rem', marginBottom: '1.5rem' }}>
+                <div style={{ display: 'flex', gap: '0.45rem', flexWrap: 'wrap', marginBottom: '1rem', borderBottom: '1px solid var(--border-light)', paddingBottom: '0.75rem' }}>
+                  {(
+                    [
+                      { key: 'users' as const, label: `👥 Users (${superAdminStats.totalUsers})` },
+                      { key: 'moe' as const, label: `🏛️ MOE Branches (${superAdminStats.moeBranches})` },
+                      { key: 'zones' as const, label: `🗺️ Zones (${superAdminStats.zones})` },
+                      { key: 'schools' as const, label: `🏫 Schools (${superAdminStats.schools})` },
+                      { key: 'provinces' as const, label: `📍 Provinces (${superAdminStats.provinces})` },
+                      { key: 'all' as const, label: `📊 All Units (${superAdminStats.totalOrgs})` },
+                    ]
+                  ).map((t) => (
+                    <button
+                      key={t.key}
+                      type="button"
+                      onClick={() => {
+                        setSelectedAdminCard(t.key);
+                        setAdminDetailSearch('');
+                      }}
+                      style={{
+                        padding: '0.45rem 0.85rem',
+                        borderRadius: 'var(--radius-md)',
+                        border: 'none',
+                        cursor: 'pointer',
+                        fontWeight: 700,
+                        fontSize: '0.82rem',
+                        background: selectedAdminCard === t.key ? 'var(--primary)' : 'var(--gray-100)',
+                        color: selectedAdminCard === t.key ? '#fff' : 'var(--text-secondary)',
+                      }}
+                    >
+                      {t.label}
+                    </button>
+                  ))}
+                </div>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem', marginBottom: '1rem' }}>
+                  <div>
+                    <h2 style={{ fontSize: '1.05rem', fontWeight: 700, color: 'var(--primary)', margin: 0 }}>
+                      {selectedAdminCard === 'users'
+                        ? '👥 Registered Users'
+                        : selectedAdminCard === 'moe'
+                        ? '🏛️ MOE Branches'
+                        : selectedAdminCard === 'zones'
+                        ? '🗺️ Zonal Education Offices'
+                        : selectedAdminCard === 'schools'
+                        ? '🏫 National Schools'
+                        : selectedAdminCard === 'provinces'
+                        ? '📍 Provincial Departments of Education'
+                        : '📊 All Organizational Units'}
+                    </h2>
+                  </div>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', flexWrap: 'wrap' }}>
+                    {(selectedAdminCard === 'zones' || selectedAdminCard === 'schools' || selectedAdminCard === 'all') && (
+                      <select
+                        className="form-input"
+                        aria-label="Filter by Province"
+                        value={adminProvinceFilter}
+                        onChange={(e) => setAdminProvinceFilter(e.target.value)}
+                        style={{ width: '230px' }}
+                      >
+                        <option value="all">All Provinces (9)</option>
+                        {organizations
+                          .filter((o) => o.typeId === 'ot-province')
+                          .map((p) => (
+                            <option key={p.id} value={p.id}>
+                              {p.name}
+                            </option>
+                          ))}
+                      </select>
+                    )}
+                    <input
+                      type="text"
+                      className="form-input"
+                      placeholder="Search..."
+                      value={adminDetailSearch}
+                      onChange={(e) => setAdminDetailSearch(e.target.value)}
+                      style={{ width: '220px' }}
+                    />
+                    <Link href="/super-admin" className="btn btn-secondary btn-sm">
+                      Manage in Console →
+                    </Link>
+                  </div>
+                </div>
+
+                {selectedAdminCard === 'users' ? (
+                  <div style={{ overflowX: 'auto', maxHeight: '380px', overflowY: 'auto' }}>
+                    <table className="data-table" style={{ width: '100%', borderCollapse: 'collapse' }}>
+                      <thead>
+                        <tr>
+                          <th style={{ textAlign: 'left', padding: '0.65rem' }}>Full Name</th>
+                          <th style={{ textAlign: 'left', padding: '0.65rem' }}>Username</th>
+                          <th style={{ textAlign: 'left', padding: '0.65rem' }}>Role</th>
+                          <th style={{ textAlign: 'left', padding: '0.65rem' }}>Assigned Branch</th>
+                          <th style={{ textAlign: 'center', padding: '0.65rem' }}>Status</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {adminUsers
+                          .filter((u) => {
+                            const q = adminDetailSearch.trim().toLowerCase();
+                            if (!q) return true;
+                            return (
+                              u.fullName?.toLowerCase().includes(q) ||
+                              u.username?.toLowerCase().includes(q) ||
+                              u.organizationName?.toLowerCase().includes(q) ||
+                              u.roleName?.toLowerCase().includes(q)
+                            );
+                          })
+                          .map((u) => (
+                            <tr key={u.id} style={{ borderTop: '1px solid var(--border-light)' }}>
+                              <td style={{ padding: '0.65rem', fontWeight: 600 }}>{u.fullName}</td>
+                              <td style={{ padding: '0.65rem', fontFamily: 'monospace', fontSize: '0.84rem' }}>{u.username}</td>
+                              <td style={{ padding: '0.65rem', fontSize: '0.84rem' }}>{u.roleName}</td>
+                              <td style={{ padding: '0.65rem', fontSize: '0.84rem', color: 'var(--text-secondary)' }}>{u.organizationName}</td>
+                              <td style={{ padding: '0.65rem', textAlign: 'center' }}>
+                                <span
+                                  style={{
+                                    display: 'inline-block',
+                                    padding: '0.2rem 0.6rem',
+                                    borderRadius: '999px',
+                                    fontSize: '0.74rem',
+                                    fontWeight: 700,
+                                    background: u.isActive ? '#dcfce7' : '#fee2e2',
+                                    color: u.isActive ? '#166534' : '#991b1b',
+                                  }}
+                                >
+                                  {u.isActive ? 'Active' : 'Inactive'}
+                                </span>
+                              </td>
+                            </tr>
+                          ))}
+                      </tbody>
+                    </table>
+                  </div>
+                ) : (
+                  <div style={{ overflowX: 'auto', maxHeight: '380px', overflowY: 'auto' }}>
+                    <table className="data-table" style={{ width: '100%', borderCollapse: 'collapse' }}>
+                      <thead>
+                        <tr>
+                          <th style={{ textAlign: 'left', padding: '0.65rem' }}>Name</th>
+                          <th style={{ textAlign: 'left', padding: '0.65rem' }}>Code</th>
+                          <th style={{ textAlign: 'left', padding: '0.65rem' }}>Type</th>
+                          <th style={{ textAlign: 'left', padding: '0.65rem' }}>Parent / Zone</th>
+                          <th style={{ textAlign: 'left', padding: '0.65rem' }}>Province</th>
+                          <th style={{ textAlign: 'center', padding: '0.65rem' }}>Status</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {organizations
+                          .filter((o) => {
+                            if (selectedAdminCard === 'moe' && o.typeId !== 'ot-moe' && o.typeId !== 'ot-nie') return false;
+                            if (selectedAdminCard === 'zones' && o.typeId !== 'ot-zone') return false;
+                            if (selectedAdminCard === 'schools' && o.typeId !== 'ot-school') return false;
+                            if (selectedAdminCard === 'provinces' && o.typeId !== 'ot-province') return false;
+                            if (
+                              (selectedAdminCard === 'zones' || selectedAdminCard === 'schools' || selectedAdminCard === 'all') &&
+                              adminProvinceFilter !== 'all' &&
+                              o.provinceId !== adminProvinceFilter
+                            ) {
+                              return false;
+                            }
+                            const q = adminDetailSearch.trim().toLowerCase();
+                            if (!q) return true;
+                            return (
+                              o.name?.toLowerCase().includes(q) ||
+                              o.code?.toLowerCase().includes(q) ||
+                              o.typeName?.toLowerCase().includes(q) ||
+                              o.parentName?.toLowerCase().includes(q) ||
+                              o.provinceName?.toLowerCase().includes(q)
+                            );
+                          })
+                          .map((o) => (
+                            <tr key={o.id} style={{ borderTop: '1px solid var(--border-light)' }}>
+                              <td style={{ padding: '0.65rem', fontWeight: 600 }}>{o.name}</td>
+                              <td style={{ padding: '0.65rem', fontFamily: 'monospace', fontSize: '0.84rem' }}>{o.code || '—'}</td>
+                              <td style={{ padding: '0.65rem', fontSize: '0.84rem', color: 'var(--text-secondary)' }}>{o.typeName || o.typeId}</td>
+                              <td style={{ padding: '0.65rem', fontSize: '0.84rem', color: 'var(--text-secondary)' }}>{o.parentName || '—'}</td>
+                              <td style={{ padding: '0.65rem', fontSize: '0.84rem', color: 'var(--text-secondary)' }}>{o.provinceName || '—'}</td>
+                              <td style={{ padding: '0.65rem', fontSize: '0.84rem', color: 'var(--text-secondary)' }}>{o.parentName || '—'}</td>
+                              <td style={{ padding: '0.65rem', textAlign: 'center' }}>
+                                <span
+                                  style={{
+                                    display: 'inline-block',
+                                    padding: '0.2rem 0.6rem',
+                                    borderRadius: '999px',
+                                    fontSize: '0.74rem',
+                                    fontWeight: 700,
+                                    background: o.isActive ? '#dcfce7' : '#fee2e2',
+                                    color: o.isActive ? '#166534' : '#991b1b',
+                                  }}
+                                >
+                                  {o.isActive ? 'Active' : 'Inactive'}
+                                </span>
+                              </td>
+                            </tr>
+                          ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
+              </div>
+            )}
+          </>
+        ) : (
+          <>
 
         {/* Recent Place Notifications Banner if any */}
         {notifications.length > 0 && (
@@ -589,6 +931,8 @@ export default function DashboardPage() {
           </div>
 
         </div>
+          </>
+        )}
 
         {/* ── Overall Branch Progress Section ── */}
         <div className="card" style={{ marginTop: '1.5rem', padding: '1.25rem' }}>
@@ -598,15 +942,12 @@ export default function DashboardPage() {
                 📊 Overall Branch Progress
               </h2>
               <p style={{ fontSize: '0.82rem', color: 'var(--text-secondary)', margin: '0.2rem 0 0' }}>
-                Workshops &amp; Annual Implementation Plan (AIP) progress across active branches
+                Workshop completion progress across active branches
               </p>
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
               <span style={{ padding: '0.3rem 0.7rem', borderRadius: '999px', background: 'var(--primary-10)', color: 'var(--primary)', fontSize: '0.78rem', fontWeight: 700 }}>
                 🏛️ {branchSummary.totalBranches} Branches
-              </span>
-              <span style={{ padding: '0.3rem 0.7rem', borderRadius: '999px', background: '#dcfce7', color: '#166534', fontSize: '0.78rem', fontWeight: 700 }}>
-                ✅ {branchSummary.approvedPlans} Approved AIPs
               </span>
               <span style={{ padding: '0.3rem 0.7rem', borderRadius: '999px', background: 'var(--teal-10)', color: 'var(--teal)', fontSize: '0.78rem', fontWeight: 700 }}>
                 📈 Avg Progress: {branchSummary.avgOverallProgress}%
@@ -628,10 +969,6 @@ export default function DashboardPage() {
                 <tr>
                   <th style={{ textAlign: 'left', padding: '0.65rem' }}>Branch</th>
                   <th style={{ textAlign: 'center', padding: '0.65rem' }}>Workshops (Done / Total)</th>
-                  <th style={{ textAlign: 'center', padding: '0.65rem' }}>AIP Status</th>
-                  <th style={{ textAlign: 'center', padding: '0.65rem' }}>AIP Activities</th>
-                  <th style={{ textAlign: 'center', padding: '0.65rem' }}>Physical %</th>
-                  <th style={{ textAlign: 'center', padding: '0.65rem' }}>Financial %</th>
                   <th style={{ textAlign: 'left', padding: '0.65rem', minWidth: '150px' }}>Overall Progress</th>
                 </tr>
               </thead>
@@ -655,40 +992,6 @@ export default function DashboardPage() {
                       <td style={{ padding: '0.65rem', textAlign: 'center', fontSize: '0.84rem' }}>
                         <strong>{b.completedWorkshops}</strong> / {b.totalWorkshops}
                       </td>
-                      <td style={{ padding: '0.65rem', textAlign: 'center' }}>
-                        <span
-                          style={{
-                            display: 'inline-block',
-                            padding: '0.2rem 0.55rem',
-                            borderRadius: '999px',
-                            fontSize: '0.74rem',
-                            fontWeight: 700,
-                            background:
-                              b.aipStatus === 'Approved'
-                                ? '#dcfce7'
-                                : b.aipStatus === 'Submitted'
-                                ? '#fef3c7'
-                                : 'var(--gray-100)',
-                            color:
-                              b.aipStatus === 'Approved'
-                                ? '#166534'
-                                : b.aipStatus === 'Submitted'
-                                ? '#92400e'
-                                : 'var(--text-secondary)',
-                          }}
-                        >
-                          {b.aipStatus}
-                        </span>
-                      </td>
-                      <td style={{ padding: '0.65rem', textAlign: 'center', fontSize: '0.84rem' }}>
-                        {b.aipActivityCount}
-                      </td>
-                      <td style={{ padding: '0.65rem', textAlign: 'center', fontSize: '0.84rem', fontWeight: 600 }}>
-                        {b.physicalProgressPct}%
-                      </td>
-                      <td style={{ padding: '0.65rem', textAlign: 'center', fontSize: '0.84rem', fontWeight: 600 }}>
-                        {b.financialProgressPct}%
-                      </td>
                       <td style={{ padding: '0.65rem' }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                           <div style={{ flex: 1, height: '8px', background: 'var(--gray-100)', borderRadius: '999px', overflow: 'hidden' }}>
@@ -711,7 +1014,7 @@ export default function DashboardPage() {
                   ))}
                 {branchProgress.length === 0 && (
                   <tr>
-                    <td colSpan={7} style={{ padding: '1.5rem', textAlign: 'center', color: 'var(--text-secondary)' }}>
+                    <td colSpan={3} style={{ padding: '1.5rem', textAlign: 'center', color: 'var(--text-secondary)' }}>
                       {loading ? 'Loading branch progress...' : 'No branch progress data available.'}
                     </td>
                   </tr>

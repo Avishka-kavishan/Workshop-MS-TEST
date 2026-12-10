@@ -67,12 +67,12 @@ export async function POST(req: NextRequest) {
     const phone = String(body.phone || '').trim();
     const designation = String(body.designation || '').trim();
     const organizationId = String(body.organizationId || '').trim();
-    const roleId = String(body.roleId || '').trim();
+    const requestedRoleId = String(body.roleId || '').trim();
     const isActive = body.isActive !== undefined ? Boolean(body.isActive) : true;
 
-    if (!username || !password || !fullName || !organizationId || !roleId) {
+    if (!username || !password || !fullName || !organizationId) {
       return NextResponse.json(
-        { error: 'Username, password, full name, branch/organization, and role are required' },
+        { error: 'Username, password, full name, and branch/organization are required' },
         { status: 400 }
       );
     }
@@ -86,6 +86,27 @@ export async function POST(req: NextRequest) {
 
     const data = await getDb();
 
+    const org = data.organizations.find((o) => o.id === organizationId);
+    if (!org) {
+      return NextResponse.json({ error: 'Selected branch/organization does not exist' }, { status: 400 });
+    }
+
+    const existingBranchUser = data.users.find((u) => u.organizationId === organizationId);
+    if (existingBranchUser) {
+      return NextResponse.json(
+        {
+          error: `Branch "${org.name}" already has a login account (${existingBranchUser.username}). Each branch can only have one login.`,
+        },
+        { status: 409 }
+      );
+    }
+
+    const roleId =
+      requestedRoleId ||
+      (org.typeId === 'ot-moe' || org.typeId === 'ot-nie'
+        ? 'role-moe-officer'
+        : 'role-place-coordinator');
+
     if (roleId === 'role-super-admin' && !isSuperAdmin(actor)) {
       return NextResponse.json(
         { error: 'Only a Super Administrator can register another Super Administrator' },
@@ -96,11 +117,6 @@ export async function POST(req: NextRequest) {
     const existingUser = data.users.find((u) => u.username.toLowerCase() === username);
     if (existingUser) {
       return NextResponse.json({ error: 'Username is already taken' }, { status: 409 });
-    }
-
-    const org = data.organizations.find((o) => o.id === organizationId);
-    if (!org) {
-      return NextResponse.json({ error: 'Selected branch/organization does not exist' }, { status: 400 });
     }
 
     const role = data.userRoles.find((r) => r.id === roleId);

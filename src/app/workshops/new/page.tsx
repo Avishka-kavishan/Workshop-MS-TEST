@@ -120,8 +120,10 @@ export default function NewWorkshopPage() {
   const [selectedSchoolIds, setSelectedSchoolIds] = useState<string[]>([]);
   const [schoolSearchQuery, setSchoolSearchQuery] = useState('');
 
-  // Step 3: Default Branch to apply to batch
-  const [defaultBranchName, setDefaultBranchName] = useState('Zonal IT Branch');
+  // Step 3: Selected Branches to apply to batch
+  const [selectedBranchNames, setSelectedBranchNames] = useState<string[]>(['Zonal IT Branch']);
+  const [hasTargetOrgs, setHasTargetOrgs] = useState(false);
+  const [orgBranchesPool, setOrgBranchesPool] = useState<HierarchyOrg[]>([]);
 
   // Step 4: Final Host Assignments Table
   const [hostAssignments, setHostAssignments] = useState<HostAssignment[]>([]);
@@ -283,7 +285,11 @@ export default function NewWorkshopPage() {
       }
 
       if (targetOrgs.length === 0) {
-        if (isMounted) setHostAssignments([]);
+        if (isMounted) {
+          setHasTargetOrgs(false);
+          setOrgBranchesPool([]);
+          setHostAssignments([]);
+        }
         return;
       }
 
@@ -293,43 +299,72 @@ export default function NewWorkshopPage() {
 
       if (!isMounted) return;
 
-      // Construct assignments
-      const assignments: HostAssignment[] = targetOrgs.map((org) => {
-        const branches = cache[org.id] || [];
-
-        // Pick branch matching defaultBranchName using robust semantic matching
-        const def = defaultBranchName.toLowerCase();
-        let selectedBranch = branches.find((b: HierarchyOrg) =>
-          b.name.toLowerCase() === def || b.name.toLowerCase().includes(def)
-        );
-
-        if (!selectedBranch) {
-          if (def.includes('it') || def.includes('ict')) {
-            selectedBranch = branches.find((b: HierarchyOrg) => /\b(it|ict)\b/i.test(b.name));
-          } else if (def.includes('plan')) {
-            selectedBranch = branches.find((b: HierarchyOrg) => /plan/i.test(b.name));
-          } else if (def.includes('educat')) {
-            selectedBranch = branches.find((b: HierarchyOrg) => /educat/i.test(b.name));
-          } else if (def.includes('admin')) {
-            selectedBranch = branches.find((b: HierarchyOrg) => /admin/i.test(b.name));
-          } else if (def.includes('train')) {
-            selectedBranch = branches.find((b: HierarchyOrg) => /train/i.test(b.name));
+      setHasTargetOrgs(true);
+      const pool: HierarchyOrg[] = [];
+      const seenPoolIds = new Set<string>();
+      orgIds.forEach((oid) => {
+        (cache[oid] || []).forEach((b: HierarchyOrg) => {
+          if (!seenPoolIds.has(b.id)) {
+            seenPoolIds.add(b.id);
+            pool.push(b);
           }
-        }
+        });
+      });
+      setOrgBranchesPool(pool);
 
+      const branchChoices = selectedBranchNames.length > 0 ? selectedBranchNames : [];
+      if (branchChoices.length === 0) {
+        setHostAssignments([]);
+        return;
+      }
+
+      // Construct assignments (supports multiple selected branches per org)
+      const assignments: HostAssignment[] = [];
+      targetOrgs.forEach((org) => {
+        const branches = cache[org.id] || [];
         const shortOrg = org.name.replace(/ Zonal Education Office| Education Department/g, '').trim();
-        const branchId = selectedBranch?.id || org.id;
-        const branchName = selectedBranch ? selectedBranch.name : `${shortOrg} ${defaultBranchName}`;
-        const targetPath = [...(parentPathMap[org.id] || []), branchId !== org.id ? branchId : ''].filter(Boolean);
+        const usedBranchIds = new Set<string>();
 
-        return {
-          orgId: org.id,
-          orgName: org.name,
-          branchId,
-          branchName,
-          targetPath,
-          availableBranches: branches,
-        };
+        branchChoices.forEach((choice) => {
+          const def = choice.toLowerCase();
+          let selectedBranch = branches.find(
+            (b: HierarchyOrg) => b.name.toLowerCase() === def || b.name.toLowerCase().includes(def)
+          );
+
+          if (!selectedBranch) {
+            if (def.includes('it') || def.includes('ict')) {
+              selectedBranch = branches.find((b: HierarchyOrg) => /\b(it|ict)\b/i.test(b.name));
+            } else if (def.includes('plan')) {
+              selectedBranch = branches.find((b: HierarchyOrg) => /plan/i.test(b.name));
+            } else if (def.includes('educat')) {
+              selectedBranch = branches.find((b: HierarchyOrg) => /educat/i.test(b.name));
+            } else if (def.includes('admin')) {
+              selectedBranch = branches.find((b: HierarchyOrg) => /admin/i.test(b.name));
+            } else if (def.includes('train')) {
+              selectedBranch = branches.find((b: HierarchyOrg) => /train/i.test(b.name));
+            }
+          }
+
+          const branchId = selectedBranch?.id || org.id;
+          const dedupKey = `${org.id}::${branchId}::${selectedBranch ? selectedBranch.name : choice}`;
+          if (usedBranchIds.has(dedupKey)) return;
+          usedBranchIds.add(dedupKey);
+
+          const branchName = selectedBranch ? selectedBranch.name : `${shortOrg} ${choice}`;
+          const targetPath = [
+            ...(parentPathMap[org.id] || []),
+            branchId !== org.id ? branchId : '',
+          ].filter(Boolean);
+
+          assignments.push({
+            orgId: org.id,
+            orgName: org.name,
+            branchId,
+            branchName,
+            targetPath,
+            availableBranches: branches,
+          });
+        });
       });
 
       setHostAssignments(assignments);
@@ -355,7 +390,7 @@ export default function NewWorkshopPage() {
     schoolProvinceId,
     schoolZoneId,
     visibleSchools,
-    defaultBranchName,
+    selectedBranchNames,
   ]);
 
   // ── Handler for updating single host assignment branch ────────────────
@@ -377,12 +412,15 @@ export default function NewWorkshopPage() {
   };
 
   // ── Handler to remove an assignment ───────────────────────────────────
-  const handleRemoveAssignment = (orgId: string) => {
-    setHostAssignments((prev) => prev.filter((a) => a.orgId !== orgId));
-    if (targetLevel === 'zone') {
-      setSelectedZoneIds((prev) => prev.filter((id) => id !== orgId));
-    } else if (targetLevel === 'school') {
-      setSelectedSchoolIds((prev) => prev.filter((id) => id !== orgId));
+  const handleRemoveAssignment = (orgId: string, branchId: string) => {
+    const remaining = hostAssignments.filter((a) => !(a.orgId === orgId && a.branchId === branchId));
+    setHostAssignments(remaining);
+    if (!remaining.some((a) => a.orgId === orgId)) {
+      if (targetLevel === 'zone') {
+        setSelectedZoneIds((prev) => prev.filter((id) => id !== orgId));
+      } else if (targetLevel === 'school') {
+        setSelectedSchoolIds((prev) => prev.filter((id) => id !== orgId));
+      }
     }
   };
 
@@ -547,10 +585,10 @@ export default function NewWorkshopPage() {
               type="button"
               onClick={() => {
                 setTargetLevel(lvl);
-                if (lvl === 'zone') setDefaultBranchName('Zonal IT Branch');
-                else if (lvl === 'school') setDefaultBranchName('ICT Unit');
-                else if (lvl === 'province') setDefaultBranchName('Provincial IT Branch');
-                else setDefaultBranchName('ICT Branch');
+                if (lvl === 'zone') setSelectedBranchNames(['Zonal IT Branch']);
+                else if (lvl === 'school') setSelectedBranchNames(['ICT Unit']);
+                else if (lvl === 'province') setSelectedBranchNames(['Provincial IT Branch']);
+                else setSelectedBranchNames(['ICT Branch']);
               }}
               style={{
                 display: 'flex', flexDirection: 'column', alignItems: 'flex-start',
@@ -884,61 +922,121 @@ export default function NewWorkshopPage() {
     );
   };
 
+  const availableBranchNames = useMemo(() => {
+    const names = new Set<string>();
+    orgBranchesPool.forEach((b) => {
+      if (b?.name) names.add(b.name);
+    });
+    return Array.from(names).sort((a, b) => a.localeCompare(b));
+  }, [orgBranchesPool]);
+
+  const fallbackBranchNames = useMemo(() => {
+    if (targetLevel === 'zone') return ['Zonal IT Branch', 'Zonal Education Branch', 'Planning Branch'];
+    if (targetLevel === 'school') return ['ICT Unit', 'Administration'];
+    if (targetLevel === 'province') return ['Provincial IT Branch', 'Education Branch'];
+    return ['ICT Branch', 'Planning Branch', 'Training Branch'];
+  }, [targetLevel]);
+
+  const step3BranchOptions =
+    availableBranchNames.length > 0 ? availableBranchNames : fallbackBranchNames;
+
+  useEffect(() => {
+    if (availableBranchNames.length === 0) return;
+    const validSelected = selectedBranchNames.filter((n) => availableBranchNames.includes(n));
+    if (validSelected.length > 0) {
+      if (validSelected.length !== selectedBranchNames.length) {
+        setSelectedBranchNames(validSelected);
+      }
+      return;
+    }
+    if (selectedBranchNames.length === 0) return;
+    const def = selectedBranchNames[0].toLowerCase();
+    const match =
+      availableBranchNames.find((n) => n.toLowerCase().includes(def)) || availableBranchNames[0];
+    if (match) setSelectedBranchNames([match]);
+  }, [availableBranchNames, selectedBranchNames]);
+
+  const handleToggleBranchName = (name: string) => {
+    setSelectedBranchNames((prev) =>
+      prev.includes(name) ? prev.filter((n) => n !== name) : [...prev, name]
+    );
+  };
+
   // ── Render Step 3: Branch / Division Selection ────────────────────────
   const renderStep3BranchSelection = () => {
-    if (hostAssignments.length === 0) return null;
+    if (!hasTargetOrgs) return null;
 
     return (
       <div style={{ marginTop: '1.25rem', paddingTop: '1.25rem', borderTop: '1px dashed var(--border-light)' }}>
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.6rem' }}>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '0.6rem' }}>
           <label className="form-label" style={{ fontSize: '0.85rem', fontWeight: 700, margin: 0, display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
             <span style={{
               width: '24px', height: '24px', borderRadius: '50%', background: 'var(--primary)',
               color: '#fff', fontWeight: 700, fontSize: '0.75rem', display: 'inline-flex',
               alignItems: 'center', justifyContent: 'center',
             }}>3</span>
-            <span>Select Responsible Branch / Division / Unit</span>
+            <span>Select Responsible Branch / Division / Unit ({selectedBranchNames.length} selected)</span>
           </label>
+          <div style={{ display: 'flex', gap: '0.4rem' }}>
+            <button
+              type="button"
+              onClick={() => setSelectedBranchNames(step3BranchOptions)}
+              className="btn btn-secondary btn-sm"
+              style={{ fontSize: '0.75rem', padding: '0.2rem 0.6rem' }}
+            >
+              Select All ({step3BranchOptions.length})
+            </button>
+            <button
+              type="button"
+              onClick={() => setSelectedBranchNames([])}
+              className="btn btn-secondary btn-sm"
+              style={{ fontSize: '0.75rem', padding: '0.2rem 0.6rem' }}
+            >
+              Clear
+            </button>
+          </div>
         </div>
 
         <div style={{
-          display: 'flex', alignItems: 'center', gap: '1rem', background: 'var(--bg-secondary)',
-          padding: '0.75rem 1rem', borderRadius: 'var(--radius-md)', border: '1px solid var(--border-light)',
-          flexWrap: 'wrap',
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fill, minmax(230px, 1fr))',
+          gap: '0.5rem',
+          background: 'var(--bg-secondary)',
+          padding: '0.75rem',
+          borderRadius: 'var(--radius-md)',
+          border: '1px solid var(--border-light)',
+          maxHeight: '220px',
+          overflowY: 'auto',
         }}>
-          <select
-            className="form-select"
-            value={defaultBranchName}
-            onChange={(e) => setDefaultBranchName(e.target.value)}
-            style={{ maxWidth: '280px', padding: '0.35rem 0.75rem', fontSize: '0.82rem' }}
-          >
-            {targetLevel === 'zone' && (
-              <>
-                <option value="Zonal IT Branch">Zonal IT Branch</option>
-                <option value="Zonal Education Branch">Zonal Education Branch</option>
-                <option value="Planning Branch">Planning Branch</option>
-              </>
-            )}
-            {targetLevel === 'school' && (
-              <>
-                <option value="ICT Unit">School ICT Unit</option>
-                <option value="Administration">Administration Unit</option>
-              </>
-            )}
-            {targetLevel === 'province' && (
-              <>
-                <option value="Provincial IT Branch">Provincial IT Branch</option>
-                <option value="Education Branch">Education Branch</option>
-              </>
-            )}
-            {targetLevel === 'national' && (
-              <>
-                <option value="ICT Branch">ICT Branch</option>
-                <option value="Planning Branch">Planning Branch</option>
-                <option value="Training Branch">Training Branch</option>
-              </>
-            )}
-          </select>
+          {step3BranchOptions.map((name) => {
+            const checked = selectedBranchNames.includes(name);
+            return (
+              <label
+                key={name}
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '0.5rem',
+                  padding: '0.45rem 0.65rem',
+                  borderRadius: 'var(--radius-sm)',
+                  border: checked ? '1px solid var(--primary)' : '1px solid var(--border-default)',
+                  background: checked ? 'var(--primary-10)' : 'var(--white)',
+                  color: checked ? 'var(--primary)' : 'var(--text-primary)',
+                  fontSize: '0.82rem',
+                  fontWeight: checked ? 600 : 500,
+                  cursor: 'pointer',
+                }}
+              >
+                <input
+                  type="checkbox"
+                  checked={checked}
+                  onChange={() => handleToggleBranchName(name)}
+                  style={{ accentColor: 'var(--primary)', cursor: 'pointer', margin: 0 }}
+                />
+                <span>{name}</span>
+              </label>
+            );
+          })}
         </div>
       </div>
     );
@@ -988,7 +1086,7 @@ export default function NewWorkshopPage() {
             <tbody>
               {hostAssignments.map((assignment, index) => (
                 <tr
-                  key={assignment.orgId}
+                  key={`${assignment.orgId}-${assignment.branchId}-${index}`}
                   style={{
                     borderBottom: '1px solid var(--border-light)',
                     background: index % 2 === 0 ? 'var(--white)' : 'rgba(0,0,0,0.01)',
@@ -1008,7 +1106,7 @@ export default function NewWorkshopPage() {
                   <td style={{ padding: '0.65rem 0.85rem', textAlign: 'center' }}>
                     <button
                       type="button"
-                      onClick={() => handleRemoveAssignment(assignment.orgId)}
+                      onClick={() => handleRemoveAssignment(assignment.orgId, assignment.branchId)}
                       className="btn btn-ghost btn-sm"
                       title="Remove this host assignment"
                       style={{ color: 'var(--error)', padding: '0.25rem 0.5rem', fontSize: '0.75rem' }}

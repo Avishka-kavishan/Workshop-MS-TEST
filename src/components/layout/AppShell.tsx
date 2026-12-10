@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { useSession, signOut, signIn } from 'next-auth/react';
+import { useSession, signOut } from 'next-auth/react';
 
 interface AppShellProps {
   children: React.ReactNode;
@@ -13,32 +13,12 @@ export default function AppShell({ children }: AppShellProps) {
   const pathname = usePathname();
   const router = useRouter();
   const { data: session } = useSession();
-  const [isSwitching, setIsSwitching] = useState(false);
-  const [showSwitchMenu, setShowSwitchMenu] = useState(false);
   const [showNotifMenu, setShowNotifMenu] = useState(false);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [notifications, setNotifications] = useState<any[]>([]);
   const [unreadCount, setUnreadCount] = useState(0);
 
   const user = session?.user as any;
-
-  const demoUsers = [
-    { username: 'superadmin',        label: 'Super Administrator', level: 'Super Admin - Branches & Users' },
-    { username: 'planning.officer',  label: 'MOE Planning Branch', level: 'Level 1 - Organizing Branch' },
-    { username: 'admin',             label: 'MOE Data Management Branch', level: 'Level 1 - National Administration' },
-    { username: 'ict.officer',       label: 'MOE ICT Branch', level: 'Level 1 - Organizing Branch' },
-    { username: 'piriven.officer',   label: 'Piriven division', level: 'Level 1 - Organizing Branch' },
-    { username: 'reforms.officer',   label: 'Education Reforms', level: 'Level 1 - Organizing Branch' },
-    { username: 'ncoe.officer',      label: 'National College of Education', level: 'Level 1 - Organizing Branch' },
-    { username: 'agri.officer',      label: 'Agriculture and Environmental', level: 'Level 1 - Organizing Branch' },
-    { username: 'digital.infra',     label: 'Digital Education Infrastructure Development', level: 'Level 1 - Organizing Branch' },
-    { username: 'maths.officer',     label: 'Mathematics', level: 'Level 1 - Organizing Branch' },
-    { username: 'health.officer',    label: 'School Health and Nutrition', level: 'Level 1 - Organizing Branch' },
-    { username: 'galle.it',          label: 'Galle Zone IT Branch', level: 'Target Place Branch' },
-    { username: 'galle.coordinator', label: 'Galle Zone Planning Branch', level: 'Level 3 - Zonal Planning Branch' },
-    { username: 'southern.it',       label: 'Southern Province IT Branch', level: 'Level 2 - Provincial IT Branch' },
-    { username: 'colombo.it',        label: 'Colombo Zone IT Branch', level: 'Target Place Branch' },
-  ];
 
   const fetchNotifications = async () => {
     try {
@@ -63,14 +43,6 @@ export default function AppShell({ children }: AppShellProps) {
     setMobileNavOpen(false);
   }, [pathname]);
 
-  const handleQuickSwitch = async (username: string) => {
-    setIsSwitching(true);
-    setShowSwitchMenu(false);
-    await signIn('credentials', { username, password: 'password123', redirect: false });
-    setIsSwitching(false);
-    window.location.reload();
-  };
-
   const handleMarkAllRead = async () => {
     try {
       await fetch('/api/notifications', {
@@ -94,22 +66,26 @@ export default function AppShell({ children }: AppShellProps) {
       });
       fetchNotifications();
     }
-    if (notif.workshopId === 'aip-amendment') {
-      // AIP amendment notification: open the annual plan in a new window
-      const amendmentMatch = notif.message?.match(/Amendment\s+(\d+)/i);
-      const amendmentNumber = amendmentMatch ? parseInt(amendmentMatch[1], 10) : 1;
-      window.open(`/annual-plan?amendmentNumber=${amendmentNumber}`, '_blank', 'noopener,noreferrer');
-    } else if (notif.workshopId) {
+    if (notif.workshopId) {
       router.push(`/workshops/${notif.workshopId}`);
     }
   };
 
+  const isSuperAdminUser =
+    user?.roleId === 'role-super-admin' ||
+    user?.roleName === 'Super Administrator' ||
+    user?.username === 'superadmin';
+
   const shortcutNavItems = [
     { href: '/dashboard', icon: '🏠', label: 'Dashboard' },
-    { href: '/workshops', icon: '📋', label: 'Workshops Directory' },
-    { href: '/resource-persons', icon: '👥', label: 'Resource Persons Directory' },
-    { href: '/workshops/new', icon: '➕', label: 'Schedule New Workshop' },
-    { href: '/resource-persons/new', icon: '👤', label: 'Register Resource Person' },
+    ...(isSuperAdminUser
+      ? []
+      : [
+          { href: '/workshops', icon: '📋', label: 'Workshops Directory' },
+          { href: '/resource-persons', icon: '👥', label: 'Resource Persons Directory' },
+          { href: '/workshops/new', icon: '➕', label: 'Schedule New Workshop' },
+          { href: '/resource-persons/new', icon: '👤', label: 'Register Resource Person' },
+        ]),
   ];
 
   const isActive = (href: string, exact = false) => {
@@ -564,84 +540,6 @@ export default function AppShell({ children }: AppShellProps) {
                           No notifications received yet.
                         </div>
                       )}
-                    </div>
-                  </div>
-                </>
-              )}
-            </div>
-
-            {/* Test Persona Switcher */}
-            <div style={{ position: 'relative' }}>
-              <button
-                type="button"
-                className="btn btn-secondary btn-sm"
-                onClick={() => setShowSwitchMenu(!showSwitchMenu)}
-                style={{ fontSize: '0.78rem' }}
-              >
-                🔄 Switch Persona ▾
-              </button>
-
-              {showSwitchMenu && (
-                <>
-                  <div
-                    style={{ position: 'fixed', inset: 0, zIndex: 149 }}
-                    onClick={() => setShowSwitchMenu(false)}
-                  />
-                  <div className="header-dropdown-menu" style={{
-                    position: 'absolute',
-                    right: 0,
-                    top: 'calc(100% + 6px)',
-                    width: '320px',
-                    maxWidth: 'calc(100vw - 1.5rem)',
-                    background: 'var(--white)',
-                    border: '1px solid var(--border-default)',
-                    borderRadius: 'var(--radius-lg)',
-                    boxShadow: 'var(--shadow-lg)',
-                    zIndex: 150,
-                    overflow: 'hidden',
-                  }}>
-                    <div style={{
-                      padding: '0.625rem 1rem',
-                      fontSize: '0.72rem',
-                      fontWeight: 700,
-                      color: 'var(--text-tertiary)',
-                      textTransform: 'uppercase',
-                      letterSpacing: '0.05em',
-                      background: 'var(--gray-100)',
-                      borderBottom: '1px solid var(--border-light)',
-                    }}>
-                      Switch User Role / Place
-                    </div>
-                    <div style={{ maxHeight: '300px', overflowY: 'auto' }}>
-                      {demoUsers.map((u) => (
-                        <button
-                          key={u.username}
-                          type="button"
-                          onClick={() => handleQuickSwitch(u.username)}
-                          disabled={isSwitching}
-                          style={{
-                            width: '100%',
-                            textAlign: 'left',
-                            padding: '0.625rem 1rem',
-                            background: user?.username === u.username ? 'var(--primary-10)' : 'transparent',
-                            border: 'none',
-                            borderBottom: '1px solid var(--border-light)',
-                            color: user?.username === u.username ? 'var(--primary)' : 'var(--text-primary)',
-                            cursor: 'pointer',
-                            display: 'flex',
-                            flexDirection: 'column',
-                            gap: '2px',
-                            fontFamily: 'var(--font)',
-                          }}
-                          onMouseEnter={e => { if (user?.username !== u.username) e.currentTarget.style.background = 'var(--gray-100)'; }}
-                          onMouseLeave={e => { if (user?.username !== u.username) e.currentTarget.style.background = 'transparent'; }}
-                        >
-                          <span style={{ fontSize: '0.82rem', fontWeight: 600 }}>
-                            {u.label} {user?.username === u.username && '✓'}
-                          </span>
-                          <span style={{ fontSize: '0.72rem', color: 'var(--text-tertiary)' }}>{u.level}</span>
-                        </button>
-                      ))}
                     </div>
                   </div>
                 </>

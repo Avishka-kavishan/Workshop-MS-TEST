@@ -1,15 +1,31 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { signIn } from 'next-auth/react';
 import { useRouter } from 'next/navigation';
 
 export default function LoginPage() {
   const router = useRouter();
-  const [username, setUsername] = useState('ict.officer');
-  const [password, setPassword] = useState('password123');
+  const [username, setUsername] = useState('');
+  const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
+  const [rememberMe, setRememberMe] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem('wms_remember_me');
+      if (saved) {
+        const parsed = JSON.parse(decodeURIComponent(atob(saved)));
+        if (parsed?.username) setUsername(parsed.username);
+        if (parsed?.password) setPassword(parsed.password);
+        setRememberMe(true);
+      }
+    } catch {
+      localStorage.removeItem('wms_remember_me');
+    }
+  }, []);
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -17,400 +33,377 @@ export default function LoginPage() {
     setError('');
 
     const res = await signIn('credentials', {
-      username,
+      username: username.trim(),
       password,
       redirect: false,
     });
 
     if (res?.error) {
-      setError('Invalid username or password.');
+      setError('Invalid username or password. Please check your credentials and try again.');
       setLoading(false);
     } else {
+      if (rememberMe) {
+        try {
+          const encoded = btoa(
+            encodeURIComponent(JSON.stringify({ username: username.trim(), password }))
+          );
+          localStorage.setItem('wms_remember_me', encoded);
+        } catch {
+          // Ignore storage quota or encoding errors
+        }
+      } else {
+        localStorage.removeItem('wms_remember_me');
+      }
       router.push('/dashboard');
     }
   };
-
-  const quickLogin = async (user: string) => {
-    setUsername(user);
-    setPassword('password123');
-    setLoading(true);
-    setError('');
-
-    const res = await signIn('credentials', {
-      username: user,
-      password: 'password123',
-      redirect: false,
-    });
-
-    if (res?.error) {
-      setError('Login failed.');
-      setLoading(false);
-    } else {
-      router.push('/dashboard');
-    }
-  };
-
-    const demoAccounts = [
-    {
-      level: 'Super Administrator',
-      name: 'Super Admin Console',
-      role: 'Branch & User Registration Authority',
-      username: 'superadmin',
-      desc: 'Add, activate, or deactivate branches and register new branches and users.',
-      badgeColor: '#00534E',
-    },
-    {
-      level: 'Level 1 – Organizing Branch',
-      name: 'MOE Planning Branch',
-      role: 'Planning & Statistics Branch',
-      username: 'planning.officer',
-      desc: 'Plans educational census and statistical training workshops for zonal offices.',
-      badgeColor: '#8D153A',
-    },
-    {
-      level: 'Level 1 – National Administration',
-      name: 'MOE Data Management Branch',
-      role: 'National Data Management & System Administration',
-      username: 'admin',
-      desc: 'Full national oversight, user role administration, and national reporting.',
-      badgeColor: '#C96200',
-    },
-    {
-      level: 'Level 1 – Organizing Branch',
-      name: 'MOE ICT Branch',
-      role: 'ICT Education Branch',
-      username: 'ict.officer',
-      desc: 'Schedules workshops: Year, Branch, Subject, Title, Objectives, Host Branch, Days.',
-      badgeColor: '#8D153A',
-    },
-    {
-      level: 'Level 1 – Organizing Branch',
-      name: 'Piriven division',
-      role: 'Piriven Education Branch',
-      username: 'piriven.officer',
-      desc: 'Monastic education institutions, piriven teacher training and development.',
-      badgeColor: '#8D153A',
-    },
-    {
-      level: 'Level 1 – Organizing Branch',
-      name: 'Education Reforms',
-      role: 'Education Reforms Branch',
-      username: 'reforms.officer',
-      desc: 'National educational restructuring, new curriculum frameworks and modernizations.',
-      badgeColor: '#8D153A',
-    },
-    {
-      level: 'Level 1 – Organizing Branch',
-      name: 'National College of Education',
-      role: 'NCOE Coordinating Branch',
-      username: 'ncoe.officer',
-      desc: 'Pre-service teacher training, college administration, and admission coordination.',
-      badgeColor: '#8D153A',
-    },
-    {
-      level: 'Level 1 – Organizing Branch',
-      name: 'Agriculture and Environmental',
-      role: 'Agriculture & Environmental Branch',
-      username: 'agri.officer',
-      desc: 'School agricultural clubs, green school projects, and environmental sustainability.',
-      badgeColor: '#8D153A',
-    },
-    {
-      level: 'Level 1 – Organizing Branch',
-      name: 'Digital Education Infrastructure Development',
-      role: 'Digital Infrastructure Branch',
-      username: 'digital.infra',
-      desc: 'National smart classroom rollouts, school IT infrastructure and network development.',
-      badgeColor: '#8D153A',
-    },
-    {
-      level: 'Level 1 – Organizing Branch',
-      name: 'Mathematics',
-      role: 'Mathematics Branch',
-      username: 'maths.officer',
-      desc: 'National mathematics education, Olympiad preparation, and teacher subject competency.',
-      badgeColor: '#8D153A',
-    },
-    {
-      level: 'Level 1 – Organizing Branch',
-      name: 'School Health and Nutrition',
-      role: 'School Health & Nutrition Branch',
-      username: 'health.officer',
-      desc: 'School meal programs, adolescent health assessments, and sanitation standards.',
-      badgeColor: '#8D153A',
-    },
-    {
-      level: 'Target Place Branch',
-      name: 'Galle Zone IT Branch',
-      role: 'Zonal IT Branch (Place Coordinator)',
-      username: 'galle.it',
-      desc: 'Receives notification of scheduled workshop, adds trainees & resource persons, exports Excel.',
-      badgeColor: '#00534E',
-    },
-    {
-      level: 'Level 3 – Zonal Branch',
-      name: 'Galle Zone Planning Branch',
-      role: 'Zonal Planning Branch Coordinator',
-      username: 'galle.coordinator',
-      desc: 'Zonal coordinator managing regional educational events and teacher registries.',
-      badgeColor: '#00534E',
-    },
-    {
-      level: 'Level 2 – Provincial Branch',
-      name: 'Southern Province IT Branch',
-      role: 'Provincial IT Branch Coordinator',
-      username: 'southern.it',
-      desc: 'Provincial level coordination, participant management, and oversight.',
-      badgeColor: '#00534E',
-    },
-    {
-      level: 'Target Place Branch',
-      name: 'Colombo Zone IT Branch',
-      role: 'Zonal IT Branch (Place Coordinator)',
-      username: 'colombo.it',
-      desc: 'Receives workshop notifications, manages regional participant rosters.',
-      badgeColor: '#00534E',
-    },
-  ];
 
   return (
     <div
       style={{
         minHeight: '100vh',
         display: 'flex',
+        flexDirection: 'column',
         alignItems: 'center',
         justifyContent: 'center',
-        background: 'linear-gradient(180deg, #F8F9FA 0%, #EDEFEF 100%)',
-        padding: '2.5rem 1rem',
+        background:
+          'radial-gradient(circle at 15% 15%, rgba(141, 21, 58, 0.06) 0%, transparent 45%), radial-gradient(circle at 85% 85%, rgba(0, 83, 78, 0.05) 0%, transparent 45%), linear-gradient(180deg, #F8F9FA 0%, #ECEEEF 100%)',
+        padding: '2rem 1rem',
       }}
     >
-      <div style={{ width: '100%', maxWidth: '1060px' }}>
-        {/* Top Header */}
-        <div style={{ textAlign: 'center', marginBottom: '2.5rem' }}>
+      <div style={{ width: '100%', maxWidth: '440px' }}>
+        {/* Top Institutional Header */}
+        <div style={{ textAlign: 'center', marginBottom: '1.75rem' }}>
+          <img
+            src="/moe-emblem.png"
+            alt="Ministry of Education Sri Lanka"
+            style={{
+              height: '78px',
+              width: 'auto',
+              margin: '0 auto 0.65rem auto',
+              display: 'block',
+            }}
+          />
           <div
             style={{
-              width: '64px',
-              height: '64px',
-              margin: '0 auto 1rem auto',
-              borderRadius: '12px',
-              background: 'var(--primary)',
               display: 'flex',
+              flexDirection: 'column',
               alignItems: 'center',
-              justifyContent: 'center',
-              fontSize: '2rem',
-              color: '#fff',
-              boxShadow: '0 4px 12px rgba(141, 21, 58, 0.25)',
+              gap: '0',
+              lineHeight: 1.15,
+              marginBottom: '0.85rem',
+              color: '#111111',
+              fontFamily: "Georgia, 'Times New Roman', Times, serif",
             }}
           >
-            🎓
-          </div>
-          <div
-            style={{
-              fontSize: '0.8rem',
-              fontWeight: 700,
-              color: 'var(--primary)',
-              textTransform: 'uppercase',
-              letterSpacing: '0.08em',
-              marginBottom: '0.35rem',
-            }}
-          >
-            Ministry of Education • Sri Lanka
+            <span style={{ fontSize: '0.95rem', fontWeight: 700, letterSpacing: '0.01em', lineHeight: 1.15 }}>
+              අධ්‍යාපන අමාත්‍යාංශය
+            </span>
+            <span style={{ fontSize: '0.9rem', fontWeight: 700, letterSpacing: '0.01em', lineHeight: 1.15 }}>
+              கல்வி அமைச்சு
+            </span>
+            <span
+              style={{
+                fontSize: '1.12rem',
+                fontWeight: 700,
+                letterSpacing: '0.01em',
+                color: '#111111',
+                lineHeight: 1.15,
+              }}
+            >
+              Ministry of Education
+            </span>
           </div>
           <h1
             style={{
-              fontSize: '2rem',
+              fontSize: '1.65rem',
               fontWeight: 800,
-              letterSpacing: '-0.02em',
+              letterSpacing: '-0.025em',
               color: 'var(--text-primary)',
+              lineHeight: 1.2,
+              margin: 0,
             }}
           >
             Workshop Management System
           </h1>
-          <p style={{ color: 'var(--text-secondary)', marginTop: '0.4rem', fontSize: '0.92rem' }}>
-            National Education Planning • Provincial & Zonal Hierarchy Module
+          <p
+            style={{
+              color: 'var(--text-secondary)',
+              marginTop: '0.45rem',
+              fontSize: '0.88rem',
+              lineHeight: 1.4,
+            }}
+          >
+            National Education Planning &bull; Provincial &amp; Zonal Hierarchy
           </p>
         </div>
 
-        {/* 2-Column Grid: Left Login Form, Right Hierarchy Fast-Login */}
+        {/* Centered Sign In Card */}
         <div
-          className="login-grid"
+          className="card"
           style={{
-            display: 'grid',
-            gridTemplateColumns: 'minmax(300px, 380px) 1fr',
-            gap: '1.5rem',
-            alignItems: 'start',
+            padding: '2.25rem 2rem',
+            borderTop: '4px solid var(--primary)',
+            borderRadius: '14px',
+            boxShadow:
+              '0 20px 40px -15px rgba(26, 26, 26, 0.08), 0 4px 14px rgba(141, 21, 58, 0.05)',
           }}
         >
-          {/* Left Column: Form */}
-          <div className="card" style={{ padding: '2rem', borderTop: '4px solid var(--primary)' }}>
-            <h2 style={{ fontSize: '1.25rem', fontWeight: 700, color: 'var(--primary)', marginBottom: '0.25rem' }}>
+          <div style={{ marginBottom: '1.5rem' }}>
+            <h2
+              style={{
+                fontSize: '1.25rem',
+                fontWeight: 700,
+                color: 'var(--text-primary)',
+                marginBottom: '0.25rem',
+              }}
+            >
               Sign In
             </h2>
-            <p style={{ color: 'var(--text-tertiary)', fontSize: '0.85rem', marginBottom: '1.5rem' }}>
-              Enter your organizational credentials
+            <p style={{ color: 'var(--text-tertiary)', fontSize: '0.85rem', margin: 0 }}>
+              Enter your organizational credentials to continue
             </p>
+          </div>
 
-            {error && (
-              <div
-                style={{
-                  padding: '0.75rem',
-                  borderRadius: 'var(--radius-md)',
-                  background: 'var(--error-bg)',
-                  border: '1px solid var(--error)',
-                  color: 'var(--error)',
-                  fontSize: '0.85rem',
-                  marginBottom: '1rem',
-                }}
+          {error && (
+            <div
+              role="alert"
+              style={{
+                display: 'flex',
+                alignItems: 'flex-start',
+                gap: '0.6rem',
+                padding: '0.75rem 0.9rem',
+                borderRadius: 'var(--radius-md)',
+                background: 'var(--error-bg)',
+                border: '1px solid rgba(198, 40, 40, 0.25)',
+                color: 'var(--error)',
+                fontSize: '0.84rem',
+                lineHeight: 1.4,
+                marginBottom: '1.25rem',
+              }}
+            >
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                style={{ flexShrink: 0, marginTop: '2px' }}
+                aria-hidden="true"
               >
-                ⚠️ {error}
-              </div>
-            )}
+                <circle cx="12" cy="12" r="10" />
+                <line x1="12" y1="8" x2="12" y2="12" />
+                <line x1="12" y1="16" x2="12.01" y2="16" />
+              </svg>
+              <span>{error}</span>
+            </div>
+          )}
 
-            <form onSubmit={handleLogin}>
-              <div className="form-group">
-                <label className="form-label">Username</label>
-                <input
-                  type="text"
-                  className="form-input"
-                  value={username}
-                  onChange={(e) => setUsername(e.target.value)}
-                  placeholder="e.g. ict.officer"
-                  required
-                />
-              </div>
+          <form onSubmit={handleLogin}>
+            <div className="form-group" style={{ marginBottom: '1.1rem' }}>
+              <label htmlFor="username" className="form-label" style={{ marginBottom: '0.4rem' }}>
+                Username
+              </label>
+              <input
+                id="username"
+                type="text"
+                className="form-input"
+                value={username}
+                onChange={(e) => setUsername(e.target.value)}
+                placeholder="Enter your username"
+                autoComplete="username"
+                autoFocus
+                required
+              />
+            </div>
 
-              <div className="form-group">
-                <label className="form-label">Password</label>
+            <div className="form-group" style={{ marginBottom: '1rem' }}>
+              <label htmlFor="password" className="form-label" style={{ marginBottom: '0.4rem' }}>
+                Password
+              </label>
+              <div style={{ position: 'relative' }}>
                 <input
-                  type="password"
+                  id="password"
+                  type={showPassword ? 'text' : 'password'}
                   className="form-input"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  placeholder="••••••••"
+                  placeholder="Enter your password"
+                  autoComplete="current-password"
+                  style={{ paddingRight: '2.75rem' }}
                   required
                 />
-                <span style={{ fontSize: '0.75rem', color: 'var(--text-tertiary)', marginTop: '0.35rem', display: 'block' }}>
-                  Default demo password: <code>password123</code>
-                </span>
-              </div>
-
-              <button
-                type="submit"
-                className="btn btn-primary"
-                disabled={loading}
-                style={{ width: '100%', justifyContent: 'center', marginTop: '1rem', padding: '0.75rem' }}
-              >
-                {loading ? <div className="spinner" /> : 'Log In to System'}
-              </button>
-            </form>
-
-            <div
+                <div
               style={{
-                marginTop: '1.5rem',
-                paddingTop: '1.25rem',
-                borderTop: '1px solid var(--border-light)',
-                fontSize: '0.78rem',
-                color: 'var(--text-tertiary)',
-                lineHeight: 1.5,
+                display: 'flex',
+                alignItems: 'center',
+                marginBottom: '1.35rem',
               }}
             >
-              🔒 <strong>Hierarchy Access Control Enforced</strong>: Workshop planning target selections and approval rights depend on your branch & level.
-            </div>
-          </div>
-
-          {/* Right Column: Fast Hierarchy Selectors */}
-          <div className="card" style={{ padding: '2rem' }}>
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.25rem' }}>
-              <div>
-                <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--text-primary)' }}>1-Click Hierarchy Test Login</h3>
-                <p style={{ fontSize: '0.82rem', color: 'var(--text-secondary)' }}>
-                  Click any profile below to instantly log in as that organizational unit:
-                </p>
-              </div>
-              <span
+              <label
+                htmlFor="rememberMe"
                 style={{
-                  fontSize: '0.75rem',
-                  padding: '0.25rem 0.65rem',
-                  borderRadius: 'var(--radius-full)',
-                  background: 'var(--accent-10)',
-                  color: 'var(--accent)',
-                  fontWeight: 600,
-                  border: '1px solid var(--accent)',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '0.5rem',
+                  fontSize: '0.85rem',
+                  color: 'var(--text-secondary)',
+                  cursor: 'pointer',
+                  userSelect: 'none',
                 }}
               >
-                Instant Access
-              </span>
+                <input
+                  id="rememberMe"
+                  type="checkbox"
+                  checked={rememberMe}
+                  onChange={(e) => {
+                    const checked = e.target.checked;
+                    setRememberMe(checked);
+                    if (!checked) {
+                      localStorage.removeItem('wms_remember_me');
+                    }
+                  }}
+                  style={{
+                    width: '16px',
+                    height: '16px',
+                    accentColor: 'var(--primary)',
+                    cursor: 'pointer',
+                    margin: 0,
+                  }}
+                />
+                <span>Remember me</span>
+              </label>
+            </div>
+
+            <button
+                  type="button"
+                  onClick={() => setShowPassword((prev) => !prev)}
+                  aria-label={showPassword ? 'Hide password' : 'Show password'}
+                  style={{
+                    position: 'absolute',
+                    right: '0.65rem',
+                    top: '50%',
+                    transform: 'translateY(-50%)',
+                    background: 'transparent',
+                    border: 'none',
+                    padding: '0.25rem',
+                    cursor: 'pointer',
+                    color: 'var(--text-tertiary)',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                  }}
+                >
+                  {showPassword ? (
+                    <svg
+                      width="18"
+                      height="18"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94" />
+                      <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19" />
+                      <line x1="1" y1="1" x2="23" y2="23" />
+                    </svg>
+                  ) : (
+                    <svg
+                      width="18"
+                      height="18"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                      <circle cx="12" cy="12" r="3" />
+                    </svg>
+                  )}
+                </button>
+              </div>
             </div>
 
             <div
               style={{
-                display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
-                gap: '0.875rem',
-                maxHeight: '620px',
-                overflowY: 'auto',
-                paddingRight: '4px',
+                display: 'flex',
+                alignItems: 'center',
+                marginBottom: '1.35rem',
               }}
             >
-              {demoAccounts.map((account) => (
-                <div
-                  key={account.username}
-                  onClick={() => quickLogin(account.username)}
+              <label
+                htmlFor="rememberMe"
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '0.5rem',
+                  fontSize: '0.85rem',
+                  color: 'var(--text-secondary)',
+                  cursor: 'pointer',
+                  userSelect: 'none',
+                }}
+              >
+                <input
+                  id="rememberMe"
+                  type="checkbox"
+                  checked={rememberMe}
+                  onChange={(e) => {
+                    const checked = e.target.checked;
+                    setRememberMe(checked);
+                    if (!checked) {
+                      localStorage.removeItem('wms_remember_me');
+                    }
+                  }}
                   style={{
-                    padding: '1rem',
-                    borderRadius: 'var(--radius-md)',
-                    background: 'var(--white)',
-                    border: '1px solid var(--border-light)',
-                    borderLeft: `4px solid ${account.badgeColor}`,
+                    width: '16px',
+                    height: '16px',
+                    accentColor: 'var(--primary)',
                     cursor: 'pointer',
-                    transition: 'all var(--ease)',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    gap: '0.3rem',
-                    boxShadow: 'var(--shadow-xs)',
+                    margin: 0,
                   }}
-                  onMouseEnter={(e) => {
-                    e.currentTarget.style.borderColor = account.badgeColor;
-                    e.currentTarget.style.transform = 'translateY(-2px)';
-                    e.currentTarget.style.boxShadow = 'var(--shadow-md)';
-                  }}
-                  onMouseLeave={(e) => {
-                    e.currentTarget.style.borderColor = 'var(--border-light)';
-                    e.currentTarget.style.borderLeftColor = account.badgeColor;
-                    e.currentTarget.style.transform = 'none';
-                    e.currentTarget.style.boxShadow = 'var(--shadow-xs)';
-                  }}
-                >
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                    <span
-                      style={{
-                        fontSize: '0.7rem',
-                        fontWeight: 700,
-                        color: account.badgeColor,
-                        textTransform: 'uppercase',
-                        letterSpacing: '0.04em',
-                      }}
-                    >
-                      {account.level}
-                    </span>
-                    <span style={{ fontSize: '0.75rem', color: 'var(--primary)', fontWeight: 600 }}>
-                      Log In →
-                    </span>
-                  </div>
-                  <div style={{ fontWeight: 600, fontSize: '0.92rem', color: 'var(--text-primary)' }}>
-                    {account.name}
-                  </div>
-                  <div style={{ fontSize: '0.8rem', color: 'var(--text-secondary)' }}>
-                    {account.role}
-                  </div>
-                  <div style={{ fontSize: '0.73rem', color: 'var(--text-tertiary)', marginTop: '0.2rem', lineHeight: 1.3 }}>
-                    {account.desc}
-                  </div>
-                </div>
-              ))}
+                />
+                <span>Remember me</span>
+              </label>
             </div>
-          </div>
+
+            <button
+              type="submit"
+              className="btn btn-primary"
+              disabled={loading}
+              style={{
+                width: '100%',
+                justifyContent: 'center',
+                padding: '0.8rem 1rem',
+                fontSize: '0.95rem',
+                fontWeight: 600,
+                borderRadius: 'var(--radius-md)',
+              }}
+            >
+              {loading ? <div className="spinner" /> : 'Log In to System'}
+            </button>
+          </form>
         </div>
+
+        {/* Footer */}
+        <p
+          style={{
+            textAlign: 'center',
+            marginTop: '1.5rem',
+            fontSize: '0.76rem',
+            color: 'var(--text-tertiary)',
+          }}
+        >
+          Ministry of Education, Sri Lanka &bull; Authorized Personnel Only
+        </p>
       </div>
     </div>
   );

@@ -1051,10 +1051,6 @@ img { max-width: 100%; display: block; }
   .workshop-overview-grid {
     grid-template-columns: 1fr !important;
   }
-
-  .login-grid {
-    grid-template-columns: 1fr !important;
-  }
 }
 
 /* Small Screens & Mobile Phones (<= 640px) */

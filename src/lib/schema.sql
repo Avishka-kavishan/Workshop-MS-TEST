@@ -302,5 +302,62 @@ CREATE TABLE IF NOT EXISTS aip_activities (
   updated_at TIMESTAMPTZ DEFAULT NOW()
 );
 
+-- ====================================================================
+-- Idempotent Column Upgrades for Existing Databases
+-- ====================================================================
+ALTER TABLE aip_plans ADD COLUMN IF NOT EXISTS branch_id VARCHAR(100) REFERENCES organizations(id) ON DELETE CASCADE;
+ALTER TABLE aip_plans ADD COLUMN IF NOT EXISTS branch_name VARCHAR(255);
+ALTER TABLE aip_plans ADD COLUMN IF NOT EXISTS year VARCHAR(10) NOT NULL DEFAULT '2027';
+ALTER TABLE aip_plans ADD COLUMN IF NOT EXISTS phase_title VARCHAR(255) DEFAULT '3. Implementation Phase';
+ALTER TABLE aip_plans ADD COLUMN IF NOT EXISTS target_title VARCHAR(255) DEFAULT 'Overall Physical and Financial Targets 2027';
+ALTER TABLE aip_plans ADD COLUMN IF NOT EXISTS main_responsibility VARCHAR(255);
+ALTER TABLE aip_plans ADD COLUMN IF NOT EXISTS main_contact_no VARCHAR(50);
+ALTER TABLE aip_plans ADD COLUMN IF NOT EXISTS overall_responsibility VARCHAR(255);
+ALTER TABLE aip_plans ADD COLUMN IF NOT EXISTS overall_contact_no VARCHAR(50);
+ALTER TABLE aip_plans ADD COLUMN IF NOT EXISTS status VARCHAR(50) DEFAULT 'Draft';
+ALTER TABLE aip_plans ADD COLUMN IF NOT EXISTS created_at TIMESTAMPTZ DEFAULT NOW();
+ALTER TABLE aip_plans ADD COLUMN IF NOT EXISTS updated_at TIMESTAMPTZ DEFAULT NOW();
+
+ALTER TABLE aip_activities ADD COLUMN IF NOT EXISTS plan_id VARCHAR(100) REFERENCES aip_plans(id) ON DELETE SET NULL;
+ALTER TABLE aip_activities ADD COLUMN IF NOT EXISTS branch_id VARCHAR(100) REFERENCES organizations(id) ON DELETE CASCADE;
+ALTER TABLE aip_activities ADD COLUMN IF NOT EXISTS branch_name VARCHAR(255);
+ALTER TABLE aip_activities ADD COLUMN IF NOT EXISTS year VARCHAR(10) NOT NULL DEFAULT '2027';
+ALTER TABLE aip_activities ADD COLUMN IF NOT EXISTS output_no VARCHAR(50) DEFAULT '1';
+ALTER TABLE aip_activities ADD COLUMN IF NOT EXISTS activity_code VARCHAR(50);
+ALTER TABLE aip_activities ADD COLUMN IF NOT EXISTS vote_number VARCHAR(100);
+ALTER TABLE aip_activities ADD COLUMN IF NOT EXISTS estimated_cost NUMERIC(15, 3) DEFAULT 0;
+ALTER TABLE aip_activities ADD COLUMN IF NOT EXISTS financial_months JSONB DEFAULT '[]';
+ALTER TABLE aip_activities ADD COLUMN IF NOT EXISTS physical_months JSONB DEFAULT '[]';
+ALTER TABLE aip_activities ADD COLUMN IF NOT EXISTS financial_q1 NUMERIC(15, 3) DEFAULT 0;
+ALTER TABLE aip_activities ADD COLUMN IF NOT EXISTS financial_q2 NUMERIC(15, 3) DEFAULT 0;
+ALTER TABLE aip_activities ADD COLUMN IF NOT EXISTS financial_q3 NUMERIC(15, 3) DEFAULT 0;
+ALTER TABLE aip_activities ADD COLUMN IF NOT EXISTS financial_q4 NUMERIC(15, 3) DEFAULT 0;
+ALTER TABLE aip_activities ADD COLUMN IF NOT EXISTS target_q1 VARCHAR(50);
+ALTER TABLE aip_activities ADD COLUMN IF NOT EXISTS target_q2 VARCHAR(50);
+ALTER TABLE aip_activities ADD COLUMN IF NOT EXISTS target_q3 VARCHAR(50);
+ALTER TABLE aip_activities ADD COLUMN IF NOT EXISTS target_q4 VARCHAR(50);
+ALTER TABLE aip_activities ADD COLUMN IF NOT EXISTS responsible_officer VARCHAR(255);
+ALTER TABLE aip_activities ADD COLUMN IF NOT EXISTS remarks TEXT;
+ALTER TABLE aip_activities ADD COLUMN IF NOT EXISTS created_by VARCHAR(100) REFERENCES users(id) ON DELETE SET NULL;
+ALTER TABLE aip_activities ADD COLUMN IF NOT EXISTS creator_name VARCHAR(255);
+ALTER TABLE aip_activities ADD COLUMN IF NOT EXISTS created_at TIMESTAMPTZ DEFAULT NOW();
+ALTER TABLE aip_activities ADD COLUMN IF NOT EXISTS updated_at TIMESTAMPTZ DEFAULT NOW();
+
+DO $$
+BEGIN
+  IF EXISTS (
+    SELECT 1 FROM information_schema.columns
+    WHERE table_schema = current_schema() AND table_name = 'aip_activities' AND column_name = 'strategy'
+  ) THEN
+    ALTER TABLE aip_activities ALTER COLUMN strategy DROP NOT NULL;
+  END IF;
+  IF EXISTS (
+    SELECT 1 FROM information_schema.columns
+    WHERE table_schema = current_schema() AND table_name = 'aip_activities' AND column_name = 'kpi'
+  ) THEN
+    ALTER TABLE aip_activities ALTER COLUMN kpi DROP NOT NULL;
+  END IF;
+END $$;
+
 CREATE INDEX IF NOT EXISTS idx_aip_plans_branch ON aip_plans(branch_id, year);
 CREATE INDEX IF NOT EXISTS idx_aip_activities_branch ON aip_activities(branch_id, year);

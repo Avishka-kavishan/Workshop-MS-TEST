@@ -589,6 +589,7 @@ async function main() {
     const seedOnly = args.includes('--seed');
 
     if (seedOnly) {
+      await runSchema(pool);
       await seedData(pool);
     } else if (schemaOnly) {
       await runSchema(pool);

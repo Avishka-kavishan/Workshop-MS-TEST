@@ -134,6 +134,10 @@ export default function SuperAdminPage() {
   const [userSaving, setUserSaving] = useState(false);
   const [userOrgCategory, setUserOrgCategory] = useState<UserOrgCategory>('moe');
   const [userOrgSearch, setUserOrgSearch] = useState('');
+  const [resetPasswordUser, setResetPasswordUser] = useState<UserItem | null>(null);
+  const [newPassword, setNewPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
+  const [resettingPassword, setResettingPassword] = useState(false);
   const [userForm, setUserForm] = useState({
     fullName: '',
     username: '',
@@ -284,6 +288,41 @@ export default function SuperAdminPage() {
       showToast('error', 'Network error while registering branch');
     } finally {
       setBranchSaving(false);
+    }
+  };
+
+  const handleResetPassword = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!resetPasswordUser) return;
+    if (newPassword.length < 6) {
+      showToast('error', 'Password must be at least 6 characters long.');
+      return;
+    }
+    if (newPassword !== confirmPassword) {
+      showToast('error', 'Passwords do not match.');
+      return;
+    }
+    setResettingPassword(true);
+    try {
+      const res = await fetch('/api/users', {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id: resetPasswordUser.id, password: newPassword }),
+      });
+      const json = await res.json();
+      if (!res.ok) {
+        showToast('error', json.error || 'Failed to reset password');
+        setResettingPassword(false);
+        return;
+      }
+      showToast('success', `Password reset successfully for ${resetPasswordUser.fullName} (${resetPasswordUser.username}).`);
+      setResetPasswordUser(null);
+      setNewPassword('');
+      setConfirmPassword('');
+    } catch {
+      showToast('error', 'Network error while resetting password');
+    } finally {
+      setResettingPassword(false);
     }
   };
 
@@ -821,27 +860,51 @@ export default function SuperAdminPage() {
                           {u.isActive ? 'Active' : 'Inactive'}
                         </span>
                       </td>
-                      <td style={{ padding: '0.75rem', textAlign: 'right' }}>
-                        {u.id === currentUser?.id ? (
-                          <span style={{ fontSize: '0.78rem', color: 'var(--text-secondary)' }}>Current User</span>
-                        ) : (
+                      <td style={{ padding: '0.75rem', textAlign: 'right', whiteSpace: 'nowrap' }}>
+                        <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem' }}>
                           <button
                             type="button"
-                            onClick={() => handleToggleUserStatus(u)}
+                            onClick={() => {
+                              setResetPasswordUser(u);
+                              setNewPassword('');
+                              setConfirmPassword('');
+                            }}
                             style={{
-                              padding: '0.35rem 0.85rem',
+                              padding: '0.35rem 0.75rem',
                               borderRadius: '6px',
-                              border: 'none',
+                              border: '1px solid var(--border-default)',
                               cursor: 'pointer',
                               fontSize: '0.8rem',
                               fontWeight: 600,
-                              background: u.isActive ? '#fee2e2' : '#dcfce7',
-                              color: u.isActive ? '#991b1b' : '#166534',
+                              background: 'var(--white)',
+                              color: 'var(--text-primary)',
                             }}
                           >
-                            {u.isActive ? 'Deactivate' : 'Activate'}
+                            🔑 Reset Password
                           </button>
-                        )}
+                          {u.id === currentUser?.id ? (
+                            <span style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', padding: '0 0.35rem' }}>
+                              Current User
+                            </span>
+                          ) : (
+                            <button
+                              type="button"
+                              onClick={() => handleToggleUserStatus(u)}
+                              style={{
+                                padding: '0.35rem 0.85rem',
+                                borderRadius: '6px',
+                                border: 'none',
+                                cursor: 'pointer',
+                                fontSize: '0.8rem',
+                                fontWeight: 600,
+                                background: u.isActive ? '#fee2e2' : '#dcfce7',
+                                color: u.isActive ? '#991b1b' : '#166534',
+                              }}
+                            >
+                              {u.isActive ? 'Deactivate' : 'Activate'}
+                            </button>
+                          )}
+                        </div>
                       </td>
                     </tr>
                   ))}
@@ -1179,53 +1242,48 @@ export default function SuperAdminPage() {
                       </select>
                     </div>
                   </div>
+                ) : branchRegMode === 'moe' ? (
+                  <div>
+                    <label className="form-label">Branch Code</label>
+                    <input
+                      type="text"
+                      className="form-input"
+                      placeholder="e.g. MOE-SCI"
+                      value={branchForm.code}
+                      onChange={(e) => setBranchForm({ ...branchForm, code: e.target.value })}
+                    />
+                  </div>
                 ) : (
                   <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem' }}>
                     <div>
-                      <label className="form-label">
-                        {branchRegMode === 'moe' ? 'Branch Code' : 'Zone Code'}
-                      </label>
+                      <label className="form-label">Zone Code</label>
                       <input
                         type="text"
                         className="form-input"
-                        placeholder={
-                          branchRegMode === 'moe' ? 'e.g. MOE-SCI' : 'e.g. ZONE-KURUNEGALA'
-                        }
+                        placeholder="e.g. ZONE-KURUNEGALA"
                         value={branchForm.code}
                         onChange={(e) => setBranchForm({ ...branchForm, code: e.target.value })}
                       />
                     </div>
                     <div>
-                      <label className="form-label">
-                        {branchRegMode === 'moe' ? 'Parent Authority' : 'Provincial Department *'}
-                      </label>
-                      {branchRegMode === 'moe' ? (
-                        <input
-                          type="text"
-                          className="form-input"
-                          value="Ministry of Education (MOE)"
-                          disabled
-                          style={{ background: 'var(--gray-100)', color: 'var(--text-secondary)' }}
-                        />
-                      ) : (
-                        <select
-                          className="form-input"
-                          required
-                          value={branchForm.parentId}
-                          onChange={(e) => setBranchForm({ ...branchForm, parentId: e.target.value })}
-                        >
-                          <option value="" disabled>
-                            Select Province...
-                          </option>
-                          {organizations
-                            .filter((o) => o.typeId === 'ot-province')
-                            .map((o) => (
-                              <option key={o.id} value={o.id}>
-                                {o.name}
-                              </option>
-                            ))}
-                        </select>
-                      )}
+                      <label className="form-label">Provincial Department *</label>
+                      <select
+                        className="form-input"
+                        required
+                        value={branchForm.parentId}
+                        onChange={(e) => setBranchForm({ ...branchForm, parentId: e.target.value })}
+                      >
+                        <option value="" disabled>
+                          Select Province...
+                        </option>
+                        {organizations
+                          .filter((o) => o.typeId === 'ot-province')
+                          .map((o) => (
+                            <option key={o.id} value={o.id}>
+                              {o.name}
+                            </option>
+                          ))}
+                      </select>
                     </div>
                   </div>
                 )}
@@ -1471,6 +1529,81 @@ export default function SuperAdminPage() {
                     disabled={userSaving || !userForm.organizationId}
                   >
                     {userSaving ? 'Registering...' : 'Register User'}
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        )}
+
+        {/* Reset Password Modal */}
+        {resetPasswordUser && (
+          <div
+            style={{
+              position: 'fixed',
+              inset: 0,
+              background: 'rgba(0,0,0,0.45)',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              zIndex: 1000,
+              padding: '1rem',
+            }}
+          >
+            <div className="card" style={{ width: '100%', maxWidth: '440px', padding: '1.5rem' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
+                <h2 style={{ fontSize: '1.15rem', fontWeight: 700, color: 'var(--primary)', margin: 0 }}>
+                  🔑 Reset User Password
+                </h2>
+                <button
+                  type="button"
+                  onClick={() => setResetPasswordUser(null)}
+                  style={{ border: 'none', background: 'transparent', fontSize: '1.2rem', cursor: 'pointer' }}
+                >
+                  ✕
+                </button>
+              </div>
+              <p style={{ fontSize: '0.86rem', color: 'var(--text-secondary)', marginBottom: '1rem' }}>
+                Set a new password for <strong>{resetPasswordUser.fullName}</strong>{' '}
+                (<span style={{ fontFamily: 'monospace' }}>{resetPasswordUser.username}</span>).
+              </p>
+              <form onSubmit={handleResetPassword} style={{ display: 'flex', flexDirection: 'column', gap: '0.9rem' }}>
+                <div>
+                  <label className="form-label">New Password * (min 6 chars)</label>
+                  <input
+                    type="password"
+                    className="form-input"
+                    required
+                    minLength={6}
+                    placeholder="Enter new password"
+                    value={newPassword}
+                    onChange={(e) => setNewPassword(e.target.value)}
+                    autoFocus
+                  />
+                </div>
+                <div>
+                  <label className="form-label">Confirm New Password *</label>
+                  <input
+                    type="password"
+                    className="form-input"
+                    required
+                    minLength={6}
+                    placeholder="Re-enter new password"
+                    value={confirmPassword}
+                    onChange={(e) => setConfirmPassword(e.target.value)}
+                  />
+                </div>
+                <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '0.75rem', marginTop: '0.5rem' }}>
+                  <button
+                    type="button"
+                    className="btn btn-secondary"
+                    onClick={() => setResetPasswordUser(null)}
+                    disabled={resettingPassword}
+                  >
+                    Cancel
+                  </button>
+                  <button type="submit" className="btn btn-primary" disabled={resettingPassword}>
+                    {resettingPassword ? 'Resetting...' : 'Reset Password'}
                   </button>
                 </div>
               </form>

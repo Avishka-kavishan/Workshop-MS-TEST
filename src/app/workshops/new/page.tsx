@@ -977,7 +977,20 @@ export default function NewWorkshopPage() {
             }}>3</span>
             <span>Select Responsible Branch / Division / Unit ({selectedBranchNames.length} selected)</span>
           </label>
-          <div style={{ display: 'flex', gap: '0.4rem' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
+            <span
+              style={{
+                fontSize: '0.76rem',
+                fontWeight: 700,
+                padding: '0.22rem 0.65rem',
+                borderRadius: '999px',
+                background: selectedBranchNames.length > 0 ? 'var(--primary-10)' : 'var(--gray-100)',
+                color: selectedBranchNames.length > 0 ? 'var(--primary)' : 'var(--text-tertiary)',
+                border: selectedBranchNames.length > 0 ? '1px solid var(--primary-20)' : '1px solid var(--border-default)',
+              }}
+            >
+              {selectedBranchNames.length} of {step3BranchOptions.length} units selected
+            </span>
             <button
               type="button"
               onClick={() => setSelectedBranchNames(step3BranchOptions)}

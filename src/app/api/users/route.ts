@@ -185,6 +185,10 @@ export async function PATCH(req: NextRequest) {
       return NextResponse.json({ error: 'You cannot deactivate your own account' }, { status: 400 });
     }
 
+    if (body.password !== undefined && String(body.password).length < 6) {
+      return NextResponse.json({ error: 'Password must be at least 6 characters long' }, { status: 400 });
+    }
+
     let targetNotFound = false;
     let updatedUser: any = null;
 
